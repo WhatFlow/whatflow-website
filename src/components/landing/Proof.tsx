@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ReviewRotationButton } from "@/components/ReviewRotationButton";
 import { useEffect, useState } from "react";
 import { prefersReducedMotion, useInView } from "./useScrollScene";
+import { APP_RATINGS } from "@/lib/app-ratings";
 
 type Review = { id: string | number; author: string; rating?: number; body: string };
 
@@ -55,7 +56,7 @@ export function Proof() {
 				<div className="lp-stats">
 					<div data-reveal className="lp-stat lp-stat-green" style={{ "--d": "0ms" } as React.CSSProperties}>
 						<b><CountUp to={5} decimals={1} />★</b>
-						<span>Business API rating on the Shopify App Store</span>
+						<span>Business API on the Shopify App Store. {APP_RATINGS.api.fiveStar} of {APP_RATINGS.api.count} ratings are five stars.</span>
 					</div>
 					<div data-reveal className="lp-stat lp-stat-yellow" style={{ "--d": "80ms" } as React.CSSProperties}>
 						<b><CountUp to={0} prefix="$" /></b>

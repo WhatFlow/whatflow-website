@@ -7,6 +7,7 @@ import { calculateReadingTime } from "@/lib/payload-api";
 import { getComparison, getComparisons, formatComparisonDate, comparisonImage, safeJSON, COMPARISON_CATEGORIES, type Comparison } from "@/lib/comparisons-api";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { getBreadcrumbSchema, getFAQSchema, SITE_URL } from "@/lib/schema-org";
+import { RatingProof } from "@/components/RatingProof";
 import { PageHero, Section } from "@/components/site/PageKit";
 import "../compare.css";
 
@@ -85,6 +86,7 @@ export default async function ComparisonPage({ params }: Props) {
             </table>
           </div>
         </section>}
+        <RatingProof />
         <RichText content={item.content} />
         {!!item.faqs?.length && <section data-reveal><h2 className="cmp-h2">Questions worth asking</h2><div className="cmp-faq">{item.faqs.map((faq, i) => <details key={i}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>}
         <section id="sources" className="cmp-sources"><h2 className="cmp-h2">Sources and methodology</h2><p>We checked these primary sources on {formatComparisonDate(item.reviewedAt)}. Vendor pages describe advertised capabilities, rather than independent performance tests. Confirm current pricing, plan limits and availability with each provider.</p><ul>{item.sources.map((source, i) => <li key={i}><a href={source.url} rel="noopener noreferrer">{source.title}</a>{source.note && <p>{source.note}</p>}</li>)}</ul></section>

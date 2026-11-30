@@ -16,6 +16,7 @@ import { markFirstImagePriority } from "@/components/rich-text-blocks";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { SocialShare } from "@/components/SocialShare";
 import { TableOfContents } from "@/components/TableOfContents";
+import { RatingProof } from "@/components/RatingProof";
 import { NewsletterBox } from "@/components/NewsletterBox";
 import { CategoryPill, Cover, PostCard, RssIcon } from "../blog-ui";
 import "../content.css";
@@ -242,6 +243,8 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                 ))}
               </div>
             )}
+
+            <RatingProof />
 
             {/* Newsletter CTA Box */}
             <NewsletterBox />

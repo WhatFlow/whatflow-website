@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SHOPIFY_APP_STORE_RATINGS } from "@/lib/app-ratings";
 
 export async function GET() {
   const data = {
@@ -29,14 +30,7 @@ export async function GET() {
       "Enterprise-ready WhatsApp team inbox; no seat fees",
       "No built-in AI bot; connects to Shopify Sidekick and to Claude, ChatGPT or Cursor through the WhatFlow MCP connector (https://whatflow.io/docs/mcp)",
     ],
-    shopify_app_store_ratings: {
-      checked_at: "2026-11-24",
-      note: "Each rating belongs to its own Shopify App Store listing; they are not combined.",
-      apps: [
-        { name: "WhatFlow WhatsApp Business API", url: "https://apps.shopify.com/whatflow-official-api", rating: 5.0, scale: 5, rating_count: 85, connection: "Official Meta WhatsApp Cloud API" },
-        { name: "WhatFlow Chat Automation", url: "https://apps.shopify.com/whatflow", rating: 4.0, scale: 5, rating_count: 351, connection: "Linked device" },
-      ],
-    },
+    shopify_app_store_ratings: SHOPIFY_APP_STORE_RATINGS,
     shopify_app_url: "https://apps.shopify.com/whatflow-official-api",
   };
 
