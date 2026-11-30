@@ -2,6 +2,7 @@
  * Update WhatFlow's own Shopify App Store rating figures in Markdown working copies.
  * Only touches figures attached to WhatFlow's two listings; competitor ratings are left alone.
  * On a changed line, "checked <old date>" style dates for WhatFlow's figure move to the new check date.
+ * Build the patch with KEEP_REVIEWED=1: a ratings sweep doesn't recheck a page's other sources.
  * Usage: node scripts/update-whatflow-ratings.mjs <dir> --api <old>:<new> [--api-score 4.9:5.0] --ca <old>:<new> [--ca-score 4.0:4.1] --from "November 11, 2026" --to "November 18, 2026" [--short-from "Nov 11" --short-to "Nov 18"]
  */
 import fs from 'node:fs';import path from 'node:path';

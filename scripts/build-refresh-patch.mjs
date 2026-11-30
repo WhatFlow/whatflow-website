@@ -34,7 +34,7 @@ for(const dir of [root+'/rewritten',root+'/new'])for(const f of await listMarkdo
  const changed=!sameText(text(content.root),text(live.content.root))||!same(meta.title,live.title)||!same(meta.excerpt,live.excerpt)||!same(meta.metaTitle,live.seo?.metaTitle)||!same(meta.metaDescription,live.seo?.metaDescription)
   ||rows(meta.faqs,['question','answer'])!==rows(live.faqs,['question','answer'])||rows(meta.sources,['title','url','note'])!==rows(live.sources,['title','url','note'])||JSON.stringify((meta.tags||[]).map(norm))!==JSON.stringify((live.tags||[]).map(t=>norm(t.tag)));
  if(!changed)continue;
- const set={title:meta.title,excerpt:meta.excerpt,category:meta.category,reviewed_at:now,content:JSON.stringify(content),seo_meta_title:meta.metaTitle,seo_meta_description:meta.metaDescription,updated_at:now};
+ const set={title:meta.title,excerpt:meta.excerpt,category:meta.category,...(process.env.KEEP_REVIEWED?{}:{reviewed_at:now}),content:JSON.stringify(content),seo_meta_title:meta.metaTitle,seo_meta_description:meta.metaDescription,updated_at:now};
  statements.push(`UPDATE posts SET ${Object.entries(set).map(([c,v])=>`${c}=${q(v)}`).join(',')} WHERE slug=${q(slug)} AND id=${live.id} AND updated_at=${q(live.updatedAt)};`);
  const parent=`(SELECT id FROM posts WHERE slug=${q(slug)} AND updated_at=${q(now)})`;
  for(const a of [{table:'tags',fields:['tag'],rows:(meta.tags||[]).map(tag=>({tag}))},{table:'faqs',fields:['question','answer'],rows:meta.faqs||[]},{table:'sources',fields:['title','url','note'],rows:meta.sources||[]}]){
@@ -65,7 +65,8 @@ for(const dir of [compRoot+'/edited',compRoot+'/new'])for(const f of await listM
  const changed=!sameText(text(content.root),text(old.content.root))||['title','excerpt','verdict'].some(k=>!same(d[k],old[k]))||!same(d.seo.metaTitle,old.seo?.metaTitle)||!same(d.seo.metaDescription,old.seo?.metaDescription)
   ||rows(d.featureTable,['feature','whatflow','competitor'])!==rows(old.featureTable,['feature','whatflow','competitor'])||rows(d.faqs,['question','answer'])!==rows(old.faqs,['question','answer'])||rows(d.sources,['title','url','note'])!==rows(old.sources,['title','url','note']);
  if(!changed)continue;
- d.updatedAt=now;d.reviewedAt=now;source.push(old);candidate.push(d);report.comparisons.push(slug);
+ d.updatedAt=now;if(!process.env.KEEP_REVIEWED)d.reviewedAt=now; // KEEP_REVIEWED=1 for sweeps that don't recheck the sources
+ source.push(old);candidate.push(d);report.comparisons.push(slug);
 }
 await mkdir(out,{recursive:true});
 await writeFile(out+'/posts.sql',statements.join('\n'));
