@@ -54,5 +54,7 @@ Articles are authored by Safwan Adnan, co-founder and CEO of WhatFlow. Product c
 - [FAQ data](https://whatflow.io/ai/faq.json)
 - [Changelog data](https://whatflow.io/ai/changelog.json): Machine-readable release history. RSS: https://whatflow.io/changelog/rss.xml
 - [Company LinkedIn profile](https://www.linkedin.com/company/whatflow)
+- [Instagram](https://www.instagram.com/usewhatflow)
+- [Facebook](https://www.facebook.com/usewhatflow)
 
 Homepage content updated October 27, 2026. Calculator inputs are illustrative assumptions, not measured merchant outcomes.

@@ -22,6 +22,8 @@ export function getOrganizationSchema() {
       "https://apps.shopify.com/whatflow",
       "https://apps.shopify.com/whatflow-official-api",
       "https://www.linkedin.com/company/whatflow",
+      "https://www.instagram.com/usewhatflow",
+      "https://www.facebook.com/usewhatflow",
     ],
     contactPoint: [
       {

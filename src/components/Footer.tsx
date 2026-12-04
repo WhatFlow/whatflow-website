@@ -41,6 +41,8 @@ const columns = [
 		title: "Company",
 		links: [
 			["https://www.linkedin.com/company/whatflow", "LinkedIn"],
+			["https://www.instagram.com/usewhatflow", "Instagram"],
+			["https://www.facebook.com/usewhatflow", "Facebook"],
 			["/about", "About WhatFlow"],
 			["mailto:support@whatflow.tech", "Contact support"],
 			["/privacy", "Privacy policy"],
