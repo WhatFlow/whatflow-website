@@ -85,3 +85,7 @@ next-env.d.ts
 /content/comparisons/ratings-2026-11-24/*
 /content/blog/ratings-2026-12-01/*
 /content/comparisons/ratings-2026-12-01/*
+/content/blog/seo-2026-12-11/*
+!/content/blog/seo-2026-12-11/BRIEF.md
+!/content/blog/seo-2026-12-11/REPORT.md
+/content/comparisons/ratings-2026-12-11/*
