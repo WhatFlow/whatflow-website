@@ -31,7 +31,8 @@ export function useScrollScene<T extends HTMLElement>(
 		const update = () => {
 			frame = 0;
 			const rect = element.getBoundingClientRect();
-			const viewport = window.innerHeight;
+			// clientHeight, not innerHeight: mobile URL bars resize innerHeight mid-scroll, which made the scenes jitter.
+			const viewport = document.documentElement.clientHeight;
 			const progress =
 				mode === "pin"
 					? clamp((offset - rect.top) / Math.max(1, rect.height - (viewport - offset)))

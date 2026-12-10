@@ -56,7 +56,7 @@ export function OrderStory() {
 		const element = ref.current;
 		if (!element) return;
 		const top = element.getBoundingClientRect().top + window.scrollY - 72;
-		const travel = element.offsetHeight - (window.innerHeight - 72);
+		const travel = element.offsetHeight - (document.documentElement.clientHeight - 72);
 		scrollToY(top + travel * ((index + 0.5) / steps.length));
 	};
 

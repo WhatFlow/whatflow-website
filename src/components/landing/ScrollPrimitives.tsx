@@ -39,7 +39,7 @@ export function HorizontalGallery({ children, head, className = "" }: { children
 		const measure = () => {
 			const distance = Math.max(0, element.scrollWidth - window.innerWidth + 40);
 			section.style.setProperty("--dist", `${distance}px`);
-			section.style.height = `${distance + window.innerHeight}px`;
+			section.style.height = `${distance + document.documentElement.clientHeight}px`;
 		};
 		const observer = new ResizeObserver(measure);
 		observer.observe(element);

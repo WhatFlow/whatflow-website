@@ -29,7 +29,7 @@ export function InboxZoom() {
 		if (!element) return;
 		const fit = () => {
 			const byWidth = element.clientWidth / 1040;
-			const byHeight = (window.innerHeight - 72 - 250) / 620;
+			const byHeight = (document.documentElement.clientHeight - 72 - 250) / 620;
 			element.style.setProperty("--fit", Math.max(0.3, Math.min(1, byWidth, byHeight)).toFixed(3));
 		};
 		const observer = new ResizeObserver(fit);
