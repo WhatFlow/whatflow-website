@@ -1,5 +1,6 @@
 "use client";
 
+import { ClosingChats } from "../site/ChatExchange";
 import Link from "next/link";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { useScrollScene } from "./useScrollScene";
@@ -20,12 +21,7 @@ export function FinalCta() {
 				</a>
 				<Link href="/pricing" className="lp-final-link">See pricing</Link>
 			</div>
-			<div className="lp-final-bubbles" aria-hidden="true">
-				<span>Order confirmed ✓</span>
-				<span>Back in stock 🎉</span>
-				<span>On its way 📦</span>
-				<span>Thanks! 🙏</span>
-			</div>
+			<ClosingChats />
 		</section>
 	);
 }

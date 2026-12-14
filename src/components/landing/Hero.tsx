@@ -1,49 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
-import { Bubble, Phone, type ChatMessage } from "./Phone";
-import { prefersReducedMotion, useScrollScene } from "./useScrollScene";
-
-const heroChat: ChatMessage[] = [
-	{ id: "h1", from: "store", time: "09:41", card: { title: "Linen Shirt", meta: "Sand, size M", price: "$48", emoji: "👕" }, text: "Good news, Maya! The Linen Shirt you wanted is back in stock 🎉" },
-	{ id: "h2", from: "customer", time: "09:42", text: "Omg yes. Grabbing it now!" },
-	{ id: "h3", from: "store", time: "09:44", text: "Order #1031 is confirmed ✓ We'll message you here when it ships.", buttons: ["Track order", "Talk to us"] },
-];
+import { HeroScene } from "./HeroScene";
+import { useScrollScene } from "./useScrollScene";
 
 const headline = [["Your", "store,"], ["now", "chatting"], ["on", "WhatsApp."]];
 
 export function Hero() {
 	const [ref] = useScrollScene<HTMLElement>({ mode: "exit" });
-	const [shown, setShown] = useState(heroChat.length);
-	const [typing, setTyping] = useState(false);
-
-	useEffect(() => {
-		if (prefersReducedMotion()) return;
-		let cancelled = false;
-		const timers: number[] = [];
-		const wait = (ms: number) => new Promise<void>((resolve) => timers.push(window.setTimeout(resolve, ms)));
-		(async () => {
-			while (!cancelled) {
-				setShown(1);
-				await wait(1300);
-				for (let index = 1; index < heroChat.length && !cancelled; index++) {
-					setTyping(true);
-					await wait(1100);
-					setTyping(false);
-					setShown(index + 1);
-					await wait(1300);
-				}
-				await wait(3200);
-			}
-		})();
-		return () => {
-			cancelled = true;
-			timers.forEach(clearTimeout);
-		};
-	}, []);
-
 	let wordIndex = 0;
 	return (
 		<section ref={ref} className="lp-hero" aria-labelledby="lp-hero-title">
@@ -98,19 +64,7 @@ export function Hero() {
 					</ul>
 				</div>
 
-				<div className="lp-hero-stage lp-load" style={{ "--d": "300ms" } as React.CSSProperties}>
-					<div className="lp-hero-phone">
-						<Phone label="A Shopify store chatting with a customer on WhatsApp about a back-in-stock item">
-							{heroChat.map((message, index) => <Bubble key={message.id} message={message} shown={index < shown} />)}
-							<div className={`lp-typing ${typing ? "is-shown" : ""}`} aria-hidden="true"><span /><span /><span /></div>
-						</Phone>
-					</div>
-					<ul className="lp-hero-status" aria-label="Example Shopify updates">
-						<li><strong>Checkout recovered</strong><small>Linen Shirt + Tote · $84</small></li>
-						<li><strong>COD confirmed</strong><small>Order #1027 · tagged in Shopify</small></li>
-						<li><strong>Out for delivery</strong><small>Tracking sent on WhatsApp</small></li>
-					</ul>
-				</div>
+				<HeroScene />
 			</div>
 		</section>
 	);

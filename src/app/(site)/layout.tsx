@@ -1,6 +1,6 @@
 import { MarketingAnalytics } from "@/components/MarketingAnalytics";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Space_Grotesk } from "next/font/google";
 import "@/components/site/tokens.css";
 import "../globals.css";
 import "@/components/site/site.css";
@@ -23,13 +23,21 @@ const spaceGrotesk = Space_Grotesk({
 	variable: "--font-space-grotesk",
 });
 
+// Wordmark only; headlines stay in Space Grotesk.
+const bricolage = Bricolage_Grotesque({
+	subsets: ["latin"],
+	weight: "800",
+	display: "swap",
+	variable: "--font-bricolage",
+});
+
 const siteUrl =
 	process.env.NEXT_PUBLIC_SITE_URL ||
 	(process.env.NODE_ENV === "production" ? "https://whatflow.io" : "http://localhost:3000");
 
 const socialTitle = "WhatFlow | WhatsApp for Shopify";
 const socialDescription = "Recover carts, confirm COD orders, and reply from one shared WhatsApp inbox.";
-const socialImage = "/brand/whatflow-social-card-v2.png";
+const socialImage = "/brand/whatflow-social-card-v3.png";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
@@ -100,7 +108,7 @@ export default function RootLayout({
 	const websiteSchema = getWebSiteSchema();
 
 	return (
-		<html lang="en" className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable}`}>
+		<html lang="en" className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${bricolage.variable}`}>
 			<head>
 				<link rel="icon" href="/logo.svg" type="image/svg+xml" />
 				<link rel="alternate" type="application/json" title="WhatFlow service capabilities" href="/ai/service.json" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { ClosingChats } from "../site/ChatExchange";
 import Link from "next/link";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { useScrollScene } from "@/components/landing/useScrollScene";
@@ -25,12 +26,7 @@ export function CtaBand({
 				</a>
 				<Link href="/pricing" className="wf-cta-link">See pricing</Link>
 			</div>
-			<div className="wf-cta-bubbles" aria-hidden="true">
-				<span>Order confirmed ✓</span>
-				<span>Back in stock 🎉</span>
-				<span>On its way 📦</span>
-				<span>Thanks! 🙏</span>
-			</div>
+			<ClosingChats />
 		</section>
 	);
 }
