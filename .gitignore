@@ -89,3 +89,6 @@ next-env.d.ts
 !/content/blog/seo-2026-12-11/BRIEF.md
 !/content/blog/seo-2026-12-11/REPORT.md
 /content/comparisons/ratings-2026-12-11/*
+
+# Local deliverables and customer lists; this repo is public
+/outputs/
