@@ -257,6 +257,17 @@ export default function McpDocsPage() {
               </p>
               <ToolTable heading="Store, orders & analytics" tools={STORE_TOOLS} />
               <ToolTable heading="Live Inbox chats" tools={INBOX_TOOLS} />
+              <p>
+                <strong>Attachments and message details.</strong> When your AI app reads a chat, it can receive photos, stickers,
+                voice notes, audio, short videos, PDFs, Word documents and Excel spreadsheets in the same response.
+                WhatFlow passes the files to your app without analyzing or transcribing them. Your app decides which formats it can use.
+                Shared contacts, locations, products, quoted messages and reactions appear alongside the messages when available.
+              </p>
+              <p>
+                WhatFlow prioritizes the eight newest supported attachments, up to 3 MiB combined per read. It skips media marked
+                as view-once, executables and ordinary archives. If a file is unavailable or too large, the message stays in the chat.
+                To skip file downloads and keep message details, pass <code>include_media: false</code> to <code>get_conversation</code>.
+              </p>
               <div className="grid gap-3">
                 <h3>Ready-made prompts</h3>
                 <p>Some AI apps show these as shortcuts (for example in a prompt or slash-command menu):</p>
