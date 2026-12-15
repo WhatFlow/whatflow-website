@@ -93,3 +93,26 @@
 
 @keyframes sol-float { 50% { translate: 0 -8px; } }
 .sol-sticker-b b { color: var(--ink); }
+
+/* Keep long conversations in full view and put the stat below the composer. */
+.sol-stage:has(.lp-phone) {
+ flex-direction: column;
+ align-items: center;
+ gap: 16px;
+}
+.sol-stage .lp-phone {
+ aspect-ratio: auto;
+ min-height: 560px;
+ transform: none;
+}
+.sol-stage .lp-phone-screen { height: auto; min-height: inherit; }
+.sol-stage .lp-phone-chat { flex: 1 0 auto; padding-block: 16px; }
+.sol-stage .lp-msg { flex: none; }
+.sol-stage .sol-sticker-a {
+ position: static;
+ width: fit-content;
+ max-width: min(100%, 320px);
+ animation: none;
+ transform: rotate(-2deg);
+}
+.sol-stage .sol-sticker-a > div { display:flex; align-items:center; gap:12px; }

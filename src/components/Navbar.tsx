@@ -8,10 +8,14 @@ import { getShopifyAppUrl } from "@/lib/shopify-app";
 
 export function WhatFlowLogo({ lightMode = true }: { lightMode?: boolean }) {
 	return (
-		<Link href="/" className="wf-logo" id="nav-logo" data-light={lightMode}>
-			<span className="wf-logo-mark">
-				<Image src="/brand/whatflow-mark.webp" unoptimized alt="" width={28} height={28} />
-			</span>
+		<Link
+			href="/"
+			className="wf-logo"
+			id={lightMode ? "nav-logo" : undefined}
+			data-light={lightMode}
+			aria-label="WhatFlow home"
+		>
+			<Image className="wf-logo-mark" src="/brand/whatflow-logo.png" unoptimized alt="" width={40} height={40} />
 			<span className="wf-logo-word">WhatFlow</span>
 		</Link>
 	);
@@ -75,32 +79,61 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 	};
 
 	return (
-		<header className="wf-nav" data-scrolled={scrolled || mobileOpen}>
+		<header className="wf-nav" data-home={pathname === "/"} data-scrolled={scrolled || mobileOpen}>
 			<div className="wf-nav-inner">
 				<WhatFlowLogo />
 
 				<nav className="wf-nav-links" aria-label="Main">
 					{primary.map((item) => (
-						<Link key={item.href} href={item.href} className="wf-nav-link" aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+						<Link
+							key={item.href}
+							href={item.href}
+							className="wf-nav-link"
+							aria-current={isActive(pathname, item.href) ? "page" : undefined}
+						>
 							{item.label}
 							{item.live && <span className="wf-nav-live" aria-hidden="true" />}
 						</Link>
 					))}
-					<div className="wf-nav-drop" onMouseEnter={openResources} onMouseLeave={closeResources}>
+					<div
+						className="wf-nav-drop"
+						onKeyDown={(event) => {
+							if (event.key === "Escape") {
+								setResourcesOpen(false);
+								event.currentTarget.querySelector("button")?.focus();
+							}
+						}}
+						onBlur={(event) => {
+							if (!event.currentTarget.contains(event.relatedTarget)) setResourcesOpen(false);
+						}}
+						onMouseEnter={() => {
+							if (matchMedia("(hover: hover)").matches) openResources();
+						}}
+						onMouseLeave={closeResources}
+					>
 						<button
 							type="button"
 							className="wf-nav-link"
 							aria-expanded={resourcesOpen}
 							aria-controls="wf-resources"
 							data-active={resourcesActive}
-							onClick={() => setResourcesOpen((open) => !open)}
+							onClick={(event) =>
+								setResourcesOpen(event.detail === 0 || !matchMedia("(hover: hover)").matches ? !resourcesOpen : true)
+							}
 						>
 							Resources
-							<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<polyline points="6 9 12 15 18 9" />
+							</svg>
 						</button>
 						<div id="wf-resources" className="wf-nav-menu" data-open={resourcesOpen} hidden={!resourcesOpen}>
 							{resources.map((item) => (
-								<Link key={item.href} href={item.href} className="wf-nav-menu-item" aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+								<Link
+									key={item.href}
+									href={item.href}
+									className="wf-nav-menu-item"
+									aria-current={isActive(pathname, item.href) ? "page" : undefined}
+								>
 									<span>
 										<b>{item.label}</b>
 										<small>{item.body}</small>
@@ -111,8 +144,24 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 					</div>
 				</nav>
 
-				<a href={getShopifyAppUrl("navbar_cta")} target="_blank" rel="noopener noreferrer" className="wf-btn wf-btn-green wf-nav-cta">
-					Install app
+				<a
+					href={getShopifyAppUrl("navbar_cta")}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="wf-btn wf-btn-green wf-nav-cta"
+				>
+					Get started{" "}
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="1.6"
+						aria-hidden="true"
+					>
+						<path d="M3 13 13 3M4 3h9v9" />
+					</svg>
 				</a>
 
 				<button
@@ -123,19 +172,31 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 					aria-label={mobileOpen ? "Close menu" : "Open menu"}
 					onClick={() => setMobileOpen((open) => !open)}
 				>
-					<span /><span />
+					<span />
+					<span />
 				</button>
 			</div>
 
 			<div id="wf-mobile-menu" className="wf-mobile" data-open={mobileOpen} hidden={!mobileOpen}>
 				<nav aria-label="Mobile">
 					{[...primary, ...resources].map((item, index) => (
-						<Link key={item.href} href={item.href} className="wf-mobile-link" style={{ "--i": index } as React.CSSProperties} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+						<Link
+							key={item.href}
+							href={item.href}
+							className="wf-mobile-link"
+							style={{ "--i": index } as React.CSSProperties}
+							aria-current={isActive(pathname, item.href) ? "page" : undefined}
+						>
 							{item.label}
 						</Link>
 					))}
 				</nav>
-				<a href={getShopifyAppUrl("mobile_nav_cta")} target="_blank" rel="noopener noreferrer" className="wf-btn wf-btn-green wf-mobile-cta">
+				<a
+					href={getShopifyAppUrl("mobile_nav_cta")}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="wf-btn wf-btn-green wf-mobile-cta"
+				>
 					Install on Shopify
 				</a>
 			</div>

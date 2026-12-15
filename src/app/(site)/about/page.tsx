@@ -67,11 +67,12 @@ export default function AboutPage() {
       />
 
       <PageHero
-        title="Redefining how Shopify brands talk to customers."
-        accent={["customers"]}
+        story={{ sticker: "delivery", photo: "shop", message: "Can you deliver the flowers today?", reply: "Yes, we’ll be there by 4." }}
+        title="Built for the people behind the store."
+        accent={["store"]}
         sub={
           <p>
-            WhatFlow was founded with a singular conviction: eCommerce communication should be fast, delightful, and fair. We build high-performance WhatsApp tools for Shopify merchants without predatory markups or hidden fees.
+            We build WhatsApp tools for Shopify merchants who want to spend less time chasing confirmations and more time helping customers.
           </p>
         }
         actions={

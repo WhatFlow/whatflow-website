@@ -1,3 +1,5 @@
+import { Phone } from "../landing/Phone";
+import {MessageTime} from "../site/MessageTime";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -92,50 +94,34 @@ export function WhatsAppMockupRenderer({
 }) {
   return (
     <div className="wfrt not-prose">
-      <div className="wfrt-phone">
-        {/* WhatsApp Chat Header */}
-        <div className="wfrt-phone-head">
-          <div className="flex items-center gap-2.5">
-            <div className="wfrt-phone-avatar">{storeName.charAt(0)}</div>
-            <div>
-              <div className="flex items-center gap-1 text-sm font-bold">
-                <span>{storeName}</span>
-                {verified && <span className="text-[var(--green)]" aria-label="Verified">✓</span>}
-              </div>
-              <div className="text-[11px] text-white/65">Official business account</div>
+      <Phone
+        className="wfrt-phone"
+        label={`WhatsApp message from ${storeName}${verified ? " (verified)" : ""}`}
+        contact={{ name: storeName, verified, time }}
+      >
+        <div className="wfrt-bubble">
+          <p className="whitespace-pre-line">
+            {message || `Hi ${customerName}, thanks for your order!`}
+          </p>
+
+          {orderSummary && (
+            <div className="wfrt-order">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              <span>{orderSummary}</span>
             </div>
-          </div>
-          <span className="text-white text-sm font-bold" aria-hidden="true">⋮</span>
+          )}
+
+          {buttonText && (
+            <span className="wfrt-reply">{buttonText}</span>
+          )}
+
+          <MessageTime time={time} read />
         </div>
-
-        {/* Message Body */}
-        <div className="wfrt-phone-body">
-          <div className="wfrt-bubble">
-            <p className="whitespace-pre-line">
-              {message || `Hi ${customerName}, thanks for your order!`}
-            </p>
-
-            {orderSummary && (
-              <div className="wfrt-order">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                  <line x1="12" y1="22.08" x2="12" y2="12" />
-                </svg>
-                <span>{orderSummary}</span>
-              </div>
-            )}
-
-            {buttonText && (
-              <button type="button" className="wfrt-reply">
-                {buttonText}
-              </button>
-            )}
-
-            <div className="text-[11px] text-right text-[var(--text-muted-alt)] font-semibold">{time} ✓✓</div>
-          </div>
-        </div>
-      </div>
+      </Phone>
     </div>
   );
 }

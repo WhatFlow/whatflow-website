@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageTime } from "../site/MessageTime";
 import { Phone } from "./Phone";
 import { useScrollScene } from "./useScrollScene";
 
@@ -16,7 +17,7 @@ function Reply({ step }: { step: number }) {
 	if (step === 0) {
 		return (
 			<div className="lp-ar-reply">
-				<p>Order #1027 is out for delivery 🚚 It should arrive by 6 pm today.</p>
+				<p>Order #1027 is out for delivery 🚚 It should arrive by 6 pm today.<MessageTime time="10:24" /></p>
 				<span className="lp-ar-btn">Track package</span>
 				<span className="lp-ar-btn">Talk to a person</span>
 			</div>
@@ -25,7 +26,7 @@ function Reply({ step }: { step: number }) {
 	if (step === 1) {
 		return (
 			<div className="lp-ar-reply">
-				<p>Hi! 👋 How can we help you today?</p>
+				<p>Hi! 👋 How can we help you today?<MessageTime time="10:24" /></p>
 				<span className="lp-ar-btn">☰ View options</span>
 				<div className="lp-ar-sheet">
 					{["Track my order", "Returns and exchanges", "Opening hours", "Payment options"].map((row, index) => (
@@ -38,7 +39,7 @@ function Reply({ step }: { step: number }) {
 	if (step === 2) {
 		return (
 			<div className="lp-ar-reply lp-ar-wide">
-				<p>Here&apos;s our linen edit 🌿</p>
+				<p>Here&apos;s our linen edit 🌿<MessageTime time="10:24" /></p>
 				<div className="lp-ar-products">
 					{[["👕", "Linen Shirt", "$48"], ["👖", "Linen Pants", "$62"], ["🧺", "Linen Tote", "$24"]].map(([emoji, name, price], index) => (
 						<span key={name} style={{ "--i": index } as React.CSSProperties}><b>{emoji}</b>{name}<small>{price}</small></span>
@@ -50,7 +51,7 @@ function Reply({ step }: { step: number }) {
 	}
 	return (
 		<div className="lp-ar-reply">
-			<p>Connecting you with our team 🙋 Someone will reply here shortly.</p>
+			<p>Connecting you with our team 🙋 Someone will reply here shortly.<MessageTime time="10:24" /></p>
 			<span className="lp-ar-handoff">Sent to Live Inbox, marked Needs reply</span>
 		</div>
 	);
@@ -79,7 +80,7 @@ export function AutoReplies() {
 					<div className="lp-ar-stage">
 						<Phone className="lp-ar-phone" label="Automatic WhatsApp replies: order status with buttons, a menu list, a product list from the catalog, and a handoff to the team">
 							<div className="lp-ar-convo" key={step}>
-								<span className="lp-ar-ask">{scene.ask}</span>
+								<span className="lp-ar-ask">{scene.ask}<MessageTime time="10:23" read /></span>
 								<Reply step={step} />
 							</div>
 						</Phone>

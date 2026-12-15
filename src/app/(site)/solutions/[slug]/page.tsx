@@ -43,8 +43,8 @@ const SOLUTIONS_MAP: Record<string, SolutionData> = {
     metaTitle: "Shopify Abandoned Cart Recovery on WhatsApp",
     metaDescription:
       "Send WhatsApp reminders to shoppers who leave a Shopify checkout, with a link back to their saved basket. Set the delay, preview the message and test it first.",
-    headline: "Recover lost Shopify sales on autopilot via WhatsApp.",
-    accent: ["autopilot"],
+    headline: "Recover abandoned carts on WhatsApp.",
+    accent: ["carts"],
     subtitle:
       "About 70% of online carts are abandoned, according to Baymard Institute's average. Reach shoppers on WhatsApp with an approved reminder that links back to their saved checkout.",
     heroBadge: "Included on the Free plan",
@@ -183,8 +183,8 @@ const SOLUTIONS_MAP: Record<string, SolutionData> = {
     metaTitle: "Shopify Order Tracking Notifications on WhatsApp",
     metaDescription:
       "Keep Shopify customers delighted with real-time WhatsApp shipping updates, tracking links, and delivery notifications. Reduce 'Where is my order?' support tickets.",
-    headline: "Real-time WhatsApp shipping updates that delight customers.",
-    accent: ["delight"],
+    headline: "Track deliveries on WhatsApp.",
+    accent: ["deliveries"],
     subtitle:
       "Send shipping updates and tracking links on WhatsApp at the stages you choose, from label and carrier pickup to in transit and delivered, so fewer customers need to ask where their order is.",
     heroBadge: "Pick the stages you send",
@@ -317,7 +317,7 @@ const SOLUTIONS_MAP: Record<string, SolutionData> = {
     metaTitle: "Free WhatsApp Chat Button for Shopify",
     metaDescription:
       "Add a free, theme-matched WhatsApp chat button to your Shopify store with the theme editor. Set the number and opening message and preview it on mobile.",
-    headline: "Connect with store visitors in 1 tap via WhatsApp chat.",
+    headline: "Start a WhatsApp chat in 1 tap.",
     accent: ["1", "tap"],
     subtitle:
       "Let store visitors ask a question before they buy. Add a theme-matched WhatsApp button with the Shopify theme editor, set your number and opening message, and preview it on mobile. It's free forever.",
@@ -516,7 +516,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
       {/* ─── How it works ─── */}
       <Section tone="white">
         <SectionHead
-          title={<>3 simple steps to <Hl>scale</Hl>.</>}
+          title={<>Set it up in <Hl>three steps.</Hl></>}
           center
         />
         <div className="wf-grid wf-grid-3 sol-steps mt-12">

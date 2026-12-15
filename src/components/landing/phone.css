@@ -1,0 +1,162 @@
+.lp-phone {
+	width: 296px;
+	aspect-ratio: 9/18.6;
+	padding: 0;
+	border: 0;
+	border-radius: 13% / 6.5%;
+	background: var(--chat-paper);
+	box-shadow:
+		0 25px 42px -12px #2c241c44,
+		0 2px 8px #2c241c12;
+	color: #111b21;
+	font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	container-type: inline-size;
+}
+.lp-phone-screen {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border-radius: inherit;
+}
+.wa-header,
+.wa-compose {
+	background: #f8f8fa;
+	color: #09090b;
+}
+.wa-header {
+	border-radius: 13cqw 13cqw 0 0;
+	box-shadow: 0 0.5px #0002;
+}
+.wa-status,
+.wa-contact,
+.wa-compose,
+.wa-compose div {
+	display: flex;
+	align-items: center;
+}
+.wa-status {
+	position: relative;
+	justify-content: space-between;
+	height: 14cqw;
+	padding: 0 7cqw 0 10cqw;
+	font-size: 4.4cqw;
+	font-weight: 600;
+	letter-spacing: -0.035em;
+}
+.wa-status svg {
+	width: 19cqw;
+}
+.wa-island {
+	position: absolute;
+	left: 50%;
+	translate: -50% 0;
+	width: 30cqw;
+	height: 8.6cqw;
+	border-radius: 10cqw;
+	background: #000;
+}
+.wa-contact {
+	gap: 2cqw;
+	padding: 0 4cqw 2cqw 1.6cqw;
+	font-size: 4.45cqw;
+	line-height: 1.22;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+}
+.wa-contact .wa-initial {
+	display: grid;
+	place-items: center;
+	background: #bbf6cf;
+	color: #06442c;
+}
+.wa-contact img,
+.wa-contact .wa-initial {
+	width: 10cqw;
+	height: 10cqw;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.wa-contact div {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+}
+.wa-name {
+	display: flex;
+	align-items: center;
+	gap: 1cqw;
+}
+.wa-name span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.wa-name b {
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	flex: none;
+	background: #09854e;
+	color: white;
+	width: 4.5cqw;
+	height: 4.5cqw;
+	font-size: 3cqw;
+}
+.wa-contact small {
+	display: block;
+	font-size: 3.35cqw;
+	font-weight: 400;
+	color: #747479;
+	letter-spacing: 0;
+}
+.wa-contact svg,
+.wa-compose svg {
+	width: 6.4cqw;
+	height: 6.4cqw;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 1.8;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.wa-contact svg:last-child {
+	margin-left: 2cqw;
+}
+.lp-phone-chat {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 0;
+	padding: 8px 8px 4px;
+	overflow: clip;
+}
+.wa-compose {
+	position: relative;
+	gap: 3.4cqw;
+	padding: 1.7cqw 3.6cqw 9cqw;
+	border-radius: 0 0 13cqw 13cqw;
+	box-shadow: 0 -0.5px #0001;
+}
+.wa-compose:after {
+	content: "";
+	position: absolute;
+	bottom: 2.4cqw;
+	left: 33%;
+	width: 34%;
+	height: 1.3cqw;
+	border-radius: 5px;
+	background: #080808;
+}
+.wa-compose div {
+	flex: 1;
+	justify-content: flex-end;
+	height: 9.4cqw;
+	background: white;
+	border: 1px solid #d4d4d7;
+	border-radius: 10cqw;
+	padding-right: 2cqw;
+}
+.wa-compose div svg {
+	width: 5.5cqw;
+	height: 5.5cqw;
+}

@@ -1,0 +1,156 @@
+"use client";
+
+import { Sticker } from "../site/Sticker";
+import Image from "next/image";
+import { MessageTime } from "../site/MessageTime";
+import { Phone } from "./Phone";
+import Link from "next/link";
+import { useState } from "react";
+import { Arrow } from "./Hero";
+
+const workflows = [
+	{
+		image: "shoes",
+		question: "Can I still get these in a 42?",
+		caption: "Weekend sneakers",
+		title: "Recover a checkout",
+		body: "Send up to three reminders with a direct checkout link. WhatFlow checks for payment before each one.",
+		message: "Yes, Jo! We saved size 42 in your cart.",
+		action: "Complete checkout",
+		reply: "Just checked out!",
+		result: "Checkout completed",
+		note: "WhatFlow stops the remaining reminders.",
+		href: "/solutions/abandoned-cart-recovery",
+	},
+	{
+		image: "headset",
+		question: "Can I pay when they arrive?",
+		caption: "Studio headphones",
+		title: "Confirm a COD order",
+		body: "Ask buyers to confirm cash on delivery before you pack. Their answer tags the order in Shopify.",
+		message: "Yes! Please confirm your $48 cash on delivery order #1048.",
+		action: "Confirm order",
+		reply: "Confirm order",
+		result: "Order confirmed",
+		note: "Shopify tags order #1048 for your packing team.",
+		href: "/solutions/cod-order-verification",
+	},
+	{
+		image: "linen",
+		question: "When will my order arrive?",
+		caption: "Apricot tee",
+		title: "Track a delivery",
+		body: "Choose which shipping events should trigger a message. Customers get the carrier link in the same chat.",
+		message: "Your order is out for delivery! Follow your package here.",
+		action: "Track package",
+		reply: "Got it, thanks!",
+		result: "Out for delivery",
+		note: "The shopper can see the latest update on the carrier’s tracking page.",
+		href: "/solutions/order-tracking-notifications",
+	},
+	{
+		image: "shoes",
+		question: "They fit perfectly!",
+		caption: "Weekend sneakers",
+		title: "Ask for a review",
+		body: "Choose when to ask for feedback after delivery and customize the follow-up for each response.",
+		message: "How did we do with your order, Jo?",
+		action: "Loved it!",
+		reply: "Loved it!",
+		result: "Thanks, Jo!",
+		note: "What did you like most about your order?",
+		href: "/solutions/whatsapp-reviews-ugc",
+	},
+];
+
+export function Workflow() {
+	const [index, select] = useState(0);
+	const [complete, setComplete] = useState(false);
+	const item = workflows[index];
+	return (
+		<section id="see-it-work" className="story-width workflow">
+			<div>
+				<h2>
+					Try the customer <em>experience.</em>
+				</h2>
+				{workflows.map((flow, i) => (
+					<div className="flow-row" key={flow.title}>
+						<button
+							aria-expanded={i === index}
+							aria-controls={`flow-${i}`}
+							onClick={() => {
+								select(i);
+								setComplete(false);
+							}}
+						>
+							{flow.title}
+							<Arrow />
+						</button>
+						<div id={`flow-${i}`} hidden={i !== index}>
+							<p>{flow.body}</p>
+							<Link href={flow.href}>Explore this feature</Link>
+						</div>
+					</div>
+				))}
+			</div>
+			<div className="flow-stage">
+				<Sticker key={index} name={(["bag", "confirmed", "delivery", "review"] as const)[index]} />
+				<Phone className="flow-demo" interactive label="Interactive WhatsApp conversation with Juniper Goods">
+					<div key={index} className="flow-thread" aria-live="polite" data-reveal>
+						<span className="flow-day">Today</span>
+						<div className="flow-photo wa-out">
+							<Image
+								src={`/brand/stories/${item.image}.webp`}
+								width={240}
+								height={130}
+								alt={item.caption}
+								unoptimized
+							/>
+							<span>
+								{item.question}
+								<MessageTime time="10:22" read />
+							</span>
+						</div>
+						<div className="flow-question">
+							<div>
+								{item.message}
+								<MessageTime time="10:23" />
+							</div>
+							<button disabled={complete} onClick={() => setComplete(true)}>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="2"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M7 17 17 7M7 7h10v10" />
+								</svg>
+								{item.action}
+							</button>
+						</div>
+						{complete && (
+							<div className="flow-answer wa-out">
+								{item.reply}
+								<MessageTime time="10:24" read />
+							</div>
+						)}
+					</div>
+				</Phone>
+				<div className="flow-bottom" aria-live="polite">
+					{complete ? (
+						<>
+							<b>{item.result}</b> {item.note} <button onClick={() => setComplete(false)}>Replay example</button>
+						</>
+					) : (
+						"Try the button in this sample chat"
+					)}
+				</div>
+			</div>
+		</section>
+	);
+}

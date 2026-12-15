@@ -221,7 +221,7 @@ export function PricingClient() {
 	return (
 		<div className="bg-[var(--paper)] text-[var(--ink)] selection:bg-[var(--green)] selection:text-black">
       <header className="wf-shell wf-pricing-header">
-        <div><h1>Shopify WhatsApp app pricing.</h1><p>Every plan includes the same features and unlimited team inbox seats. Meta bills applicable messaging charges separately, with zero WhatFlow markup.</p></div>
+        <div><h1>WhatsApp pricing for <span className="wf-mark">Shopify.</span></h1><p>Choose a WhatsApp plan by monthly message volume. Every plan includes unlimited inbox seats. Meta bills messaging charges separately with no WhatFlow markup.</p></div>
         <nav aria-label="Pricing sections">
           <a href="#plans" className="wf-btn wf-btn-green">Compare monthly plans</a>
           <a href="#calculator" className="wf-btn wf-btn-ghost">Estimate monthly cost</a>
@@ -234,7 +234,7 @@ export function PricingClient() {
 				<SectionHead
 					id="pr-plans-title"
 					center
-					title={<>Choose the right plan <Hl>for your store.</Hl></>}
+					title="Monthly plans"
 					sub="Every tier gives you full access to all WhatsApp marketing, automation, and analytics features. Plans vary by message allowance and overage rate."
 				/>
 

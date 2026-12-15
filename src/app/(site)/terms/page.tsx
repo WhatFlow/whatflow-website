@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen bg-[var(--paper)]">
       <div className="wf-shell wf-document">
-        <header className="wf-document-header"><h1>Terms of service</h1><p>Last updated {lastUpdated}</p></header>
+        <header className="wf-document-header"><h1>Terms of <span className="wf-mark">service</span></h1><p>Last updated {lastUpdated}</p></header>
         <nav aria-label="On this page" className="wf-document-toc"><h2>On this page</h2><ol>
             <li><a href="#section-1">1. Acceptance of terms</a></li>
             <li><a href="#section-2">2. WhatsApp Business &amp; Meta Cloud API policy</a></li>

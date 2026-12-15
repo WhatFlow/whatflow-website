@@ -1,9 +1,10 @@
+import { MessageTime } from "../site/MessageTime";
 import type { ReactNode } from "react";
 import { HorizontalGallery } from "./ScrollPrimitives";
 
 type Card = { kicker: string; title: string; body: string; tag: string; tone: string; demo: ReactNode };
 
-const Mini = ({ children, out = false }: { children: ReactNode; out?: boolean }) => <span className={`lp-mini ${out ? "lp-mini-out" : ""}`}>{children}</span>;
+const Mini = ({ children, out = false }: { children: ReactNode; out?: boolean }) => <span className={`wa-surface lp-mini ${out ? "lp-mini-out wa-right" : ""}`}>{children}<MessageTime time="10:24" read={out}/></span>;
 const Btns = ({ items, tapped }: { items: string[]; tapped?: number }) => (
 	<span className="lp-mini-btns">{items.map((label, index) => <span key={label} className={index === tapped ? "is-tapped" : ""}>{label}</span>)}</span>
 );
@@ -69,7 +70,7 @@ export function AutomationGallery() {
 		>
 			{cards.map((card) => (
 				<article key={card.kicker} className="lp-acard" style={{ "--tone": card.tone } as React.CSSProperties}>
-					<div className="lp-acard-demo" aria-hidden="true">{card.demo}</div>
+					<div className="lp-acard-demo" data-reveal aria-hidden="true">{card.demo}</div>
 					<h3>{card.title}</h3>
 					<p><b>{card.kicker}.</b> {card.body}</p>
 					<span className="lp-acard-tag">{card.tag}</span>

@@ -13,9 +13,9 @@ export function getOrganizationSchema() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/logo.svg`,
-      width: 512,
-      height: 512,
+      url: `${SITE_URL}/brand/whatflow-logo.png`,
+      width: 1078,
+      height: 1078,
       caption: "WhatFlow Official Logo",
     },
     sameAs: [

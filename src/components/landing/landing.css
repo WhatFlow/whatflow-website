@@ -223,87 +223,74 @@
 .lp-hero-stage:has(canvas[data-ready]) { background-size: 0; }
 /* ─── Phone + WhatsApp bubbles ─────────────────────────────────────────── */
 
-.lp-phone {
-	width: 296px;
-	aspect-ratio: 9 / 18.6;
-	padding: var(--space-8);
-	border: 2.5px solid var(--ink);
-	border-radius: 46px;
-	background: #151a17;
-	box-shadow: 0 40px 70px -28px rgb(9 30 23 / 0.55), 8px 8px 0 var(--ink);
+.lp-phone:is(.lp-ar-phone, .flow-demo, .wf-ship-phone) .lp-phone-chat {
+	overflow: visible;
 }
-.lp-phone-screen {
+.lp-phone.lp-ar-phone .lp-ar-ask {
+	margin-right: -9%;
+	background: #d9fdd3;
+}
+.lp-phone.lp-ar-phone .lp-ar-reply {
+	margin-left: -9%;
+}
+.lp-phone .lp-ar-convo {
+	gap: 16px;
+	margin: auto 0;
+}
+.lp-phone .lp-ar-convo > :is(.lp-ar-ask, .lp-ar-reply) {
+	filter: drop-shadow(0 6px 7px #33261524);
+}
+.lp-phone .wf-ship-msg {
+	margin: auto 0 auto -12%;
+	filter: drop-shadow(0 7px 8px #33261524);
+}
+.lp-phone :is(.wf-ship-msg p, .lp-ar-reply > p, .lp-ar-ask, .lp-bubble) {
 	position: relative;
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	overflow: hidden;
-	border-radius: 37px;
-	background-color: var(--chat-paper-alt);
-	background-image: radial-gradient(rgb(120 100 70 / 0.08) 1.5px, transparent 1.5px);
-	background-size: 16px 16px;
+	display: flow-root;
 }
-.lp-phone-screen::before {
+.lp-phone :is(.wf-ship-msg p, .lp-ar-reply > p, .lp-ar-ask, .lp-bubble) .wa-time {
+	font-size: 10px;
+}
+.lp-phone :is(.wf-ship-msg p, .lp-ar-reply > p, .lp-ar-ask, .lp-bubble):before {
 	content: "";
 	position: absolute;
-	top: 9px;
-	left: 50%;
-	z-index: 3;
-	width: 84px;
-	height: 22px;
-	border-radius: 99px;
-	background: #151a17;
-	transform: translateX(-50%);
+	top: 0;
+	left: -7px;
+	width: 10px;
+	height: 11px;
+	background: inherit;
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.lp-phone-bar {
-	display: flex;
-	align-items: center;
-	gap: var(--space-8);
-	padding: var(--space-40) var(--space-12) var(--space-8);
-	background: #0b3b2e;
-	color: var(--surface);
+.lp-phone :is(.lp-ar-ask, .lp-msg-out .lp-bubble):before {
+	left: auto;
+	right: -7px;
+	scale: -1 1;
 }
-.lp-phone-avatar {
-	display: grid;
-	place-items: center;
-	width: 32px;
-	height: 32px;
-	flex: none;
-	border-radius: 50%;
-	background: var(--yellow);
-	color: var(--ink);
-	font-weight: 700;
-	font-size: 14px;
+.sol-stage .lp-phone-chat {
+	justify-content: safe center;
+	gap: 6px;
 }
-.lp-phone-chat {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	justify-content: flex-end;
-	min-height: 0;
-	padding: var(--space-8) var(--space-8) var(--space-4);
-	overflow: hidden;
+.sol-stage .lp-msg.is-shown .lp-msg-inner {
+	translate: var(--pop-side, -11%) 0;
+	filter: drop-shadow(0 5px 5px #33261523);
 }
-.lp-phone-input { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8) var(--space-16); }
-.lp-phone-input > span:first-child {
-	flex: 1;
-	padding: var(--space-8) var(--space-12);
-	border-radius: 99px;
-	background: var(--surface);
-	color: var(--text-quiet);
-	font-size: 12.5px;
+.lp-phone .lp-phone-chat:has(.lp-msg) {
+	overflow: visible;
+	clip-path: inset(0 -14% 0 -14%);
 }
-.lp-phone-send {
-	display: grid;
-	place-items: center;
-	width: 34px;
-	height: 34px;
-	border-radius: 50%;
-	background: var(--wa-header);
-	color: var(--surface);
-	font-size: 13px;
+.lp-phone .lp-msg.is-shown .lp-msg-inner {
+	overflow: visible;
 }
-
+.lp-story-phone .lp-msg.is-shown:not(:has(~ .is-shown)) .lp-msg-inner {
+	translate: var(--pop-side, -12%) 0;
+	filter: drop-shadow(0 6px 6px #33261533);
+}
+.lp-phone .lp-msg-out {
+	--pop-side: 11%;
+}
+.lp-story-phone .lp-msg-inner {
+	transition: translate 350ms var(--ease);
+}
 .lp-msg {
 	display: grid;
 	grid-template-rows: 0fr;
@@ -334,7 +321,7 @@
 .lp-msg-out .lp-bubble { border-radius: 12px 4px 12px 12px; background: var(--wa-outgoing); transform-origin: right bottom; }
 .lp-msg.is-shown .lp-bubble { transform: none; }
 .lp-bubble-agent { display: block; margin-bottom: var(--space-2); color: #066b3b; font-size: 11px; font-weight: 700; }
-.lp-bubble-time { display: block; margin-top: var(--space-2); text-align: right; font-size: 11px; color: rgb(0 0 0 / 0.6); }
+
 .lp-bubble-card {
 	display: flex;
 	align-items: center;
@@ -599,7 +586,7 @@
 	.lp-story-step p { margin-top: var(--space-8); font-size: 0.92rem; }
 	.lp-story-step a, .lp-story-nav { display: none; }
 	.lp-story-phone { width: clamp(156px, calc((100svh - var(--nav) - 330px) * 9 / 18.6), 210px); }
-	.lp-story-phone .lp-phone-bar { padding-inline: var(--space-8); }
+
 	.lp-admin { padding: var(--space-8); }
 	.lp-admin-body { font-size: 12.5px; }
 	.lp-admin-timeline { display: none; }
@@ -1020,5 +1007,4 @@
 }
 @media (max-width: 479px) {
 	.lp-review { width: min(340px, calc(100vw - 48px)); }
-	.wf-review-marquee figure { max-width: calc(100vw - 32px); }
 }

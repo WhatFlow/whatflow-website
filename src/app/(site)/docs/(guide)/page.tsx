@@ -1,3 +1,4 @@
+import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DOCS_NAV } from "@/lib/docs/nav";
@@ -19,13 +20,13 @@ export default function DocsHome() {
 	return (
 		<div className="docs-page docs-home">
 			<article className="docs-article">
-				<header className="docs-header">
+				<header className="docs-header wf-resource-intro"><div>
 					<p className="docs-eyebrow">Documentation</p>
-					<h1>Everything WhatFlow does, explained</h1>
+					<h1>Your <span className="wf-mark">WhatFlow</span> guide.</h1>
 					<p className="docs-lead">
-						Guides for setting up and running WhatsApp for your Shopify store: every automation, every setting, and what to do when a message does not send.
+						Connect WhatsApp to Shopify, send your first order update and troubleshoot delivery issues.
 					</p>
-				</header>
+				</div><StoryPortrait story={{ sticker: "learn", photo:"courier",message:"Your parcel is on its way.",reply:"Can I track it?"}}/></header>
 
 				<section className="docs-home-start" aria-labelledby="docs-start">
 					<h2 id="docs-start">Start here</h2>

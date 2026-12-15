@@ -152,7 +152,7 @@ export default function McpDocsPage() {
             <span className="mcp-url-label">MCP server URL</span>
             <code>{MCP_URL}</code>
           </div>
-          <div className="mcp-chat" aria-hidden="true">
+          <div className="mcp-chat" data-reveal aria-hidden="true">
             <span className="mcp-chat-you">Which WhatsApp chats are unread?</span>
             <span className="mcp-chat-tool">list_conversations</span>
             <span className="mcp-chat-ai">Reading your Live Inbox…</span>

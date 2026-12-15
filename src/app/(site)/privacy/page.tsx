@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-[var(--paper)]">
       <div className="wf-shell wf-document">
-        <header className="wf-document-header"><h1>Privacy policy</h1><p>Last updated {lastUpdated}</p></header>
+        <header className="wf-document-header"><h1>Privacy <span className="wf-mark">policy</span></h1><p>Last updated {lastUpdated}</p></header>
         <nav aria-label="On this page" className="wf-document-toc"><h2>On this page</h2><ol>
             <li><a href="#section-1">1. Overview &amp; scope</a></li>
             <li><a href="#section-2">2. Information we collect</a></li>

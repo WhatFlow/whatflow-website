@@ -47,14 +47,13 @@ export default async function IntegrationsPage({ searchParams }: IntegrationsPag
     { key: "support", label: "AI and support" },
   ];
 
-  // Eight tiles around WhatFlow; empty slots stay dashed ("your app here").
-  const orbit = (allIntegrations.length ? allIntegrations : (DEFAULT_INTEGRATIONS as Integration[])).slice(0, 8);
 
   return (
     <div className="min-h-screen bg-[var(--paper)]">
       <PageHero
-        title="Connect WhatFlow with your entire stack."
-        accent={["entire", "stack"]}
+        story={{ sticker: "review", photo: "cafe", message: "How was your order?", reply: "I just left a review!" }}
+        title="Connect WhatsApp to your Shopify tools."
+        accent={["tools"]}
         sub={<p>Native integrations connect your Shopify store to reviews, helpdesks, marketing automation, and subscriptions.</p>}
         actions={
           <>
@@ -62,29 +61,7 @@ export default async function IntegrationsPage({ searchParams }: IntegrationsPag
             <a href="mailto:support@whatflow.tech" className="wf-btn wf-btn-ghost">Request an integration</a>
           </>
         }
-      >
-        <div className="int-orbit" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, index) => {
-            if (index === 4) {
-              return (
-                <span key="core" className="int-orbit-core">
-                  <Image src="/brand/whatflow-mark.webp" unoptimized alt="" width={64} height={64} />
-                </span>
-              );
-            }
-            const app = orbit[index < 4 ? index : index - 1];
-            if (!app) return <span key={index} className="int-orbit-empty">+</span>;
-            return (
-              <span key={app.slug} className={`int-tone-${index % 5}`} style={{ "--d": `${index * -700}ms` } as CSSProperties}>
-                <span>
-                  {app.name.charAt(0)}
-                  <small>{app.name}</small>
-                </span>
-              </span>
-            );
-          })}
-        </div>
-      </PageHero>
+      />
 
       <Section id="all-integrations" tone="paper">
         <SectionHead

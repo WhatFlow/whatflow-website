@@ -1,3 +1,4 @@
+import { MessageTime } from "../site/MessageTime";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { StackCards } from "./ScrollPrimitives";
@@ -44,7 +45,7 @@ export function ShopifyStack() {
 									<span className="lp-pdp-cart">Add to cart</span>
 									<span className="lp-pdp-wa">Order via WhatsApp</span>
 								</div>
-								<span className="lp-pdp-greet">Hi! Need help choosing a size? 👋</span>
+								<span className="lp-pdp-greet" data-reveal>Hi! Need help choosing a size? 👋</span>
 								<span className="lp-pdp-fab"><Image src="/meta-brand-assets/whatsapp-brand-assets/01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_White_RGB_2026.svg" alt="" width={26} height={26} /></span>
 							</div>
 						</Panel>,
@@ -69,23 +70,23 @@ export function ShopifyStack() {
 							</div>
 						</Panel>,
 						<Panel key="report" kicker="Store Report" tone="var(--forest)" dark title="Your numbers, by text." body="Text “report week” from an authorized number and get sales, top products, returns, traffic and WhatsApp recovery back on WhatsApp, powered by ShopifyQL.">
-							<div className="lp-report">
-								<span className="lp-report-ask">report week</span>
-								<div className="lp-report-reply">
-									<b>📊 Last 7 days</b>
+							<div className="lp-report" data-reveal>
+								<span className="lp-report-ask wa-surface wa-right">report week<MessageTime time="10:24" read/></span>
+								<div className="lp-report-reply wa-surface">
+									<b>Last 7 days</b>
 									<span>Sales <strong>$18,240</strong> <em>▲ 12%</em></span>
 									<span>Orders <strong>312</strong></span>
 									<span>Top product <strong>Linen Shirt</strong></span>
 									<span>Online store sessions <strong>9,870</strong></span>
-									<span>WhatsApp recovery <strong>$2,130</strong></span>
+									<span>WhatsApp recovery <strong>$2,130</strong></span><MessageTime time="10:25"/>
 								</div>
 							</div>
 						</Panel>,
 						<Panel key="templates" kicker="Templates" tone="var(--lilac)" title="46 templates. No blank pages." body="Start from a ready-made library, then personalize with about 50 order variables, product images from the order, and quick-reply, link, call or copy-code buttons.">
-							<div className="lp-tpl">
-								<div className="lp-tpl-card">
-									<span className="lp-tpl-img">📦</span>
-									<p>Hi <i>{"{{First Name}}"}</i>, order <i>{"{{Order Name}}"}</i> is on its way! Track it here: <i>{"{{Tracking URL}}"}</i></p>
+							<div className="lp-tpl" data-reveal>
+								<div className="lp-tpl-card wa-surface">
+									<Image className="lp-tpl-img" src="/brand/stories/shoes.webp" alt="Weekend sneakers" unoptimized width={640} height={460} />
+									<p>Hi <i>{"{{First Name}}"}</i>, order <i>{"{{Order Name}}"}</i> is on its way! Track it here: <i>{"{{Tracking URL}}"}</i><MessageTime time="10:24"/></p>
 									<span className="lp-tpl-btn">Track order</span>
 								</div>
 								<div className="lp-tpl-vars">

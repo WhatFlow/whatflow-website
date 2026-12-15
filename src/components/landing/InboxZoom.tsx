@@ -1,5 +1,6 @@
 "use client";
 
+import {MessageTime} from "../site/MessageTime";
 import { useEffect, useRef } from "react";
 import { useScrollScene } from "./useScrollScene";
 
@@ -71,10 +72,10 @@ export function InboxZoom() {
 										<span className="lp-countdown">⏱ 21h 48m left to reply</span>
 										<span className="lp-assign">Assigned · Sara</span>
 									</div>
-									<div className="lp-inbox-messages">
-										<p className="lp-im lp-im-out">📦 Your order #1027 is on the way! It should arrive Thursday.</p>
-										<p className="lp-im lp-im-in">Amazing! Could I swap the shirt to a size L?</p>
-										<p className="lp-im lp-im-out lp-im-typing">Done ✅ Swapped to L before it leaves the warehouse.<span className="lp-caret" /></p>
+									<div className="lp-inbox-messages" data-reveal>
+										<p className="lp-im lp-im-out">📦 Your order #1027 is on the way! It should arrive Thursday.<MessageTime time="10:22" read /></p>
+										<p className="lp-im lp-im-in">Amazing! Could I swap the shirt to a size L?<MessageTime time="10:23" /></p>
+										<p className="lp-im lp-im-out lp-im-typing">Done ✅ Swapped to L before it leaves the warehouse.<MessageTime time="10:24" read /></p>
 									</div>
 									<div className="lp-inbox-composer"><span>Reply, or type / for quick replies</span><b>Send</b></div>
 								</div>

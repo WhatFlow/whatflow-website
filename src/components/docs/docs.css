@@ -1,11 +1,11 @@
 /* ─── Help center (/docs) ─────────────────────────────────────────────
-   Calmer than the marketing pages: thin rules, one reading column,
-   brand green for state and links only. */
+   A single reading column with shared brand controls and navigation. */
 
 .docs-shell {
 	--docs-line: #e4e1d8;
 	--docs-soft: #f3f0e7;
 	--docs-sidebar: 272px;
+	grid-template-columns:minmax(0,1fr);
 	--docs-top: calc(var(--nav) + 8px);
 	display: grid;
 	max-width: 1440px;
@@ -173,7 +173,7 @@
 
 /* Page grid: article + "On this page" */
 .docs-main { min-width: 0; }
-.docs-page { display: grid; gap: 40px; padding: 32px 0 80px; }
+.docs-page { display: grid; grid-template-columns:minmax(0,1fr); gap: 40px; padding: 32px 0 80px; }
 @media (min-width: 1024px) { .docs-page { padding-top: 48px; } }
 @media (min-width: 1280px) { .docs-page { grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; } }
 .docs-article { min-width: 0; max-width: 760px; }
@@ -362,7 +362,9 @@
 	color: var(--ink);
 	font-size: 0.92em;
 	font-weight: 600;
-	white-space: nowrap;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	box-decoration-break: clone;
 }
 .docs-settings { border: 1px solid var(--docs-line); border-radius: 12px; background: var(--surface); }
 .docs-setting { padding: 14px 18px; }
@@ -454,4 +456,191 @@
 @media (prefers-reduced-motion: reduce) {
 	.docs-card, .docs-home-steps a { transition: none; }
 	.docs-card:hover, .docs-home-steps a:hover { transform: none; }
+}
+
+/* Use the site typography and controls around an uninterrupted reading column. */
+.docs-page.docs-home {
+	grid-template-columns: minmax(0, 1fr);
+}
+.docs-home .docs-article {
+	width: 100%;
+	max-width: none;
+}
+.docs-shell .docs-header {
+	border-bottom: 2px solid black;
+}
+.docs-shell .docs-eyebrow {
+	display: inline-block;
+	background: var(--mint);
+	color: black;
+	border: 2px solid black;
+	box-shadow: 2px 2px black;
+	border-radius: 999px;
+	font: 800 12px/1.25 var(--brand-face);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 6px 12px;
+	margin-bottom: 20px;
+}
+.docs-shell .docs-header h1 {
+	font-size: clamp(30px, 3.45vw, 50px);
+}
+.docs-shell .docs-lead {
+	font-size: 17px;
+	line-height: 1.55;
+}
+.docs-home .wf-resource-intro {
+	padding-top: 0;
+	gap: 32px;
+}
+.docs-home .wf-resource-intro .wf-portrait {
+	aspect-ratio: 1.15;
+}
+.docs-shell :is(.docs-home-start h2, .docs-home-heading, .docs-home-group h3, .docs-nav-heading, .docs-toc-title) {
+	font-family: var(--brand-face);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	text-transform: uppercase;
+	color: black;
+}
+.docs-shell :is(.docs-home-start h2, .docs-home-heading) {
+	font-size: clamp(24px, 2.6vw, 34px);
+}
+.docs-shell .docs-home-group h3 {
+	font-size: 20px;
+	padding-bottom: 12px;
+	border-bottom: 2px solid black;
+}
+.docs-shell .docs-home-group li + li {
+	border-top: 1px solid #0002;
+}
+.docs-shell .docs-home-group a {
+	padding-block: 13px;
+}
+.docs-shell :is(.docs-nav-link, .docs-home-group a):hover {
+	background: var(--mint);
+}
+.docs-shell .docs-nav-link[aria-current="page"] {
+	background: var(--green);
+	color: black;
+	font-weight: 700;
+	box-shadow: inset 0 0 0 2px black;
+}
+.docs-shell .docs-search-trigger,
+.docs-search-dialog,
+.docs-shell .docs-card,
+.docs-shell .docs-pager-link,
+.docs-shell .docs-home-steps a {
+	border: 2px solid black;
+	box-shadow: 3px 3px black;
+	background: white;
+}
+.docs-shell .docs-search-trigger {
+	color: black;
+}
+.docs-shell .docs-home-steps {
+	gap: 18px;
+}
+.docs-shell .docs-home-steps li:nth-child(1) a {
+	background: var(--mint);
+}
+.docs-shell .docs-home-steps li:nth-child(2) a {
+	background: var(--sky);
+}
+.docs-shell .docs-home-steps li:nth-child(3) a {
+	background: #ffe8a4;
+}
+.docs-shell .docs-home-steps a > span:last-child {
+	color: #212821;
+}
+.docs-shell .docs-home-num,
+.docs-shell .docs-step::before {
+	border: 2px solid black;
+	background: white;
+	box-shadow: 2px 2px black;
+	color: black;
+	font-weight: 800;
+}
+.docs-shell .docs-step::after {
+	background: #111;
+}
+.docs-shell .docs-toc ul {
+	border-left: 2px solid #0002;
+}
+.docs-shell .docs-toc a[aria-current="location"] {
+	border-left-color: black;
+	background: var(--mint);
+}
+.docs-shell .docs-toc-inline {
+	border: 2px solid black;
+}
+.docs-shell .docs-prose .docs-callout {
+	border: 1.5px solid black;
+	box-shadow: 3px 3px black;
+}
+.docs-shell .docs-prose :is(pre, table) {
+	border-color: #111;
+}
+.docs-shell .docs-footer {
+	border-top: 2px solid black;
+}
+.docs-shell .docs-mobilebar {
+	border-bottom: 2px solid black;
+}
+.docs-shell .docs-mobilebar .docs-search-trigger {
+	flex: none;
+}
+@media (min-width: 1024px) {
+	.docs-shell .docs-sidebar {
+		border-right: 2px solid black;
+		padding-right: 20px;
+	}
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+	.docs-home .wf-resource-intro {
+		grid-template-columns: 1fr 0.9fr;
+		gap: 20px;
+	}
+	.docs-home .wf-resource-intro .wf-portrait {
+		min-height: 280px;
+	}
+}
+@media (max-width: 799px) {
+	.docs-home .wf-resource-intro .wf-portrait {
+		aspect-ratio: 1.6;
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	.docs-shell :is(.docs-pager-link, .docs-card, .docs-home-steps a):hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 5px 5px black;
+	}
+}
+.docs-shell :is(.docs-pager-link, .docs-card, .docs-home-steps a, .docs-search-trigger):active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px black;
+}
+
+.docs-prose {
+	overflow-wrap: anywhere;
+}
+.docs-table {
+	max-width: 100%;
+	overscroll-behavior-inline: contain;
+}
+.docs-table table {
+	overflow-wrap: normal;
+}
+.docs-search-results [aria-selected="true"] button {
+	background: var(--mint);
+	box-shadow: inset 0 0 0 2px black;
+}
+.docs-search-dialog .docs-search-field {
+	border-bottom: 2px solid black;
+}
+.docs-search-dialog .docs-search-close {
+	color: black;
+	background: white;
+	border: 1.5px solid black;
+	box-shadow: 2px 2px black;
 }

@@ -1,71 +1,195 @@
 "use client";
 
+import { Sticker } from "../site/Sticker";
+import { MessageTime } from "../site/MessageTime";
 import Image from "next/image";
-import { Fragment } from "react";
+import Link from "next/link";
+import { stories } from "./hero-stories";
+import { useEffect, useRef, useState } from "react";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
-import { HeroScene } from "./HeroScene";
-import { useScrollScene } from "./useScrollScene";
+import { APP_RATINGS } from "@/lib/app-ratings";
 
-const headline = [["Your", "store,"], ["now", "chatting"], ["on", "WhatsApp."]];
+const STORY_DURATION = 8000;
+
+export function Arrow({ back = false }: { back?: boolean }) {
+	return (
+		<svg
+			aria-hidden="true"
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.7"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			style={{ transform: back ? "rotate(180deg)" : undefined }}
+		>
+			<path d="M4 12h16m-7-7 7 7-7 7" />
+		</svg>
+	);
+}
 
 export function Hero() {
-	const [ref] = useScrollScene<HTMLElement>({ mode: "exit" });
-	let wordIndex = 0;
-	return (
-		<section ref={ref} className="lp-hero" aria-labelledby="lp-hero-title">
-			<div className="lp-shell lp-hero-grid">
-				<div className="lp-hero-copy">
-					<span className="lp-chip lp-load" style={{ "--d": "0ms" } as React.CSSProperties}>
-						<Image src="/shopify-brand-assets/02-glyph/svg/glyph-color.svg" width={16} height={16} alt="" />
-						<span aria-hidden="true">×</span>
-						<Image src="/meta-brand-assets/whatsapp-brand-assets/01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_Green_RGB_2026.svg" width={16} height={16} alt="" />
-						WhatsApp for Shopify
-					</span>
-					<h1 id="lp-hero-title" className="lp-hero-title">
-						{headline.map((line, lineIndex) => (
-							<span key={lineIndex} className="lp-hero-line">
-								{line.map((word) => {
-									const delay = 120 + wordIndex++ * 90;
-									const accent = word === "WhatsApp.";
-									return (
-										<Fragment key={word}>
-											<span className="lp-word-mask">
-												<span className={`lp-word ${accent ? "lp-word-accent" : ""}`} style={{ "--d": `${delay}ms` } as React.CSSProperties}>
-													{word}
-													{accent && (
-														<svg className="lp-scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-															<path d="M4 16 C 60 4, 120 22, 180 10 S 270 8, 296 14" />
-														</svg>
-													)}
-												</span>
-											</span>{" "}
-										</Fragment>
-									);
-								})}
-							</span>
-						))}
-					</h1>
-					<p className="lp-hero-sub lp-load" style={{ "--d": "700ms" } as React.CSSProperties}>
-						WhatFlow sends the messages your Shopify store should be sending: cart reminders, COD confirmations and shipping updates. Every reply lands in one team inbox.
-					</p>
-					<div className="lp-hero-ctas lp-load" style={{ "--d": "820ms" } as React.CSSProperties}>
-						<a href={getShopifyAppUrl("hero_cta")} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn-green">
-							Install on Shopify
-						</a>
-						<a href="#see-it-work" className="lp-btn lp-btn-ghost">
-							Watch it work
-						</a>
-					</div>
-					<ul className="lp-hero-trust lp-load" style={{ "--d": "940ms" } as React.CSSProperties}>
-						<li><Image src="/shopify-brand-assets/02-glyph/svg/glyph-color.svg" width={15} height={15} alt="" /> Built for Shopify</li>
-						<li><Image src="/brand/meta-lockup.webp" unoptimized width={42} height={13} alt="Meta" /> Tech Partner</li>
-						<li><span className="lp-stars" aria-hidden="true">★★★★★</span> 5.0 on Shopify</li>
-						<li>Free plan</li>
-					</ul>
-				</div>
+	const [index, setIndex] = useState(0);
+	const story = stories[index];
+	const hero = useRef<HTMLElement>(null);
+	const [paused, setPaused] = useState(false);
+	const [visible, setVisible] = useState(false);
+	const [reading, setReading] = useState(false);
+	const running = visible && !paused && !reading;
 
-				<HeroScene />
+	useEffect(() => {
+		const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const respectMotion = () => {
+			if (motion.matches) setPaused(true);
+		};
+		respectMotion();
+		motion.addEventListener("change", respectMotion);
+		let inView = false;
+		const sync = () => setVisible(inView && !document.hidden);
+		const observer = new IntersectionObserver(([entry]) => {
+			inView = entry.isIntersecting;
+			sync();
+		});
+		if (hero.current) observer.observe(hero.current);
+		document.addEventListener("visibilitychange", sync);
+		return () => {
+			observer.disconnect();
+			document.removeEventListener("visibilitychange", sync);
+			motion.removeEventListener("change", respectMotion);
+		};
+	}, []);
+
+	useEffect(() => {
+		if (!running) return;
+		const next = (index + 1) % stories.length;
+		for (const asset of [stories[next].photo, stories[next].image]) {
+			const image = new window.Image();
+			image.src = `/brand/stories/${asset}.webp`;
+		}
+		const timer = window.setTimeout(() => setIndex(next), STORY_DURATION);
+		return () => window.clearTimeout(timer);
+	}, [index, running]);
+
+	return (
+		<>
+			<section ref={hero} className="story-hero" aria-labelledby="story-headline" aria-roledescription="carousel">
+				<div className="story-photo" data-photo={story.photo} key={story.photo}>
+					<Image src={`/brand/stories/${story.photo}.webp`} alt="" fill unoptimized priority />
+				</div>
+				<div className="story-frame">
+					<div className="story-intro">
+						<h1 id="story-headline">
+							Turn WhatsApp
+							<br />
+							chats into <em>sales.</em>
+						</h1>
+						<div className="story-description">
+							{stories.map((item, i) => (
+								<p key={item.label} aria-hidden={i !== index}>
+									{item.description}
+								</p>
+							))}
+						</div>
+						<div className="story-actions">
+							<a
+								href={getShopifyAppUrl("hero_cta")}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="story-install"
+							>
+								<Image src="/shopify-brand-assets/02-glyph/svg/glyph-black.svg" width={21} height={23} alt="" /> Install
+								on Shopify
+							</a>
+							<a href="#see-it-work">
+								See how it works <Arrow />
+							</a>
+						</div>
+					</div>
+					<div className="story-chat" aria-live={running ? "off" : "polite"} aria-atomic="true">
+						<div key={story.label} className="story-sequence">
+							<Sticker name={story.sticker} />
+							<span className="story-stamp">
+								<Image src="/shopify-brand-assets/02-glyph/svg/glyph-black.svg" width={16} height={18} alt="" />
+								{story.result}
+							</span>
+							<div className="story-sent">
+								<div className="story-item">
+									<Image src={`/brand/stories/${story.image}.webp`} width={50} height={50} alt="" unoptimized />
+									<div>
+										<strong>{story.product}</strong>
+										<span>{story.detail}</span>
+									</div>
+								</div>
+								{story.message}
+								<MessageTime time="10:24" />
+							</div>
+							<div className="story-reply">
+								{story.reply}
+								<span className="story-reaction" aria-hidden="true">
+									{story.reaction}
+								</span>
+								<MessageTime time="10:25" read />
+							</div>
+						</div>
+					</div>
+					<div className="story-controls">
+						<button
+							aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+							onClick={() => setPaused((value) => !value)}
+						>
+							<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+								<path d={paused ? "M4 2L16 9L4 16Z" : "M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"} />
+							</svg>
+						</button>
+						{[-1, 1].map((step) => (
+							<button
+								key={step}
+								aria-label={step < 0 ? "Previous conversation" : "Next conversation"}
+								onClick={() => setIndex((index + step + stories.length) % stories.length)}
+							>
+								<Arrow back={step < 0} />
+							</button>
+						))}
+						<div>
+							<span>
+								{String(index + 1).padStart(2, "0")} / {stories.length}
+							</span>
+							<Link
+								href={`/docs/${story.guide}`}
+								prefetch={false}
+								onMouseEnter={() => setReading(true)}
+								onMouseLeave={() => setReading(false)}
+								onFocus={() => setPaused(true)}
+							>
+								{story.label} <Arrow />
+							</Link>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div className="story-trust">
+				<a href={APP_RATINGS.api.url + "#reviews"}>
+					<span aria-hidden="true">★★★★★</span> {APP_RATINGS.api.rating.toFixed(1)} on Shopify
+				</a>
+				<div>
+					<Image width={22} height={24} src="/shopify-brand-assets/02-glyph/svg/glyph-color.svg" alt="" /> Built for
+					Shopify
+				</div>
+				<div>
+					<Image width={69} height={20} unoptimized src="/brand/meta-lockup.webp" alt="Meta" /> Tech Partner
+				</div>
+				<div>
+					<Image
+						width={24}
+						height={24}
+						src="/meta-brand-assets/whatsapp-brand-assets/01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_Green_RGB_2026.svg"
+						alt=""
+					/>{" "}
+					Official WhatsApp API
+				</div>
 			</div>
-		</section>
+		</>
 	);
 }

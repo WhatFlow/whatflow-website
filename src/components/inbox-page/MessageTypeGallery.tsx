@@ -26,8 +26,8 @@ export function MessageTypeGallery() {
       <SectionHead
         center
         kicker="Meta Cloud API compliant"
-        title={<>11 message bubble types, <Hl>1 powerful inbox.</Hl></>}
-        sub={<>Whether your customer sends a voice note, a photo of a damaged box, or an interactive button click, WhatFlow renders every native WhatsApp message format in the inbox.</>}
+        title={<><Hl>11 ways</Hl> to message shoppers.</>}
+        sub={<>Choose a format to see how it appears in a conversation.</>}
       />
       <div className="mt-14 space-y-10">
 
@@ -51,16 +51,12 @@ export function MessageTypeGallery() {
 
         {/* Live Bubble Showcase Card */}
         <div data-reveal className="ib-chat max-w-2xl mx-auto p-6 sm:p-8" data-framed>
-          <div className="text-xs font-mono text-white/65 mb-4 pb-2 border-b border-white/10 flex justify-between">
-            <span>Rendering: {MESSAGE_TYPES.find((m) => m.id === activeType)?.name}</span>
-            <span className="text-[var(--green)]">Official spec</span>
-          </div>
           <div key={activeType} className="ib-swap">
           {activeType === "text" && (
             <WhatsAppBubble sender="bot" time="10:14 AM">
               Hi Emma! Your <strong>Summer Capsule Order</strong> has been confirmed.
               <br /><br />
-              Use code <em>VIPGIFT</em> at checkout. ~Expired yesterday~ Now extended!
+              Use code <em>VIPGIFT</em> at checkout. <s>Expired yesterday</s> Now extended!
             </WhatsAppBubble>
           )}
 
@@ -70,11 +66,11 @@ export function MessageTypeGallery() {
               time="10:15 AM"
               media={{
                 type: "image",
-                title: "Lumiere Silk Slip Dress",
+                title: "Apricot cotton tees",url:"/brand/stories/linen.webp",
                 subtitle: "High resolution • Tap to expand full-screen",
               }}
             >
-              Here is the updated photo of the sage green fabric under natural daylight as requested!
+              Here is the updated photo of the apricot fabric under natural daylight as requested!
             </WhatsAppBubble>
           )}
 
@@ -83,12 +79,11 @@ export function MessageTypeGallery() {
               sender="bot"
               time="10:16 AM"
               media={{
-                type: "image",
-                title: "How to Style Your Linen Blazer (0:45)",
+                type:"video",url:"/brand/stories/headset.webp",title:"How to pair your headphones",
                 subtitle: "MP4 Video • Tap to play in-chat",
               }}
             >
-              Our stylist prepared this 45-second styling video for your new order.
+              Here’s how to pair your new headphones.
             </WhatsAppBubble>
           )}
 
@@ -120,12 +115,7 @@ export function MessageTypeGallery() {
           )}
 
           {activeType === "sticker" && (
-            <div className="flex justify-end my-2">
-              <div className="bg-[var(--wa-outgoing)] p-3 rounded-[20px] border border-[#C1ECC0] text-center">
-                <div className="text-5xl my-1">🎉</div>
-                <div className="text-[10px] text-[var(--text-neutral)] font-mono">Animated Sticker • WebP</div>
-              </div>
-            </div>
+<WhatsAppBubble sender="bot" time="10:19 AM"><span className="text-5xl" role="img" aria-label="Party popper sticker">🎉</span></WhatsAppBubble>
           )}
 
           {activeType === "location" && (
@@ -133,7 +123,7 @@ export function MessageTypeGallery() {
               sender="bot"
               time="10:20 AM"
               media={{
-                type: "image",
+                type: "location",
                 title: "Lumiere Flagship Store (SoHo, NY)",
                 subtitle: "482 Broadway, New York, NY 10013",
               }}

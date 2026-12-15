@@ -4,6 +4,8 @@ import { Bricolage_Grotesque, Inter, Space_Grotesk } from "next/font/google";
 import "@/components/site/tokens.css";
 import "../globals.css";
 import "@/components/site/site.css";
+import "@/components/site/editorial.css";
+import "@/components/site/public-pages.css";
 import { SiteMotion } from "@/components/site/SiteMotion";
 
 import { Navbar } from "@/components/Navbar";
@@ -23,7 +25,7 @@ const spaceGrotesk = Space_Grotesk({
 	variable: "--font-space-grotesk",
 });
 
-// Wordmark only; headlines stay in Space Grotesk.
+// Heavy display face for the wordmark and marketing headlines.
 const bricolage = Bricolage_Grotesque({
 	subsets: ["latin"],
 	weight: "800",
@@ -110,7 +112,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${bricolage.variable}`}>
 			<head>
-				<link rel="icon" href="/logo.svg" type="image/svg+xml" />
+				<link rel="icon" href="/brand/whatflow-logo.png" type="image/png" />
 				<link rel="alternate" type="application/json" title="WhatFlow service capabilities" href="/ai/service.json" />
 				<link
 					rel="alternate"

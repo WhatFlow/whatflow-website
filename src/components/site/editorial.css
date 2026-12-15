@@ -1,0 +1,770 @@
+:root {
+	--paper: #fdfbf7;
+	--forest: #071e17;
+	--ink: #111;
+	--mint: #d1f5d3;
+	--green: #00d261;
+	--rule: #000;
+	--lift: 4px 4px 0 #000;
+	--brand-face: var(--font-bricolage), var(--display);
+	--chat-paper: #f4efe7 url(/brand/chat-paper.svg);
+	--chat-depth: 0 2px 3px #0001, 0 12px 24px -6px #31241735;
+}
+body .wf-nav {
+	border-bottom: 2px solid var(--rule);
+	height: var(--nav);
+	box-shadow: none;
+}
+body .wf-nav-inner {
+	max-width: 1320px;
+	width: 88%;
+	padding: 0;
+	gap: 24px;
+}
+.wf-nav .wf-nav-links {
+	margin: auto;
+}
+.wf-nav .wf-logo {
+	margin: 0;
+}
+body .wf-logo-word {
+	font-size: 26px;
+}
+body .wf-nav-link {
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+}
+body .wf-nav-live {
+	animation: none;
+	background: #0aca64;
+}
+body .wf-nav-menu,
+body .wf-nav-burger {
+	border: 2px solid black;
+	box-shadow: var(--lift);
+}
+body .wf-nav-menu {
+	color: var(--ink);
+}
+body .wf-nav-burger {
+	margin-left: auto;
+}
+body .wf-nav[data-home="true"][data-scrolled="false"] {
+	background: transparent;
+	border-bottom-color: #ffffff26;
+	color: white;
+}
+.wf-nav[data-home="true"][data-scrolled="false"] :is(.wf-logo-word, .wf-nav-link) {
+	color: white;
+}
+.wf-nav[data-home="true"][data-scrolled="false"] .wf-nav-link:hover {
+	background: #ffffff20;
+}
+
+body :is(.wf-btn, .lp-btn, .story-install, .wf-compose-field, .wf-compose-send) {
+	border: 2px solid black;
+	box-shadow: var(--lift);
+	font: 800 14px/1.2 var(--brand-face);
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	transition:
+		transform 150ms var(--ease),
+		box-shadow 150ms var(--ease),
+		background-color 150ms;
+}
+body :is(.wf-btn-green, .story-install, .wf-nav-cta) {
+	background: var(--green);
+	color: black;
+}
+body .wf-nav-cta {
+	padding: 11px 18px;
+}
+body :is(.wf-btn-ghost, .lp-btn-ghost),
+body .wf-hero[data-tone="dark"] .wf-btn-ghost,
+body .wf-hero[data-tone="dark"] .wf-btn-ghost:hover {
+	border-color: black;
+	color: black;
+	background: white;
+}
+@media (hover: hover) and (pointer: fine) {
+	body :is(.wf-btn, .lp-btn, .story-install, .wf-compose-field, .wf-compose-send):hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px black;
+	}
+}
+body :is(.wf-btn, .lp-btn, .story-install, .wf-compose-field, .wf-compose-send):active {
+	transform: translate(3px, 3px);
+	box-shadow: 1px 1px black;
+}
+body
+	:is(
+		.wf-btn,
+		.lp-btn,
+		.story-controls button,
+		.flow-row button,
+		.flow-question button,
+		.story-actions a
+	):focus-visible {
+	outline: 3px solid #2563eb;
+	outline-offset: 4px;
+}
+body aside[aria-label="WhatFlow support"] a {
+	width: 49px;
+	height: 49px;
+	border: 2px solid black;
+	border-radius: 50%;
+	box-shadow: 3px 3px black;
+}
+body :is(.wf-hero, .wf-hero[data-tone="dark"], .wf-pricing-header, .wf-directory-header, .wf-editorial-header) {
+	background-image: none;
+	border-color: var(--rule);
+	border-width: 0 0 2px;
+}
+body :is(.wf-hero-title, .wf-h2, .lp-h2, .wf-directory-header h1, .wf-pricing-header h1) {
+	font-family: var(--brand-face);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: -0.046em;
+	line-height: 1.01;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+body .wf-hero-meta {
+	border-top: 2px solid var(--rule);
+	font-weight: 500;
+}
+
+body
+	:is(
+		.wf-card,
+		.pr-calc,
+		.pr-plan,
+		.lp-acard,
+		.lp-panel,
+		.lp-window,
+		.lp-dash,
+		.lp-review,
+		.lp-ar-rule,
+		.lp-admin-mock,
+		.ib-workbench
+	) {
+	border: 2px solid black;
+	box-shadow: var(--lift);
+}
+body :is(.wf-section, .lp-faq, .wf-cta) {
+	border-width: 2px 0 0;
+	border-color: black;
+}
+body .wf-cta {
+	background: var(--mint);
+	padding: 100px 0;
+}
+body .wf-cta-title {
+	font: 800 clamp(31px, 6.6vw, 96px)/1 var(--brand-face);
+	text-transform: uppercase;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+body .wf-cta-title span {
+	transform: none;
+}
+
+body .wf-cta-title span:last-child {
+	color: var(--green);
+	-webkit-text-stroke: 0.045em black;
+	paint-order: stroke fill;
+	text-shadow: 0.04em 0.04em black;
+}
+body .wf-compose-send {
+	background: var(--green);
+	color: black;
+}
+body .wf-footer-word {
+	color: #a7ebbc;
+	-webkit-text-stroke: 0;
+}
+body .lp-faq-list details,
+body .lp-faq-list details[open] {
+	border: 0;
+	border-bottom: 2px solid var(--rule);
+	background: transparent;
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+}
+body .lp-faq-list summary {
+	padding: 22px 0;
+	font-weight: 550;
+	font-size: 17px;
+}
+body .lp-faq-list summary span {
+	border: 0;
+}
+body .lp-faq-list p {
+	padding-left: 0;
+}
+@media (max-width: 1130px) {
+	body .wf-nav-inner {
+		gap: 8px;
+	}
+	body .wf-nav-link {
+		padding-inline: 8px;
+	}
+}
+body .wf-nav[data-scrolled="true"] {
+	border-color: var(--rule);
+	box-shadow: none;
+}
+body .wf-nav-link[aria-current="page"],
+body .wf-nav-link[data-active="true"] {
+	background: var(--mint);
+	color: #08623c;
+}
+body .wf-hero-title {
+	margin-top: 0;
+}
+body .wf-hero:has(.wf-portrait) {
+	padding-block: clamp(44px, 5vw, 88px);
+}
+.wf-portrait {
+	position: relative;
+	aspect-ratio: 1.08;
+	border-radius: 22px;
+	container-type: inline-size;
+	isolation: isolate;
+	border: 2px solid black;
+	box-shadow: 6px 6px black;
+}
+.wf-portrait img {
+	border-radius: 19px;
+	object-fit: cover;
+	z-index: -1;
+}
+.wf-portrait .wf-exchange-hero {
+	inset: auto -4% 6%;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	height: auto;
+	font-size: clamp(12px, 3.35cqw, 18px);
+	font-weight: 500;
+}
+/* Message surfaces stay neutral, with depth reserved for the floating layer. */
+body
+	:is(
+		.wa-surface,
+		.lp-im,
+		.wfrt-bubble,
+		.docs-preview-bubble,
+		.wf-message,
+		.story-sent,
+		.story-reply,
+		.shopper-chats b
+	) {
+	position: relative;
+	font-family: Arial, sans-serif;
+	color: #111b21;
+	font-weight: 400;
+	letter-spacing: 0;
+	border: 0;
+	border-radius: 0 12px 12px 12px;
+	box-shadow: var(--chat-depth);
+	background: white;
+	rotate: none;
+}
+body .wf-message {
+	filter: none;
+	position: absolute;
+	padding: 0.56em 0.72em;
+	gap: 0.45em;
+}
+body
+	:is(
+		.wa-surface.wa-right,
+		.wa-example[data-side="out"] .wa-surface,
+		.lp-im-out,
+		.wfrt-bubble,
+		.wf-sent,
+		.story-reply,
+		.shopper-chats > div:nth-child(even) b
+	) {
+	background: #d9fdd3;
+	border-radius: 12px 0 12px 12px;
+}
+body .wf-message:after {
+	display: none;
+}
+body
+	:is(
+		.wa-surface,
+		.lp-im,
+		.wfrt-bubble,
+		.docs-preview-bubble,
+		.wf-message,
+		.story-sent,
+		.story-reply,
+		.shopper-chats b,
+		.flow-thread .flow-question,
+		.flow-thread .wa-out
+	):before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -9px;
+	right: auto;
+	width: 10px;
+	height: 13px;
+	background: inherit;
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+	scale: 1;
+}
+body
+	:is(
+		.wa-surface.wa-right,
+		.wa-example[data-side="out"] .wa-surface,
+		.lp-im-out,
+		.wfrt-bubble,
+		.wf-sent,
+		.story-reply,
+		.shopper-chats > div:nth-child(even) b,
+		.flow-thread .wa-out
+	):before {
+	left: auto;
+	right: -9px;
+	scale: -1 1;
+}
+body .wa-time {
+	display: inline-flex;
+	float: right;
+	align-items: center;
+	gap: 3px;
+	margin: 0.42em 0 0 0.65em;
+	white-space: nowrap;
+	font:
+		400 11px/1.2 Arial,
+		sans-serif;
+	color: #667781;
+}
+body .wf-message .wa-time {
+	font-size: 0.68em;
+	margin: 0;
+}
+body .lp-bubble .wa-time {
+	font-size: 10px;
+}
+/* The existing reveal observer starts each conversation once, as it enters view. */
+.wf-js :is(.wf-exchange, .shopper-chats)[data-reveal] {
+	transform: none;
+	transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes message-flight {
+		from {
+			opacity: 0;
+			transform: translate3d(var(--flight-x, -70px), var(--flight-y, 36px), 0) rotate(var(--flight-turn, -6deg))
+				scale(0.84);
+		}
+		75% {
+			opacity: 1;
+		}
+	}
+	.wf-exchange[data-in] .wf-message {
+		animation: message-flight 500ms var(--ease) backwards;
+	}
+	.wf-exchange .wf-sent {
+		--flight-x: 72px;
+		--flight-turn: 6deg;
+	}
+	.wf-exchange[data-in] .wf-received {
+		animation-delay: 500ms;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.wf-js :is(.wf-exchange, .shopper-chats, .story-note)[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+body .wf-portrait .wf-sent {
+	align-self: flex-end;
+}
+body .wf-compose {
+	box-shadow: none;
+}
+body .wf-compose .wf-compose-field {
+	border: 2px solid black;
+	box-shadow: var(--lift);
+	font-weight: 800;
+}
+body .wf-cta:has(.wf-exchange) {
+	padding-block: 104px;
+}
+.wf-emphasis {
+	font: inherit;
+	color: #007a39;
+}
+:is([data-light="true"], [data-tone="dark"]) .wf-emphasis {
+	color: #8bf8ad;
+}
+body .wf-pricing-header {
+	padding-block: clamp(44px, 6vw, 100px);
+	text-align: center;
+}
+body .wf-pricing-header :is(h1, p) {
+	margin-inline: auto;
+}
+body .wf-pricing-header p {
+	font-size: 18px;
+	max-width: 60ch;
+	margin-block: 22px 32px;
+}
+body .wf-pricing-header nav {
+	justify-content: center;
+}
+body .wf-pricing-header + section {
+	padding-top: 56px;
+}
+body .wf-pricing-header + section .wf-head {
+	text-align: left;
+}
+body .wf-pricing-header + section .wf-head p {
+	margin-left: 0;
+	max-width: 70ch;
+}
+body .wf-pricing-header + section .wf-h2 {
+	font-size: 38px;
+}
+
+body
+	:is(
+		.wf-features-chip,
+		.lp-acard-tag,
+		.sol-sticker,
+		.pr-badge,
+		.int-filter a,
+		.ib-tab,
+		.wf-pill,
+		.lp-faq-list summary span
+	) {
+	border: 2px solid black;
+	box-shadow: 2px 2px black;
+}
+body .wf-section .pr-plan[data-featured="true"] {
+	box-shadow: 6px 6px black;
+}
+@media (hover: hover) and (pointer: fine) {
+	body .wf-card[data-hover]:hover,
+	body .wf-section .pr-plan:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px black;
+	}
+}
+body .wf-section + .wf-section {
+	border-top: 2px solid var(--rule);
+}
+body .wf-mobile {
+	border-width: 1px 0 0;
+}
+body .wf-mobile-link {
+	border-width: 0 0 2px;
+}
+@media (max-width: 1199px) {
+	body .wf-cta:has(.wf-exchange) {
+		padding: 163px 0 82px;
+	}
+}
+@media (max-width: 1023px) {
+	.wf-portrait {
+		max-height: 460px;
+		width: 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html.scroll-smooth {
+		scroll-behavior: auto;
+	}
+}
+body .wf-directory-header,
+body .wf-pricing-header,
+body .wf-editorial-header {
+	border-width: 0 0 2px;
+}
+body .wf-pricing-header + section .wf-head .wf-lead {
+	margin-inline: 0;
+}
+body .wf-fnav {
+	border-bottom: 2px solid var(--rule);
+}
+body .wf-fnav-track a[aria-current="true"],
+body .wf-card .wf-pill {
+	box-shadow: none;
+	border: none;
+}
+body .wf-exchange .wf-message {
+	position: relative;
+	inset: auto;
+	max-width: 92%;
+	box-shadow: var(--chat-depth);
+}
+@media (max-width: 850px) {
+	body:has(.wf-nav[data-scrolled="false"]):has(.story-hero, .wf-portrait) aside[aria-label="WhatFlow support"] {
+		visibility: hidden;
+	}
+	body .wf-portrait .wf-exchange {
+		right: -2%;
+		left: -2%;
+	}
+	body .wf-portrait .wf-message {
+		font-size: clamp(11px, 3.3vw, 16px);
+	}
+	body .wf-portrait .wf-exchange-hero {
+		height: auto;
+	}
+}
+
+/* In a scrollable inbox the page edge is a hard limit. Standalone samples
+   can break their frame, while the inbox keeps its full scroll range. */
+body :is(.ib .ib-chat, .wa-transcript, .lp-inbox-messages, .docs-preview) {
+	background: var(--chat-paper);
+	color: #111b21;
+}
+body .ib .ib-chat {
+	border: 2px solid black;
+	box-shadow: var(--lift);
+	overflow: visible;
+}
+body .ib .ib-chat.ib-swap,
+body .ib-chat .ib-swap {
+	animation: none;
+}
+body .wfrt-bubble {
+	margin: 5px -9% 6px 9%;
+}
+body .wfrt-bubble .wa-time {
+	justify-self: end;
+}
+body .docs-preview-bubble {
+	overflow: visible;
+	margin-left: -30px;
+}
+body .docs-preview-text {
+	display: flow-root;
+}
+body .docs-preview {
+	margin-inline: 14px;
+}
+body .wa-example {
+	width: fit-content;
+	max-width: 85%;
+	margin-block: 12px;
+	position: relative;
+}
+.wa-example[data-side="out"] {
+	margin-left: auto;
+}
+.ib-chat .wa-example {
+	margin-right: calc(-1 * (1.5rem + 4%));
+	max-width: min(380px, 100%);
+	min-width: min(240px, 100%);
+}
+.wa-transcript .wa-example {
+	margin-inline-start: -4px;
+}
+.wa-transcript .wa-example[data-side="out"] {
+	margin-left: auto;
+	margin-right: -4px;
+}
+.wa-surface {
+	padding: 10px 12px;
+	display: flow-root;
+	text-align: left;
+}
+.wa-actions {
+	display: grid;
+	gap: 2px;
+	margin-top: 2px;
+}
+body .wa-actions button {
+	background: white;
+	color: #00745f;
+	font:
+		600 14px/1.4 Arial,
+		sans-serif;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 4px 7px #0001;
+}
+.wa-actions button:disabled {
+	cursor: default;
+	opacity: 1;
+}
+body .lp-inbox-messages {
+	overflow: visible;
+	gap: 14px;
+}
+body .lp-im-in {
+	margin-left: -26px;
+}
+body .lp-im-out {
+	margin-right: -26px;
+}
+body .lp-im {
+	display: flow-root;
+}
+@media (min-width: 640px) {
+	.ib-chat .wa-example {
+		margin-right: calc(-1 * (2rem + 4%));
+	}
+}
+@media (max-width: 640px) {
+	.ib-chat .wa-example {
+		margin-right: -28px;
+	}
+	body .docs-preview-bubble {
+		margin-left: -22px;
+	}
+	body .lp-im-in {
+		margin-left: -13px;
+	}
+	body .lp-im-out {
+		margin-right: -13px;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.wf-js :is(.wa-example, .lp-inbox-messages, .docs-preview)[data-reveal] {
+		transform: none;
+		transition: none;
+	}
+	.wa-example[data-side="out"],
+	.lp-im-out,
+	.lp-msg-out,
+	.wfrt-bubble {
+		--from-edge: -15%;
+	}
+	.wa-example[data-in],
+	.lp-inbox-messages[data-in] .lp-im:not(.lp-im-typing),
+	.docs-preview[data-in] .docs-preview-bubble,
+	.wfrt-phone .lp-phone-chat[data-in] .wfrt-bubble,
+	.lp-phone-chat[data-in] .lp-msg.is-shown .lp-msg-inner,
+	.lp-phone-chat[data-in] .wf-ship-msg,
+	.lp-phone-chat[data-in] :is(.lp-ar-ask, .lp-ar-reply) {
+		animation: lift-chat 420ms var(--ease) backwards;
+	}
+	.lp-inbox-messages[data-in] .lp-im-in,
+	.lp-phone-chat[data-in] .lp-ar-reply,
+	.lp-phone-chat[data-in] .lp-msg:nth-child(2) .lp-msg-inner {
+		animation-delay: 160ms;
+	}
+	.lp-phone-chat[data-in] .lp-msg:nth-child(n + 3) .lp-msg-inner {
+		animation-delay: 300ms;
+	}
+	.wa-transcript .wa-example:nth-child(3) {
+		animation-delay: 80ms;
+	}
+	.wa-transcript .wa-example:nth-child(n + 4) {
+		animation-delay: 160ms;
+	}
+	@keyframes lift-chat {
+		from {
+			opacity: 0;
+			transform: perspective(900px) translate3d(var(--from-edge, 15%), 12px, -90px);
+		}
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	body
+		:is(
+			.story-sequence *,
+			.wf-btn,
+			.lp-btn,
+			.story-install,
+			.story-controls button,
+			.lp-msg-inner,
+			.lp-ar-ask,
+			.lp-ar-reply,
+			.wf-ship-msg,
+			.ib-swap
+		) {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+body .wf-exchange {
+	height: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+body .wf-exchange .wf-sent {
+	align-self: flex-end;
+}
+body .wf-exchange .wf-received {
+	align-self: flex-start;
+}
+body :is(.lp-acard-demo, .lp-report) {
+	background: var(--chat-paper);
+	gap: 10px;
+}
+body .lp-report-reply {
+	display: grid;
+	margin-left: -7%;
+}
+body .lp-report-ask {
+	margin-right: -7%;
+}
+body .lp-report-reply .wa-time {
+	justify-self: end;
+}
+body .lp-tpl-card .lp-tpl-img {
+	width: 100%;
+	object-fit: cover;
+}
+body .lp-tpl-card p {
+	display: flow-root;
+}
+body .lp-mini,
+body .lp-mini-btns {
+	margin-left: -6%;
+}
+body .lp-mini-out {
+	margin-left: 0;
+	margin-right: -6%;
+}
+body .lp-stop .wa-surface:first-child {
+	margin-right: -4%;
+}
+body .lp-stop .wa-surface:last-child {
+	margin-left: -4%;
+}
+body .lp-pdp-greet {
+	box-shadow: var(--chat-depth);
+	border: none;
+}
+body .lp-stop .wa-time,
+body .lp-mini .wa-time {
+	font-size: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	:is(.lp-tpl, .lp-stop, .lp-report, .lp-acard-demo)[data-in] :is(.wa-surface, .lp-mini-btns) {
+		animation: lift-chat 420ms var(--ease) backwards;
+	}
+	:is(.lp-tpl, .lp-stop, .lp-report, .lp-acard-demo)[data-in] .wa-surface:nth-child(2) {
+		animation-delay: 160ms;
+	}
+	.wa-right {
+		--from-edge: -15%;
+	}
+}
+@media (max-width: 1199px) {
+	body .wf-exchange-last {
+		display: none;
+	}
+}
+@media (max-width: 420px) {
+	body .wf-cta-title {
+		font-size: 8.4vw;
+	}
+}

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { PageHero } from "@/components/site/PageKit";
-import { Bubble, Phone, type ChatMessage } from "@/components/landing/Phone";
 import { AutomationGallery } from "@/components/landing/AutomationGallery";
 import { AutoReplies } from "@/components/landing/AutoReplies";
 import { InboxZoom } from "@/components/landing/InboxZoom";
@@ -38,18 +37,15 @@ export const metadata: Metadata = {
 	],
 };
 
-const heroChat: ChatMessage[] = [
-	{ id: "f1", from: "store", time: "18:20", text: "Thanks for your order! Please confirm COD order #1027 for $84.00.", buttons: ["Confirm Order", "Cancel Order"], tapped: 0 },
-	{ id: "f2", from: "customer", time: "18:21", text: "Confirm Order" },
-	{ id: "f3", from: "store", time: "Tue 11:05", text: "📦 #1027 is out for delivery today!", buttons: ["Track package"] },
-];
+
 
 export default function FeaturesPage() {
 	return (
 		<div className="lp wf-features">
 			<PageHero
 				kicker="Features"
-				title="Everything your store says, on WhatsApp."
+				story={{ sticker: "confirmed", photo: "window", message: "Can you confirm order #1027?", reply: "Yes, please ship it!" }}
+				title="From checkout to delivery on WhatsApp."
 				accent={["WhatsApp"]}
 				sub={<p>Order automations, recovery, shipping updates, auto-replies, broadcasts and a team inbox, built on Meta&apos;s official Cloud API and wired into Shopify.</p>}
 				actions={
@@ -59,15 +55,7 @@ export default function FeaturesPage() {
 					</>
 				}
 				meta={<><span>Every feature on every plan</span><span>No inbox seat fees</span><span>Official Meta Cloud API</span></>}
-			>
-				<div className="wf-features-hero-phone">
-					<Phone label="A COD confirmation on WhatsApp, the customer confirming, and a shipping update">
-						{heroChat.map((message) => <Bubble key={message.id} message={message} />)}
-					</Phone>
-					<span className="wf-features-chip wf-features-chip-a" aria-hidden="true">✓ Order Confirmed</span>
-					<span className="wf-features-chip wf-features-chip-b" aria-hidden="true">Out for delivery</span>
-				</div>
-			</PageHero>
+			/>
 			<FeatureNav />
 			<div id="automations"><AutomationGallery /></div>
 			<div id="recovery"><RecoveryTimeline /></div>

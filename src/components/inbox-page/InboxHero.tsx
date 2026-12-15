@@ -1,23 +1,19 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { PageHero } from "@/components/site/PageKit";
 
-const SPECS = [
-  { value: "No fees", label: "Per inbox seat", accent: true },
-  { value: "11 types", label: "WhatsApp bubbles" },
-  { value: "1-click", label: "Shopify access", accent: true },
-  { value: "24-hour", label: "Meta care window" },
-];
+
 
 export function InboxHero() {
   return (
     <PageHero
       tone="dark"
-      title="A WhatsApp team inbox for Shopify."
+      story={{ sticker: "gift", photo: "merchant", message: "We can gift wrap it for you.", reply: "That would be perfect!" }}
+      title="A shared WhatsApp inbox for Shopify."
+      accent={["inbox"]}
       sub={
         <p>
-          Reply to customers and see their Shopify orders in one workspace, with no per-seat fees.
+          See Shopify orders beside each chat, assign teammates and keep track of the 24-hour reply window. Add your whole team without seat fees.
         </p>
       }
       actions={
@@ -50,21 +46,6 @@ export function InboxHero() {
           <span className="text-white/80">All features on every plan</span>
         </>
       }
-    >
-      <div className="grid grid-cols-2 gap-3 sm:gap-4">
-        {SPECS.map((spec, index) => (
-          <div
-            key={spec.label}
-            className="ib-hero-spec rounded-[24px] border border-white/10 bg-white/[0.04] p-3 sm:p-7 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--green)]/40"
-            style={index % 2 ? ({ "--ib-spec-offset": "28px" } as CSSProperties) : undefined}
-          >
-            <div className={`font-display text-2xl sm:text-4xl font-bold tracking-[-0.04em] tabular-nums ${spec.accent ? "text-[var(--green)]" : "text-white"}`}>
-              {spec.value}
-            </div>
-            <div className="mt-2 text-sm font-semibold text-white/65">{spec.label}</div>
-          </div>
-        ))}
-      </div>
-    </PageHero>
+      />
   );
 }

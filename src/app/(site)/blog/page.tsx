@@ -1,3 +1,4 @@
+import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -74,9 +75,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <div className="min-h-screen bg-[var(--paper)]">
       <div className="wf-shell wf-directory wfc-library">
-        <header className="wf-directory-header wf-editorial-header">
-          <div><h1>Tips, guides and updates.</h1><p>Practical guides to reviews, trust, retention, WhatsApp and growing your Shopify store.</p></div>
-          <a href="/blog/rss.xml" target="_blank" rel="noopener noreferrer" className="wf-btn wf-btn-ghost wf-btn-sm" title="Subscribe to RSS Feed"><RssIcon /><span>RSS feed</span></a>
+        <header className="wf-directory-header wf-resource-intro">
+          <div><h1>WhatsApp <span className="wf-mark">guides</span> for Shopify.</h1><p>See how merchants recover checkouts, ask for reviews and help customers after a sale.</p>
+          <a href="/blog/rss.xml" target="_blank" rel="noopener noreferrer" className="wf-btn wf-btn-ghost wf-btn-sm" title="Subscribe to RSS Feed"><RssIcon /><span>RSS feed</span></a></div>
+          <StoryPortrait story={{ sticker: "learn", photo:"owner",message:"Is my order ready for pickup?",reply:"Yes! We’re open until six."}} />
         </header>
         <div className="wf-directory-body">
           <aside className="wf-directory-rail" aria-label="Filter articles"><h2>Browse by topic</h2>

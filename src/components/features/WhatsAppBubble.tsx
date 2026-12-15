@@ -1,5 +1,7 @@
 "use client";
 
+import {MessageTime} from "../site/MessageTime";
+import Image from "next/image";
 import React from "react";
 
 export type BubbleSender = "bot" | "user" | "system";
@@ -19,7 +21,7 @@ export interface WhatsAppBubbleProps {
   headerBadge?: string;
   footerText?: string;
   media?: {
-    type: "image" | "video" | "document" | "audio";
+    type: "image" | "video" | "document" | "audio" | "location";
     url?: string;
     title?: string;
     subtitle?: string;
@@ -54,14 +56,8 @@ export function WhatsAppBubble({
   }
 
   return (
-    <div className={`flex flex-col ${isOutbound ? "items-end" : "items-start"} my-1.5 ${className}`}>
-      <div
-        className={`relative max-w-[88%] sm:max-w-[82%] rounded-2xl p-3 sm:p-3.5 shadow-sm text-left ${
-          isOutbound
-            ? "bg-[var(--wa-outgoing)] text-[#111B21] rounded-tr-xs border border-[#C1ECC0]"
-            : "bg-white text-[#111B21] rounded-tl-xs border border-gray-200"
-        }`}
-      >
+    <div className={`wa-example ${className}`} data-side={isOutbound?"out":"in"} data-reveal>
+      <div className="wa-surface">
         {senderName && (
           <div className="text-[11px] font-bold text-[var(--wa-accent)] mb-1">
             {senderName}
@@ -70,21 +66,27 @@ export function WhatsAppBubble({
 
         {headerBadge && (
           <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[var(--wa-accent)]/15 text-[var(--wa-outgoing-dark)] text-[11px] font-bold mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--wa-accent)] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--wa-accent)]" />
             {headerBadge}
           </div>
         )}
 
         {media && (
           <div className="mb-2.5 rounded-xl overflow-hidden border border-black/10 bg-black/5">
-            {media.type === "image" && (
-              <div className="relative aspect-video bg-gradient-to-br from-emerald-100 to-teal-50 flex items-center justify-center p-3 text-center">
-                <div className="space-y-1">
-                  <div className="text-xs font-bold text-gray-800">{media.title || "Order Package"}</div>
-                  {media.subtitle && <div className="text-[11px] text-[var(--text-neutral)]">{media.subtitle}</div>}
-                </div>
+            {(media.type === "image" || media.type === "video") && (
+              <div className="relative">
+                <Image src={media.url || "/brand/stories/shoes.webp"} width={640} height={460} unoptimized alt={media.title || ""} className="aspect-video object-cover w-full" />
+                {media.type==="video" && <span className="absolute bottom-2 left-2 bg-black/75 text-white rounded px-2 py-1 text-xs">▶ 0:45</span>}
               </div>
             )}
+            {media.type==="location" && <div className="p-3 text-sm">
+              <svg viewBox="0 0 240 84" className="w-full mb-2 rounded" aria-hidden="true">
+                <rect width="240" height="84" fill="#e6e4dc"/><path d="M0 0H65L30 84H0Z" fill="#c6e3bd"/>
+                <path d="M0 20L240 65M63 0L33 84M175 0L138 84M208 0L179 84M0 69L240 12" fill="none" stroke="white" strokeWidth="7"/>
+                <path d="M120 65Q89 31 120 22Q151 31 120 65" fill="#e44132"/><circle cx="120" cy="37" r="5" fill="white"/>
+              </svg>
+              <strong>{media.title}</strong><div>{media.subtitle}</div>
+            </div>}
             {media.type === "document" && (
               <div className="flex items-center gap-3 p-3 bg-white/80">
                 <div className="w-10 h-10 rounded-lg bg-red-100 border border-red-200 flex items-center justify-center text-red-700 font-bold text-xs">
@@ -118,7 +120,7 @@ export function WhatsAppBubble({
           </div>
         )}
 
-        <div className="text-xs sm:text-[13px] leading-relaxed break-words font-medium">
+        <div className="text-sm leading-snug break-words">
           {children}
         </div>
 
@@ -128,25 +130,16 @@ export function WhatsAppBubble({
           </div>
         )}
 
-        <div className="flex items-center justify-end gap-1 mt-1.5 -mb-0.5 select-none text-[10px] text-[var(--text-neutral)] font-medium">
-          <span>{time}</span>
-          {isOutbound && (
-            <span className="flex items-center text-[var(--wa-receipt)]" title={status}>
-              <svg viewBox="0 0 16 15" width="16" height="15" fill="currentColor">
-                <path d="M15.01 3.316l-.478-.372a.365.365 0 0 0-.51.063L8.666 9.879a.32.32 0 0 1-.484.033l-.358-.325a.319.319 0 0 0-.484.032l-.378.483a.418.418 0 0 0 .036.541l1.32 1.266c.143.14.361.125.484-.033l6.272-8.048a.366.366 0 0 0-.064-.512zm-4.1 0l-.478-.372a.365.365 0 0 0-.51.063L4.566 9.879a.32.32 0 0 1-.484.033L1.891 7.769a.366.366 0 0 0-.515.006l-.423.433a.364.364 0 0 0 .006.514l3.258 3.185c.143.14.361.125.484-.033l6.272-8.048a.365.365 0 0 0-.063-.512z" />
-              </svg>
-            </span>
-          )}
-        </div>
+        <MessageTime time={time} status={isOutbound?status:undefined}/>
       </div>
 
       {buttons && buttons.length > 0 && (
-        <div className="mt-1 space-y-1 w-[88%] sm:w-[82%]">
+        <div className="wa-actions">
           {buttons.map((btn, i) => (
             <button
               key={i}
               type="button"
-              onClick={btn.onClick}
+              disabled={!btn.onClick} onClick={btn.onClick}
               className={`w-full py-2 px-3 rounded-xl border text-center text-xs font-bold transition-colors shadow-xs flex items-center justify-center gap-2 ${
                 btn.highlight
                   ? "bg-[#007a64] text-white border-[#007a64] hover:bg-[#006e58]"

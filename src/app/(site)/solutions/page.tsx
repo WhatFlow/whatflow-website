@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PageHero, Section, SectionHead, Hl } from "@/components/site/PageKit";
-import { Bubble, Phone, type ChatMessage } from "@/components/landing/Phone";
 import "@/components/landing/landing.css";
 import "./solutions.css";
 import { getBreadcrumbSchema, SITE_URL } from "@/lib/schema-org";
@@ -80,14 +79,6 @@ const SOLUTIONS = [
   },
 ];
 
-/** One customer, one thread: the journey the solutions below automate. */
-const JOURNEY: ChatMessage[] = [
-  { id: "cart", from: "store", text: "You left something in your cart 👀 It's saved for you.", buttons: ["Complete my order"], tapped: 0, time: "Mon" },
-  { id: "cod", from: "store", text: "Please confirm your cash on delivery order #1042.", buttons: ["Confirm order", "Cancel"], tapped: 0, time: "Mon" },
-  { id: "ship", from: "store", text: "Your order is out for delivery today 🚚", time: "Wed" },
-  { id: "review", from: "store", text: "How are you liking it? Tap to rate ⭐", buttons: ["⭐⭐⭐⭐⭐"], time: "Sun" },
-];
-
 export default function SolutionsHubPage() {
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", url: "/" },
@@ -102,9 +93,10 @@ export default function SolutionsHubPage() {
       />
 
       <PageHero
-        title="Every tool to grow your store."
-        accent={["grow"]}
-        sub={<p>Tailored WhatsApp marketing and automation solutions that drive revenue at every step of the customer journey.</p>}
+        story={{ sticker: "bag", photo: "kitchen", message: "Your cart is still here.", reply: "Just placed my order!" }}
+        title="Keep shoppers in the loop."
+        accent={["loop"]}
+        sub={<p>Remind shoppers about a cart, verify cash on delivery orders and share tracking updates in the same WhatsApp thread.</p>}
         actions={
           <>
             <a href="#solutions" className="wf-btn wf-btn-green">Explore solutions</a>
@@ -112,17 +104,7 @@ export default function SolutionsHubPage() {
           </>
         }
         meta={SOLUTIONS.map((item) => <span key={item.slug}>{item.tag}</span>)}
-      >
-        <div className="sol-stage">
-          <div className="lp">
-            <Phone label="One WhatsApp thread covering cart recovery, COD confirmation, delivery and a review request">
-              {JOURNEY.map((message) => <Bubble key={message.id} message={message} />)}
-            </Phone>
-          </div>
-          <div className="sol-sticker sol-sticker-a"><div><b>Free</b><small>plan with every feature</small></div></div>
-          <div className="sol-sticker sol-sticker-b"><div><b>1 tap</b><small>to confirm a COD order</small></div></div>
-        </div>
-      </PageHero>
+      />
 
       <Section id="solutions" tone="paper">
         <SectionHead

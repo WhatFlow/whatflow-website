@@ -58,6 +58,7 @@ export default async function IntegrationDetailPage({ params }: IntegrationPageP
     <div className="min-h-screen bg-[var(--paper)]">
       <PageHero
         title={item.name}
+        accent={item.name.length <= 12 ? [item.name] : undefined}
         sub={<p><b className="wf-leadin">{INTEGRATION_CATEGORY_LABELS[item.category] ?? item.category}.</b> {item.tagline}</p>}
         actions={
           <>
@@ -97,7 +98,7 @@ export default async function IntegrationDetailPage({ params }: IntegrationPageP
           </span>
           <span className="int-link-wire" />
           <span className="int-link-node">
-            <Image src="/brand/whatflow-mark.webp" unoptimized alt="" width={72} height={72} className="int-wf" />
+            <Image src="/brand/whatflow-logo.png" unoptimized alt="" width={72} height={72} className="int-wf" />
           </span>
         </div>
       </PageHero>

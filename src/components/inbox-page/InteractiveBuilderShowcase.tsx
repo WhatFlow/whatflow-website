@@ -175,12 +175,12 @@ export function InteractiveBuilderShowcase() {
                 time="11:33 AM"
                 media={{
                   type: "image",
-                  title: "Linen Trench Coat • $120.00",
+                  title: "Weekend sneakers",url:"/brand/stories/shoes.webp",
                   subtitle: "Card 1 of 4 • Swipe to see more",
                 }}
                 buttons={[{ text: "Add to Bag ($120.00) 🛒", highlight: true }]}
               >
-                Here are the newest pieces from our Autumn Capsule that match your size:
+                The Weekend sneakers are available in your size.
               </WhatsAppBubble>
             )}
           </div>

@@ -37,7 +37,14 @@ export function FeatureNav() {
 	}, []);
 
 	useEffect(() => {
-		track.current?.querySelector<HTMLElement>(`[data-id="${active}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+		const rail = track.current;
+		const current = rail?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+		if (!rail || !current) return;
+		// Keep the active link in view without moving the page on mount.
+		rail.scrollTo({
+			left: rail.scrollLeft + current.getBoundingClientRect().left - rail.getBoundingClientRect().left + (current.clientWidth - rail.clientWidth) / 2,
+			behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+		});
 	}, [active]);
 
 	return (

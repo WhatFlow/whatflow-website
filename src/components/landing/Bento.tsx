@@ -1,3 +1,4 @@
+import { MessageTime } from "../site/MessageTime";
 const languages = ["English", "العربية", "Deutsch", "Español", "Français", "हिन्दी", "Italiano", "日本語", "Nederlands", "Português", "Türkçe", "简体中文", "繁體中文"];
 
 export function Bento() {
@@ -20,7 +21,7 @@ export function Bento() {
 					<article className="lp-tile lp-tile-dark" data-reveal style={{ "--d": "80ms" } as React.CSSProperties}>
 						<h3>STOP means stop.</h3>
 						<p><b>Opt-out, handled.</b> Built-in and custom opt-out keywords, opt-in replies, and a blocklist that automations respect.</p>
-						<div className="lp-stop" aria-hidden="true"><span>STOP</span><span>You won&apos;t get more messages from us. Reply START to opt back in.</span></div>
+						<div className="lp-stop" data-reveal aria-hidden="true"><span className="wa-surface wa-right">STOP<MessageTime time="10:24" read /></span><span className="wa-surface">You won&apos;t get more messages from us. Reply START to opt back in.<MessageTime time="10:25"/></span></div>
 					</article>
 					<article className="lp-tile" data-reveal style={{ "--d": "40ms" } as React.CSSProperties}>
 						<h3>WhatsApp in your Shopify reports.</h3>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DOCS_PAGES } from "@/lib/docs/nav";
 
 type SearchEntry = {
@@ -65,6 +65,7 @@ export function DocsSearch({ compact = false }: { compact?: boolean }) {
 	const [query, setQuery] = useState("");
 	const [active, setActive] = useState(0);
 	const [entries, setEntries] = useState<SearchEntry[]>(BASE_ENTRIES);
+	const resultsId = useId();
 	const loaded = useRef(false);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const dialogRef = useRef<HTMLDialogElement>(null);
@@ -75,7 +76,7 @@ export function DocsSearch({ compact = false }: { compact?: boolean }) {
 			loaded.current = true;
 			fetch("/docs-search.json")
 				.then((response) => (response.ok ? response.json() : null))
-				.then((data: SearchEntry[] | null) => { if (Array.isArray(data)) setEntries([...BASE_ENTRIES, ...data]); })
+				.then((data: unknown) => { if (Array.isArray(data)) setEntries([...BASE_ENTRIES, ...data]); })
 				.catch(() => { loaded.current = false; });
 		}
 	}, []);
@@ -133,20 +134,21 @@ export function DocsSearch({ compact = false }: { compact?: boolean }) {
 							value={query}
 							placeholder="Search for a feature, setting or error"
 							aria-label="Search documentation"
-							aria-controls="docs-search-results"
+							aria-controls={resultsId}
+							aria-activedescendant={results[active] ? `${resultsId}-${active}` : undefined}
 							onChange={(event) => { setQuery(event.target.value); setActive(0); }}
 							onKeyDown={(event) => {
-								if (event.key === "ArrowDown") { event.preventDefault(); setActive((index) => Math.min(index + 1, results.length - 1)); }
+								if (event.key === "ArrowDown") { event.preventDefault(); setActive((index) => Math.max(0, Math.min(index + 1, results.length - 1))); }
 								if (event.key === "ArrowUp") { event.preventDefault(); setActive((index) => Math.max(index - 1, 0)); }
 								if (event.key === "Enter" && results[active]) { event.preventDefault(); go(results[active].url); }
 							}}
 						/>
 						<button type="button" className="docs-search-close" onClick={() => setOpen(false)}>Esc</button>
 					</div>
-					<ul id="docs-search-results" className="docs-search-results" role="listbox">
+					<ul id={resultsId} className="docs-search-results" role="listbox">
 						{query && results.length === 0 && <li className="docs-search-empty">No results for “{query}”. Try a shorter word, or message support on WhatsApp.</li>}
 						{results.map((result, index) => (
-							<li key={result.url} role="option" aria-selected={index === active}>
+							<li key={result.url} id={`${resultsId}-${index}`} role="option" aria-selected={index === active}>
 								<button type="button" onMouseEnter={() => setActive(index)} onClick={() => go(result.url)}>
 									<span className="docs-search-crumb">{result.group}{result.section ? ` › ${result.title}` : ""}</span>
 									<strong>{result.section ?? result.title}</strong>

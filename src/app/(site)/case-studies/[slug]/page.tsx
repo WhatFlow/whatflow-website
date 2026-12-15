@@ -1,3 +1,4 @@
+import { getShopifyAppUrl } from "@/lib/shopify-app";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
@@ -88,7 +89,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/logo.svg`,
+        url: `${siteUrl}/brand/whatflow-logo.png`,
       },
     },
     image: study.coverImage?.url ? [study.coverImage.url] : undefined,
@@ -247,9 +248,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <p>
                   Connect WhatFlow to your Shopify store and start recovering abandoned carts on WhatsApp today.
                 </p>
-                <Link href="/#products" className="wf-btn wf-btn-dark wf-btn-sm">
+                <a href={getShopifyAppUrl("case_study_sidebar")} className="wf-btn wf-btn-dark wf-btn-sm">
                   Install WhatFlow
-                </Link>
+                </a>
               </div>
             </div>
           </aside>

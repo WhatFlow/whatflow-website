@@ -55,6 +55,7 @@ export default function SecurityPage() {
       <PageHero
         title="Built for scale, engineered for trust."
         accent={["trust"]}
+        story={{ sticker: "lock", photo:"happy",message:"Your verification code is 482913.",reply:"Verified. Thank you!"}}
         sub={<p>How WhatFlow protects high-growth Shopify stores, customer data, and Meta WhatsApp Business Accounts.</p>}
       />
 

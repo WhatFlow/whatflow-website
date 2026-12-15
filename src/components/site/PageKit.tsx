@@ -1,33 +1,46 @@
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { Sticker } from "../site/Sticker";
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { ChatExchange } from "./ChatExchange";
 
-/**
- * Page kit shared by every marketing page: a masked word-by-word headline on a dotted
- * ground, then a section rhythm of big heads and leads. Pure CSS motion, so it works in
- * Server Components.
- *
- * Headings announce themselves: no label pill above them and no single accented word
- * inside them (Hallmark gates 54 and 38iii). `kicker` and `accent` stay in the props so
- * existing pages compile; a SectionHead kicker becomes a bold lead-in on its sub.
- */
+type Story = {
+	photo: string;
+	sticker: import("./Sticker").StickerName;
+	message?: string;
+	reply?: string;
+};
 
-function Words({ text, baseDelay = 80 }: { text: string; baseDelay?: number }) {
+/** Preserve the full accessible title, keeping terminal punctuation on the same line. */
+export function Headline({ title, accent }: { title: string; accent?: string[] }) {
+	const phrase = accent?.join(" ");
+	if (!phrase) return title;
+	const at = title.toLowerCase().indexOf(phrase.toLowerCase());
+	if (at < 0) return title;
+	const end = at + phrase.length;
+	const stop = /[.!?]/.test(title.charAt(end)) ? end + 1 : end;
 	return (
 		<>
-			{text.split(" ").map((word, index) => (
-				<Fragment key={index}>
-					<span className="wf-word-mask">
-						<span className="wf-word" style={{ "--d": `${baseDelay + index * 70}ms` } as CSSProperties}>
-							{word}
-						</span>
-					</span>{" "}
-				</Fragment>
-			))}
+			{title.slice(0, at)}
+			<span className="wf-mark">{title.slice(at, stop)}</span>
+			{title.slice(stop)}
 		</>
+	);
+}
+
+export function StoryPortrait({ story }: { story: Story }) {
+	return (
+		<div className="wf-portrait">
+			<Sticker name={story.sticker} />
+			<Image priority unoptimized fill alt="" src={`/brand/stories/${story.photo}.webp`} />
+			{story.message && story.reply && <ChatExchange message={story.message} reply={story.reply} />}
+		</div>
 	);
 }
 
 export function PageHero({
 	title,
+	accent,
+	story,
 	sub,
 	actions,
 	children,
@@ -37,9 +50,8 @@ export function PageHero({
 }: {
 	/** Ignored: the headline announces the page. Kept so existing callers compile. */
 	kicker?: ReactNode;
-	/** Plain text; split into animated words. */
+	story?: Story;
 	title: string;
-	/** Ignored: headlines are set in one colour. Kept so existing callers compile. */
 	accent?: string[];
 	sub?: ReactNode;
 	actions?: ReactNode;
@@ -51,15 +63,18 @@ export function PageHero({
 	meta?: ReactNode;
 }) {
 	return (
-		<section id={id} className="wf-hero" data-tone={tone} data-split={Boolean(children)}>
+		<section id={id} className="wf-hero" data-tone={tone} data-split={Boolean(children || story)}>
 			<div className="wf-shell wf-hero-grid">
 				<div className="wf-hero-copy">
-					<h1 className="wf-hero-title"><Words text={title} /></h1>
-					{sub && <div className="wf-hero-sub wf-load" style={{ "--d": "450ms" } as CSSProperties}>{sub}</div>}
-					{actions && <div className="wf-hero-actions wf-load" style={{ "--d": "560ms" } as CSSProperties}>{actions}</div>}
-					{meta && <div className="wf-hero-meta wf-load" style={{ "--d": "660ms" } as CSSProperties}>{meta}</div>}
+					<h1 className="wf-hero-title">
+						<Headline title={title} accent={accent} />
+					</h1>
+					{sub && <div className="wf-hero-sub wf-load">{sub}</div>}
+					{actions && <div className="wf-hero-actions wf-load">{actions}</div>}
+					{meta && <div className="wf-hero-meta wf-load">{meta}</div>}
 				</div>
-				{children && <div className="wf-hero-visual wf-load" style={{ "--d": "250ms" } as CSSProperties}>{children}</div>}
+				{story && <StoryPortrait story={story} />}
+				{children && <div className="wf-hero-visual wf-load">{children}</div>}
 			</div>
 		</section>
 	);
@@ -85,7 +100,9 @@ export function SectionHead({
 }) {
 	return (
 		<div className="wf-head" data-center={center} data-light={light} data-reveal>
-			<Tag id={id} className="wf-h2">{title}</Tag>
+			<Tag id={id} className="wf-h2">
+				{title}
+			</Tag>
 			{sub && (
 				<p className="wf-lead">
 					{kicker && <b className="wf-leadin">{kicker}.</b>} {sub}
@@ -95,13 +112,24 @@ export function SectionHead({
 	);
 }
 
-/** Formerly a highlighter band; headings are now one colour, so this renders plain text. */
 export function Hl({ children }: { children: ReactNode }) {
-	return <>{children}</>;
+	return <em className="wf-emphasis">{children}</em>;
 }
 
 /** Page section with consistent spacing and background tone. */
-export function Section({ children, tone = "paper", id, className = "", label }: { children: ReactNode; tone?: "paper" | "white" | "mint" | "dark" | "green"; id?: string; className?: string; label?: string }) {
+export function Section({
+	children,
+	tone = "paper",
+	id,
+	className = "",
+	label,
+}: {
+	children: ReactNode;
+	tone?: "paper" | "white" | "mint" | "dark" | "green";
+	id?: string;
+	className?: string;
+	label?: string;
+}) {
 	return (
 		<section id={id} className={`wf-section ${className}`} data-tone={tone} aria-labelledby={label}>
 			<div className="wf-shell">{children}</div>

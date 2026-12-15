@@ -1,3 +1,4 @@
+import {MessageTime} from "../site/MessageTime";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { CopyButton } from "./CopyButton";
@@ -81,9 +82,9 @@ export function Settings({ children }: { children: ReactNode }) {
 /** A WhatsApp-style message preview. */
 export function Preview({ children, buttons }: { children: ReactNode; buttons?: string[] }) {
 	return (
-		<figure className="docs-preview" aria-label="Example WhatsApp message">
+		<figure data-reveal className="docs-preview" aria-label="Example WhatsApp message">
 			<div className="docs-preview-bubble">
-				<div className="docs-preview-text">{children}</div>
+				<div className="docs-preview-text">{children}<MessageTime time="10:24" /></div>
 				{buttons && buttons.length > 0 && (
 					<div className="docs-preview-buttons">
 						{buttons.map((label) => <span key={label}>{label}</span>)}

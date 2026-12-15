@@ -55,7 +55,7 @@ export default async function ComparisonPage({ params }: Props) {
     <PageHero
       id="comparison-title"
       title={item.title}
-      accent={["WhatFlow"]}
+      accent={[/\bWhatFlow\b/i.test(item.title) ? "WhatFlow" : "WhatsApp"]}
       sub={<p><b className="wf-leadin">{COMPARISON_CATEGORIES[item.category]}.</b> {item.excerpt}</p>}
       meta={<>
         <nav aria-label="Breadcrumb" className="cmp-crumbs"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/compare">Compare</Link><span aria-hidden="true">/</span><span aria-current="page">{item.competitor}</span></nav>

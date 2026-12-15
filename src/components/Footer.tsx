@@ -62,7 +62,6 @@ export function Footer() {
 						<div className="wf-footer-brand" data-reveal>
 							<WhatFlowLogo lightMode={false} />
 							<p>WhatsApp marketing, customer support and order automation for Shopify stores.</p>
-							<span className="wf-footer-badge">Official Meta Tech Partner</span>
 						</div>
 						{columns.map((column, index) => (
 							<div key={column.title} className="wf-footer-col" data-reveal style={{ "--d": `${(index + 1) * 60}ms` } as React.CSSProperties}>
@@ -78,7 +77,6 @@ export function Footer() {
 					<div className="wf-footer-word" aria-hidden="true">WhatFlow</div>
 					<div className="wf-footer-base">
 						<span>© {new Date().getFullYear()} WhatFlow Solutions.</span>
-						<span>Official Meta Tech Partner · Zero markup guarantee</span>
 					</div>
 				</div>
 			</footer>

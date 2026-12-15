@@ -1,3 +1,4 @@
+import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -37,10 +38,13 @@ export default async function ComparePage({ searchParams }: { searchParams: Sear
 
   return <div className="bg-[var(--paper)] text-black min-h-screen">
     <div className="wf-shell wf-directory">
-      <header className="wf-directory-header">
-        <h1>Find the right WhatsApp tool for your store.</h1>
+      <header className="wf-directory-header wf-resource-intro">
+        <div>
+        <h1>Compare WhatsApp <span className="wf-mark">tools.</span></h1>
         <p>Compare provider pricing, inbox costs, Shopify integration and customer workflows.</p>
         <p>These guides are published by WhatFlow. Each article names its author, links to primary sources and explains when the other product may be a better fit.</p>
+      </div>
+        <StoryPortrait story={{ sticker: "chat", photo:"glass",message:"Do these come in black?",reply:"Yes, I’ll send you the link."}} />
       </header>
       <div className="wf-directory-body">
         <aside className="wf-directory-rail" aria-label="Filter comparisons">

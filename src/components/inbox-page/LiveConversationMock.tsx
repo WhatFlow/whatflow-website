@@ -272,7 +272,7 @@ export function LiveConversationMock() {
             </div>
 
             {/* Chat Bubbles */}
-            <div key={activeCustomer.id} className="ib-swap flex-1 p-4 overflow-y-auto space-y-3 bg-[radial-gradient(var(--wa-border)_1px,transparent_1px)] [background-size:16px_16px]">
+            <div key={activeCustomer.id} className="wa-transcript flex-1 p-4 overflow-y-auto space-y-3">
               <div className="text-center">
                 <span className="bg-[var(--wa-panel)] text-[#8696A0] text-[10px] font-semibold px-3 py-1 rounded-md border border-white/5">
                   Messages secured with Meta Cloud API

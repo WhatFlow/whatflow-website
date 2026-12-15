@@ -1,9 +1,10 @@
 "use client";
 
-import { ReviewRotationButton } from "@/components/ReviewRotationButton";
+import { Sticker } from "./site/Sticker";
+import { APP_RATINGS } from "@/lib/app-ratings";
+import "./reviews.css";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { SectionHead } from "@/components/site/PageKit";
 
 type ReviewItem = {
 	id: string | number;
@@ -14,7 +15,10 @@ type ReviewItem = {
 	favicon?: { url?: string };
 };
 
-function ReviewCard({ review, darkMode = false, duplicate = false }: { review: ReviewItem; darkMode?: boolean; duplicate?: boolean }) {
+const batchSize = 6;
+
+function ReviewCard({ review }: { review: ReviewItem }) {
+	const [failed, setFailed] = useState(false);
 	const avatarUrl = review.favicon?.url || review.faviconUrl;
 	const initials = review.author
 		.split(" ")
@@ -24,75 +28,39 @@ function ReviewCard({ review, darkMode = false, duplicate = false }: { review: R
 		.toUpperCase();
 
 	return (
-		<figure
-			aria-hidden={duplicate || undefined}
-			data-review-copy={duplicate || undefined}
-			className={`w-[310px] sm:w-[360px] flex-shrink-0 p-6 rounded-[24px] flex flex-col justify-between gap-5 transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 cursor-default select-none ${
-				darkMode
-					? "bg-white/[0.04] border border-white/10 text-white hover:border-[var(--green)]/40"
-					: "bg-white border-[2.5px] border-[var(--ink,#0b0f0c)] text-[var(--ink,#0b0f0c)] hover:shadow-[6px_6px_0_var(--ink,#0b0f0c)]"
-			}`}
-		>
-			<div className="space-y-3">
-				<div
-					className="flex items-center gap-1 text-[var(--yellow)] text-base"
-					aria-label={`Rating: ${review.rating || 5} out of 5 stars`}
-				>
-					{"★".repeat(Math.min(5, Math.max(1, review.rating || 5)))}
-				</div>
-				<blockquote
-					className={`text-sm sm:text-[15px] leading-relaxed ${
-						darkMode ? "text-white/80" : "text-[var(--text-body)]"
-					}`}
-				>
-					&ldquo;{review.body}&rdquo;
-				</blockquote>
-			</div>
-
-			<figcaption
-				className={`flex items-center gap-3 border-t pt-4 ${
-					darkMode ? "border-white/10" : "border-[var(--ink)]/10"
-				}`}
-			>
-				{avatarUrl ? (
-					<Image
-						src={avatarUrl}
-						alt=""
-						width={36}
-						height={36}
-						className={`w-9 h-9 rounded-full object-contain p-1 ${
-							darkMode ? "bg-white/10 border border-white/20" : "bg-white border-2 border-[var(--ink,#0b0f0c)]"
-						}`}
-					/>
+		<figure className="merchant-quote" data-reveal>
+			<figcaption>
+				{avatarUrl && !failed ? (
+					<Image src={avatarUrl} width={38} height={38} alt="" onError={() => setFailed(true)} />
 				) : (
-					<div
-						className={`w-9 h-9 rounded-full font-bold text-xs flex items-center justify-center bg-[var(--green)] text-black ${
-							darkMode ? "" : "border-2 border-[var(--ink,#0b0f0c)]"
-						}`}
-					>
-						{initials}
-					</div>
+					<span aria-hidden="true">{initials}</span>
 				)}
-				<div>
-					<cite className={`font-bold text-sm not-italic ${darkMode ? "text-white" : "text-[var(--ink,#0b0f0c)]"}`}>
-						{review.author}
-					</cite>
-				</div>
+				<cite dir="auto">{review.author}</cite>
+				<svg viewBox="0 0 100 20" role="img" aria-label="5 out of 5 stars">
+					{[0, 20, 40, 60, 80].map((x) => (
+						<path
+							key={x}
+							transform={`translate(${x} 0)`}
+							d="M10 1.3l2.7 5.4 6 .9-4.4 4.2 1 6L10 15l-5.3 2.8 1-6L1.3 7.6l6-.9Z"
+						/>
+					))}
+				</svg>
 			</figcaption>
+			<blockquote dir="auto">{review.body}</blockquote>
 		</figure>
 	);
 }
 
 export function ReviewsSection({ darkMode = false }: { darkMode?: boolean } = {}) {
 	const [reviews, setReviews] = useState<ReviewItem[]>([]);
-	const [paused, setPaused] = useState(false);
+	const [limit, setLimit] = useState(batchSize);
 
 	useEffect(() => {
 		fetch("/api/reviews?limit=50&where[active][equals]=true")
 			.then((res) => res.json() as Promise<{ docs?: ReviewItem[] }>)
 			.then((data) => {
 				if (data && Array.isArray(data.docs) && data.docs.length > 0) {
-					const fiveStar = data.docs.filter((r: ReviewItem) => (r.rating || 5) >= 5);
+					const fiveStar = data.docs.filter((r: ReviewItem) => r.rating === 5 && r.body?.trim() && r.author?.trim());
 					if (fiveStar.length > 0) {
 						setReviews(fiveStar);
 					}
@@ -105,56 +73,40 @@ export function ReviewsSection({ darkMode = false }: { darkMode?: boolean } = {}
 
 	if (reviews.length === 0) return null;
 
-	const half = Math.ceil(reviews.length / 2);
-	const row1 = reviews.slice(0, half);
-	const row2 = reviews.slice(half);
-
+	const visible = reviews.slice(0, limit);
 	return (
 		<section
-			className="wf-section wf-review-marquee overflow-hidden"
-			data-paused={paused}
+			className="wf-section merchant-reviews"
 			data-tone={darkMode ? "dark" : "paper"}
+			aria-label="Merchant reviews"
 		>
-			<div className="wf-shell mb-4">
-				<SectionHead
-					center
-					light={darkMode}
-					kicker="Merchant reviews"
-					title="Loved by Shopify stores."
-					sub={
-						<span className="inline-flex flex-wrap items-center justify-center gap-2">
-							<span className="text-[var(--yellow)]" aria-hidden="true">★★★★★</span>
-							<a
-								href="https://apps.shopify.com/whatflow-official-api#reviews"
-								className={`font-bold underline underline-offset-4 decoration-2 ${darkMode ? "decoration-[var(--green)]" : "decoration-[var(--green-rich)]"}`}
-							>
-								Read merchant reviews on the Shopify App Store
-							</a>
-						</span>
-					}
-				/>
-				<div className="wf-review-controls">
-					<ReviewRotationButton paused={paused} onToggle={() => setPaused((value) => !value)} />
+			<div className="wf-shell">
+				<div className="merchant-heading">
+					<h2 className="wf-h2">
+						Merchant reviews <Sticker name="review" />
+					</h2>
+					<a href={APP_RATINGS.api.url + "#reviews"}>
+						Read on Shopify <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+				{Array.from({ length: Math.ceil(visible.length / batchSize) }, (_, i) => (
+					<div className="merchant-batch" key={i}>
+						{visible.slice(i * batchSize, (i + 1) * batchSize).map((r) => (
+							<ReviewCard key={r.id} review={r} />
+						))}
+					</div>
+				))}
+				<div className="merchant-more">
+					<span className="sr-only" role="status">
+						{visible.length} of {reviews.length} reviews shown
+					</span>
+					{limit < reviews.length && (
+						<button type="button" className="wf-btn" onClick={() => setLimit((n) => n + batchSize)}>
+							Show more reviews <span aria-hidden="true">+</span>
+						</button>
+					)}
 				</div>
 			</div>
-
-			{/* Row 1: Forward Marquee */}
-			<div role="region" aria-label="Merchant reviews, first row" tabIndex={0} className="wf-review-viewport mb-6 overflow-hidden py-2 group">
-				<div className="animate-marquee-slow group-hover:[animation-play-state:paused] flex gap-6">
-					{[...row1, ...row1, ...row1].map((review, i) => (
-						<ReviewCard key={`r1-${review.id}-${i}`} review={review} darkMode={darkMode} duplicate={i >= row1.length} />
-					))}
-				</div>
-			</div>
-
-			{/* Row 2: Reverse Marquee */}
-			{row2.length > 0 && <div role="region" aria-label="Merchant reviews, second row" tabIndex={0} className="wf-review-viewport overflow-hidden py-2 group">
-				<div className="animate-marquee-reverse group-hover:[animation-play-state:paused] flex gap-6">
-					{[...row2, ...row2, ...row2].map((review, i) => (
-						<ReviewCard key={`r2-${review.id}-${i}`} review={review} darkMode={darkMode} duplicate={i >= row2.length} />
-					))}
-				</div>
-			</div>}
 		</section>
 	);
 }

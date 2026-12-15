@@ -81,7 +81,7 @@ export default async function ChangelogEntryPage({ params }: Props) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     isPartOf: { "@id": `${SITE_URL}/changelog#page` },
     author: { "@id": `${SITE_URL}/#organization` },
-    publisher: { "@id": `${SITE_URL}/#organization`, "@type": "Organization", name: "WhatFlow", logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.svg` } },
+    publisher: { "@id": `${SITE_URL}/#organization`, "@type": "Organization", name: "WhatFlow", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/whatflow-logo.png` } },
     about: apps.map((key) => ({
       "@type": "SoftwareApplication",
       name: key === "chat" ? "WhatFlow Chat Automation (unofficial API app)" : "WhatFlow Business API (official API app)",

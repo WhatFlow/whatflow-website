@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageTime } from "../site/MessageTime";
 import { Phone } from "@/components/landing/Phone";
 import { useScrollScene } from "@/components/landing/useScrollScene";
 
@@ -39,7 +40,7 @@ export function ShippingStepper() {
 						<Phone className="wf-ship-phone" label={`WhatsApp shipping update: ${event.name}`}>
 							<div className="wf-ship-msg" key={step}>
 								<span className="wf-ship-event">{event.name}</span>
-								<p>{event.text}</p>
+								<p>{event.text}<MessageTime time="10:24" /></p>
 								<span className="wf-ship-btn">Track package</span>
 							</div>
 						</Phone>

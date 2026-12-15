@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/logo.svg`,
+        url: `${siteUrl}/brand/whatflow-logo.png`,
       },
     },
     image: coverImage ? [coverImage.url] : undefined,
@@ -270,8 +270,8 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                 <p>
                   Cart recovery, order alerts, an enterprise-ready team inbox, and official Meta Cloud API messaging.
                 </p>
-                <Link href="/#products" className="wf-btn wf-btn-green wf-btn-sm">
-                  Explore apps
+                <Link href="/features" className="wf-btn wf-btn-green wf-btn-sm">
+                  Explore features
                 </Link>
               </div>
             </div>
