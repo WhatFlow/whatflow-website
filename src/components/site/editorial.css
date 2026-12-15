@@ -168,10 +168,6 @@ body .wf-compose-send {
 	background: var(--green);
 	color: black;
 }
-body .wf-footer-word {
-	color: #a7ebbc;
-	-webkit-text-stroke: 0;
-}
 body .lp-faq-list details,
 body .lp-faq-list details[open] {
 	border: 0;

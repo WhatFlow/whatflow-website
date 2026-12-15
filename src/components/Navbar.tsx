@@ -6,13 +6,12 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 
-export function WhatFlowLogo({ lightMode = true }: { lightMode?: boolean }) {
+export function WhatFlowLogo({ footer = false }: { footer?: boolean }) {
 	return (
 		<Link
 			href="/"
 			className="wf-logo"
-			id={lightMode ? "nav-logo" : undefined}
-			data-light={lightMode}
+			id={footer ? undefined : "nav-logo"}
 			aria-label="WhatFlow home"
 		>
 			<Image className="wf-logo-mark" src="/brand/whatflow-logo.png" unoptimized alt="" width={40} height={40} />

@@ -169,7 +169,6 @@ a.wf-card:hover, .wf-card[data-hover]:hover { transform: translateY(-6px); box-s
 .wf-logo-mark { width: 40px; height: 40px; flex: none; transition: transform 0.4s var(--spring); }
 .wf-logo:hover .wf-logo-mark { transform: rotate(-10deg) scale(1.06); }
 .wf-logo-word { font-family: var(--wordmark); font-size: 23px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); }
-.wf-logo[data-light="false"] .wf-logo-word { color: var(--surface); }
 .wf-nav-links { display: none; align-items: center; gap: var(--space-4); }
 @media (min-width: 1024px) { .wf-nav-links { display: flex; } }
 .wf-nav-link {
@@ -315,34 +314,6 @@ a.wf-card:hover, .wf-card[data-hover]:hover { transform: translateY(-6px); box-s
 	.wf-cta:has(.wf-exchange), .lp-final:has(.wf-exchange) { padding-top: 162px; padding-bottom: 88px; }
 }
 
-/* ─── Footer ── */
-.wf-footer { overflow: hidden; padding: var(--space-72) 0 var(--space-28); background: var(--forest); color: var(--surface); }
-.wf-footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px var(--space-24); }
-@media (min-width: 900px) { .wf-footer-grid { grid-template-columns: 1.4fr repeat(4, 1fr); } }
-.wf-footer-brand { grid-column: 1 / -1; }
-@media (min-width: 900px) { .wf-footer-brand { grid-column: auto; } }
-.wf-footer-brand p { max-width: 34ch; margin: var(--space-16) 0; color: rgb(255 255 255 / 0.65); font-size: 14px; line-height: 1.55; }
-.wf-footer-col h2 { margin: 0 0 var(--space-12); color: var(--green); font-size: 14px; font-weight: 700; }
-.wf-footer-col ul { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
-.wf-footer-col a { color: rgb(255 255 255 / 0.78); font-size: 14.5px; transition: color 0.2s ease; }
-.wf-footer-col a:hover { color: var(--surface); }
-.wf-footer-word {
-	margin: var(--space-56) 0 0;
-	font-family: var(--wordmark);
-	font-size: clamp(4.5rem, 20vw, 18rem);
-	font-weight: 800;
-	line-height: 0.8;
-	letter-spacing: -0.07em;
-	text-align: center;
-	/* Fill over the stroke hides the overlapping contours inside the glyphs. */
-	color: var(--forest);
-	paint-order: stroke fill;
-	-webkit-text-stroke: 3px rgb(255 255 255 / 0.22);
-	user-select: none;
-}
-.wf-footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-16); padding-top: var(--space-16); border-top: 1px solid rgb(255 255 255 / 0.14); color: rgb(255 255 255 / 0.55); font-size: 13px; }
-
-
 /* ─── Hallmark polish: system fixes ─────────────────────────────────── */
 
 /* Horizontal overflow is clipped, never hidden (hidden breaks sticky). */
@@ -364,7 +335,7 @@ html, body { overflow-x: clip; }
 
 /* One visible focus ring, instant, 3:1 or better on every surface. */
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; transition: none; }
-:is([data-tone="dark"], .wf-footer, .lp-inbox, .lp-ai, .lp-analytics, .lp-panel-dark, .ib-glow) :focus-visible { outline-color: var(--green); }
+:is([data-tone="dark"], .lp-inbox, .lp-ai, .lp-analytics, .lp-panel-dark, .ib-glow) :focus-visible { outline-color: var(--green); }
 
 /* Labels: sentence case in the body face, untracked. */
 .wf-eyebrow { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
