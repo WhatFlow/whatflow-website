@@ -3,7 +3,7 @@
 import { Sticker } from "./site/Sticker";
 import { APP_RATINGS } from "@/lib/app-ratings";
 import "./reviews.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 type ReviewItem = {
@@ -55,23 +55,37 @@ export function ReviewsSection({ darkMode = false }: { darkMode?: boolean } = {}
 	const [reviews, setReviews] = useState<ReviewItem[]>([]);
 	const [limit, setLimit] = useState(batchSize);
 
+	const marker = useRef<HTMLDivElement>(null);
+
 	useEffect(() => {
-		fetch("/api/reviews?limit=50&where[active][equals]=true")
-			.then((res) => res.json() as Promise<{ docs?: ReviewItem[] }>)
-			.then((data) => {
-				if (data && Array.isArray(data.docs) && data.docs.length > 0) {
-					const fiveStar = data.docs.filter((r: ReviewItem) => r.rating === 5 && r.body?.trim() && r.author?.trim());
-					if (fiveStar.length > 0) {
-						setReviews(fiveStar);
+		const target = marker.current;
+		if (!target) return;
+		const controller = new AbortController();
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry.isIntersecting) return;
+			observer.disconnect();
+			fetch("/api/reviews?limit=50&where[active][equals]=true", { signal: controller.signal })
+				.then((res) => res.json() as Promise<{ docs?: ReviewItem[] }>)
+				.then((data) => {
+					if (data && Array.isArray(data.docs) && data.docs.length > 0) {
+						const fiveStar = data.docs.filter((r: ReviewItem) => r.rating === 5 && r.body?.trim() && r.author?.trim());
+						if (fiveStar.length > 0) {
+							setReviews(fiveStar);
+						}
 					}
-				}
-			})
-			.catch(() => {
-				// Leave testimonials empty when no published reviews are available.
-			});
+				})
+				.catch(() => {
+					// Leave testimonials empty when no published reviews are available.
+				});
+		}, { rootMargin: "1400px 0px" });
+		observer.observe(target);
+		return () => {
+			observer.disconnect();
+			controller.abort();
+		};
 	}, []);
 
-	if (reviews.length === 0) return null;
+	if (reviews.length === 0) return <div ref={marker} aria-hidden="true" />;
 
 	const visible = reviews.slice(0, limit);
 	return (

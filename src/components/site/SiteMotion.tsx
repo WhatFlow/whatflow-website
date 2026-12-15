@@ -47,12 +47,19 @@ export function SiteMotion() {
 				observer.unobserve(entry.target);
 			}
 		}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-		const scan = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])").forEach((element) => observer.observe(element));
-		scan();
-		// Client-rendered sections (fetched reviews, tabs) can mount after navigation.
-		let pending = 0;
-		const mutations = new MutationObserver(() => {
-			if (!pending) pending = requestAnimationFrame(() => { pending = 0; scan(); });
+		const unrevealed = "[data-reveal]:not([data-in])";
+		const scan = (root: Element) => {
+			if (root.matches(unrevealed)) observer.observe(root);
+			root.querySelectorAll(unrevealed).forEach((element) => observer.observe(element));
+		};
+		scan(document.body);
+		// Only inspect new subtrees, even on pages with frequent chat updates.
+		const mutations = new MutationObserver((records) => {
+			for (const record of records) {
+				for (const node of record.addedNodes) {
+					if (node instanceof Element) scan(node);
+				}
+			}
 		});
 		mutations.observe(document.body, { childList: true, subtree: true });
 		// Keyboard users never land on hidden content.
@@ -61,7 +68,6 @@ export function SiteMotion() {
 		return () => {
 			observer.disconnect();
 			mutations.disconnect();
-			cancelAnimationFrame(pending);
 			document.removeEventListener("focusin", reveal);
 		};
 	}, [pathname]);
