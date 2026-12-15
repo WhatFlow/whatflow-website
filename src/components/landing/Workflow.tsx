@@ -1,5 +1,6 @@
 "use client";
 
+import { OrderChoices, type OrderChoice } from "../site/OrderChoices";
 import { Sticker } from "../site/Sticker";
 import Image from "next/image";
 import { MessageTime } from "../site/MessageTime";
@@ -29,8 +30,9 @@ const workflows = [
 		title: "Confirm a COD order",
 		body: "Ask buyers to confirm cash on delivery before you pack. Their answer tags the order in Shopify.",
 		message: "Yes! Please confirm your $48 cash on delivery order #1048.",
-		action: "Confirm order",
-		reply: "Confirm order",
+		action: "Confirm",
+		confirmation: true,
+		reply: "Confirm",
 		result: "Order confirmed",
 		note: "Shopify tags order #1048 for your packing team.",
 		href: "/solutions/cod-order-verification",
@@ -65,7 +67,8 @@ const workflows = [
 
 export function Workflow() {
 	const [index, select] = useState(0);
-	const [complete, setComplete] = useState(false);
+	const [complete, setComplete] = useState<OrderChoice | "done">();
+	const cancelled = complete === "Cancel";
 	const item = workflows[index];
 	return (
 		<section id="see-it-work" className="story-width workflow">
@@ -80,7 +83,7 @@ export function Workflow() {
 							aria-controls={`flow-${i}`}
 							onClick={() => {
 								select(i);
-								setComplete(false);
+								setComplete(undefined);
 							}}
 						>
 							{flow.title}
@@ -116,26 +119,30 @@ export function Workflow() {
 								{item.message}
 								<MessageTime time="10:23" />
 							</div>
-							<button disabled={complete} onClick={() => setComplete(true)}>
-								<svg
-									width="18"
-									height="18"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth="2"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									aria-hidden="true"
-								>
-									<path d="M7 17 17 7M7 7h10v10" />
-								</svg>
-								{item.action}
-							</button>
+							{item.confirmation ? (
+								<OrderChoices onChoose={setComplete} selected={complete === "done" ? undefined : complete} />
+							) : (
+								<button disabled={Boolean(complete)} onClick={() => setComplete("done")}>
+									<svg
+										width="18"
+										height="18"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="2"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M7 17 17 7M7 7h10v10" />
+									</svg>
+									{item.action}
+								</button>
+							)}
 						</div>
 						{complete && (
 							<div className="flow-answer wa-out">
-								{item.reply}
+								{cancelled ? "Cancel" : item.reply}
 								<MessageTime time="10:24" read />
 							</div>
 						)}
@@ -144,10 +151,12 @@ export function Workflow() {
 				<div className="flow-bottom" aria-live="polite">
 					{complete ? (
 						<>
-							<b>{item.result}</b> {item.note} <button onClick={() => setComplete(false)}>Replay example</button>
+							<b>{cancelled ? "Cancellation requested" : item.result}</b>{" "}
+							{cancelled ? "The customer asked to cancel order #1048." : item.note}{" "}
+							<button onClick={() => setComplete(undefined)}>Replay example</button>
 						</>
 					) : (
-						"Try the button in this sample chat"
+						"Try the sample chat above"
 					)}
 				</div>
 			</div>

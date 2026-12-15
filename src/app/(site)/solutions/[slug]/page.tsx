@@ -158,8 +158,8 @@ const SOLUTIONS_MAP: Record<string, SolutionData> = {
       },
     ],
     chat: [
-      { id: "c1", from: "store", text: "Thanks for your order #1042! Please confirm your cash on delivery order so we can ship it.", card: { title: "Order #1042", meta: "Cash on delivery", price: "₹1,499", emoji: "📦" }, buttons: ["Confirm order", "Cancel order"], tapped: 0, time: "11:02" },
-      { id: "c2", from: "customer", text: "Confirm order", time: "11:03" },
+      { id: "c1", from: "store", text: "Thanks for your order #1042! Please confirm your cash on delivery order so we can ship it.", card: { title: "Order #1042", meta: "Cash on delivery", price: "₹1,499", emoji: "📦" }, buttons: ["Confirm", "Cancel"], tapped: 0, time: "11:02" },
+      { id: "c2", from: "customer", text: "Confirm", time: "11:03" },
       { id: "c3", from: "store", text: "Confirmed ✅ Your order is tagged and on its way to the warehouse.", time: "11:03" },
     ],
     faqs: [

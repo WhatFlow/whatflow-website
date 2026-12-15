@@ -153,9 +153,8 @@ export function MessageTypeGallery() {
               time="10:22 AM"
               headerBadge="Select action"
               buttons={[
-                { text: "Confirm My Order (COD)", highlight: true },
-                { text: "Modify Shipping Address" },
-                { text: "Cancel Order" },
+                { text: "Confirm", highlight: true },
+                { text: "Cancel" },
               ]}
             >
               Please verify your Cash on Delivery purchase for order #1042:

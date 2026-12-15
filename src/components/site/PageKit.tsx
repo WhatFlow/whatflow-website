@@ -7,6 +7,7 @@ type Story = {
 	photo: string;
 	sticker: import("./Sticker").StickerName;
 	message?: string;
+	orderConfirmation?: boolean;
 	reply?: string;
 };
 
@@ -32,7 +33,9 @@ export function StoryPortrait({ story }: { story: Story }) {
 		<div className="wf-portrait">
 			<Sticker name={story.sticker} />
 			<Image priority unoptimized fill alt="" src={`/brand/stories/${story.photo}.webp`} />
-			{story.message && story.reply && <ChatExchange message={story.message} reply={story.reply} />}
+			{story.message && story.reply && (
+				<ChatExchange orderConfirmation={story.orderConfirmation} message={story.message} reply={story.reply} />
+			)}
 		</div>
 	);
 }

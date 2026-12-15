@@ -107,8 +107,8 @@ export function TemplateAndFlowsManager() {
                 time="12:06 PM"
                 headerBadge="Utility template"
                 buttons={[
-                  { text: "Confirm My Order (COD)", highlight: true },
-                  { text: "Cancel Order" },
+                  { text: "Confirm", highlight: true },
+                { text: "Cancel" },
                 ]}
               >
                 Hi Sarah! 👋 This is an automated update from Lumiere Store regarding your pending order <strong>#1042</strong>.

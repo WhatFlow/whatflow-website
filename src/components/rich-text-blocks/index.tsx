@@ -1,3 +1,4 @@
+import { OrderChoices } from "../site/OrderChoices";
 import { Phone } from "../landing/Phone";
 import {MessageTime} from "../site/MessageTime";
 import React from "react";
@@ -115,11 +116,10 @@ export function WhatsAppMockupRenderer({
             </div>
           )}
 
-          {buttonText && (
-            <span className="wfrt-reply">{buttonText}</span>
-          )}
-
           <MessageTime time={time} read />
+          {(/^(?:confirm|cancel)\b/i.test(buttonText?.trim() || "") || /confirm (?:your |my |the )?(?:cod )?order/i.test(message || "")) ? (
+            <OrderChoices />
+          ) : buttonText && <span className="wfrt-reply">{buttonText}</span>}
         </div>
       </Phone>
     </div>

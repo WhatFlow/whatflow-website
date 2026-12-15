@@ -135,9 +135,8 @@ export function InteractiveBuilderShowcase() {
                 time="11:30 AM"
                 headerBadge="Order #1042"
                 buttons={[
-                  { text: "Confirm My Order (COD)", highlight: true },
-                  { text: "Change Address" },
-                  { text: "Cancel Order" },
+                  { text: "Confirm", highlight: true },
+                { text: "Cancel" },
                 ]}
               >
                 Hi Sarah! Please confirm your Cash on Delivery purchase for <strong>$84.00</strong>:
