@@ -2058,6 +2058,449 @@ const originalAppEntries: ChangelogSeedEntry[] = [
  */
 const inboxHistoryEntries: ChangelogSeedEntry[] = [
   {
+    slug: "team-inbox-whatsapp-groups",
+    version: "2026.12.15",
+    title: "Team Inbox: WhatsApp Groups for Eligible Business Numbers",
+    releaseDate: "2026-12-15",
+    type: "feature",
+    app: "business-api",
+    summary: "Inbox admins with an approved Official Business Account and Meta Groups API access can manage small WhatsApp groups.",
+    highlights: [
+      "Create a group for up to eight participants and share its private invitation link. Join requests need approval by default.",
+      "Manage membership and reset an invitation link from the Inbox.",
+      "Groups require a dedicated Cloud API number. Coexistence numbers, existing phone groups and their earlier messages are excluded."
+    ]
+  },
+  {
+    slug: "team-inbox-workflow-run-details",
+    version: "2026.12.14",
+    title: "Team Inbox: Inspect Workflow Runs and Retry Failed Webhooks",
+    releaseDate: "2026-12-14",
+    type: "feature",
+    app: "business-api",
+    summary: "Filter workflow history, open an individual run and retry eligible webhook failures for up to seven days.",
+    highlights: [
+      "Review the outcome of each step to see where a run stopped.",
+      "Retry selected failures or all eligible runs matching your filters. WhatFlow blocks retries if an earlier attempt may have sent a message."
+    ]
+  },
+  {
+    slug: "team-inbox-mcp-attachments",
+    version: "2026.12.14",
+    title: "Team Inbox: Attachments and Message Context for AI Assistants",
+    releaseDate: "2026-12-14",
+    type: "feature",
+    app: "business-api",
+    summary: "Connected AI assistants can read attachments and see what a customer quoted or reacted to in a conversation.",
+    highlights: [
+      "Chat results can include images, audio, video and documents, up to 3 MiB per page. View-once media stays excluded.",
+      "Shared locations, contacts, products, quotes and reactions give the assistant more context for a reply."
+    ]
+  },
+  {
+    slug: "team-inbox-delayed-incoming-messages",
+    version: "2026.12.13",
+    title: "Team Inbox: More Reliable Delivery of Incoming Messages",
+    releaseDate: "2026-12-13",
+    type: "fix",
+    app: "business-api",
+    summary: "Fixed a problem that could cause an incoming message to go missing when the Inbox took too long to process it.",
+    highlights: [
+      "Delayed updates are now saved for another attempt before WhatFlow acknowledges receipt.",
+      "The retry gives the first attempt time to finish, reducing the chance of processing the same update twice."
+    ]
+  },
+  {
+    slug: "team-inbox-light-theme",
+    version: "2026.12.12",
+    title: "Team Inbox: A New Light Theme and Simpler Chat Navigation",
+    releaseDate: "2026-12-12",
+    type: "improvement",
+    app: "business-api",
+    summary: "The redesigned Inbox groups navigation by task and makes it easier to see which conversations still need attention.",
+    highlights: [
+      "Find tools under Talk, Send, Build and Store. Each chat row shows its status and remaining reply time.",
+      "Check Open or Done in the chat header and see customer details at the top of the contact panel."
+    ]
+  },
+  {
+    slug: "team-inbox-template-preview-details",
+    version: "2026.12.10",
+    title: "Team Inbox: More Accurate WhatsApp Template Previews",
+    releaseDate: "2026-12-10",
+    type: "improvement",
+    app: "business-api",
+    summary: "Preview call permission requests, catalog products and carousel cards before you send a message.",
+    highlights: [
+      "The broadcast preview shows individual carousel cards with the WhatsApp chat background.",
+      "Text headers look closer to the messages customers receive, and call permission cards fit narrow screens."
+    ]
+  },
+  {
+    slug: "team-inbox-checkout-workflow-retries",
+    version: "2026.12.03",
+    title: "Team Inbox: Find and Retry Missed Checkout Reminders",
+    releaseDate: "2026-12-03",
+    type: "feature",
+    app: "business-api",
+    summary: "Workflow history shows missed abandoned checkout reminders and lets you retry eligible sends individually or together.",
+    highlights: [
+      "For supported recovery workflows, WhatFlow checks the checkout again in Shopify before sending the current published template.",
+      "A completed purchase, changed recipient, possible prior send or active built-in recovery automation blocks the retry."
+    ]
+  },
+  {
+    slug: "team-inbox-product-carousels",
+    version: "2026.12.02",
+    title: "Team Inbox: Product Carousels Without a Meta Catalog",
+    releaseDate: "2026-12-02",
+    type: "feature",
+    app: "business-api",
+    summary: "Build a WhatsApp broadcast with two to ten Shopify products, each with its own image and link.",
+    highlights: [
+      "Choose a carousel template and search Shopify for the products to fill its cards.",
+      "Add optional text with each product’s name and price. Product links include tracking tags."
+    ]
+  },
+  {
+    slug: "team-inbox-workflow-trigger-recovery",
+    version: "2026.12.02",
+    title: "Team Inbox: More Reliable Workflow Triggers and Webhooks",
+    releaseDate: "2026-12-02",
+    type: "fix",
+    app: "business-api",
+    summary: "Fixed a problem that could interrupt workflow triggers and outgoing webhook events after a temporary service disruption.",
+    highlights: [
+      "New requests now load their own active workflow and webhook settings.",
+      "A stalled lookup from an earlier request no longer prevents later requests from checking those settings."
+    ]
+  },
+  {
+    slug: "team-inbox-staff-reply-hold",
+    version: "2026.12.01",
+    title: "Team Inbox: Pause Automated Text After a Staff Reply",
+    releaseDate: "2026-12-01",
+    type: "feature",
+    app: "business-api",
+    summary: "A workflow can skip a text message if someone on your team has already replied to the customer.",
+    highlights: [
+      "Set a lookback period from one minute to 24 hours on a Send Text step. The check is optional.",
+      "Connected tools can also receive sent-message events for replies from the WhatsApp Business app and Inbox workflows."
+    ]
+  },
+  {
+    slug: "team-inbox-mirrored-messages",
+    version: "2026.12.01",
+    title: "Team Inbox: See the Full Template in Chat History",
+    releaseDate: "2026-12-01",
+    type: "improvement",
+    app: "business-api",
+    summary: "Messages sent by the Shopify app now keep their header, footer and buttons in the Inbox.",
+    highlights: [
+      "Saved image headers appear alongside the message so agents can see what the customer received.",
+      "Reactions from the phone app stay attached to the original message. Chat search and customer names are easier to read."
+    ]
+  },
+  {
+    slug: "team-inbox-stuck-workflow-runs",
+    version: "2026.12.01",
+    title: "Team Inbox: Clearer Errors for Stalled Workflow Runs",
+    releaseDate: "2026-12-01",
+    type: "fix",
+    app: "business-api",
+    summary: "Workflow runs that never started are marked failed during a nightly check, making them easier to find.",
+    highlights: [
+      "A missing WhatsApp connection now shows a specific error in run history.",
+      "Webhook delivery attempts keep the last error visible while waiting for another try."
+    ]
+  },
+  {
+    slug: "team-inbox-reschedule-broadcasts",
+    version: "2026.11.30",
+    title: "Team Inbox: Reschedule Broadcasts and Keep Drafts Unscheduled",
+    releaseDate: "2026-11-30",
+    type: "improvement",
+    app: "business-api",
+    summary: "Saving a draft leaves it unscheduled. You can schedule it later or change the time of an upcoming broadcast.",
+    highlights: [
+      "A schedule takes effect once the recipient list has been imported.",
+      "Cancelling a schedule prevents a simultaneous start. If a subscription lapses, the broadcast pauses and explains why."
+    ]
+  },
+  {
+    slug: "team-inbox-draft-mode-controls",
+    version: "2026.11.28",
+    title: "Team Inbox: Change Draft Review for Existing AI Connections",
+    releaseDate: "2026-11-28",
+    type: "feature",
+    app: "business-api",
+    summary: "Store admins can change whether an existing AI connection or API key prepares drafts for review.",
+    highlights: [
+      "Turn on draft mode to have the team review replies before sending.",
+      "Change the setting on an eligible connection without replacing its key or reconnecting the app."
+    ]
+  },
+  {
+    slug: "team-inbox-broadcast-usage",
+    version: "2026.11.28",
+    title: "Team Inbox: More Accurate Broadcast Usage Counts",
+    releaseDate: "2026-11-28",
+    type: "fix",
+    app: "business-api",
+    summary: "Fixed missing broadcast usage and a counting issue that could group separate messages together.",
+    highlights: [
+      "Broadcast sends now contribute to message usage.",
+      "Each message is counted separately, even when several messages are sent in the same operation."
+    ]
+  },
+  {
+    slug: "team-inbox-social-reply-reporting",
+    version: "2026.11.27",
+    title: "Team Inbox: More Accurate Reply Times and Alerts Across Channels",
+    releaseDate: "2026-11-27",
+    type: "fix",
+    app: "business-api",
+    summary: "Reports now distinguish replies from people and automations on Instagram and Messenger.",
+    highlights: [
+      "Today uses the social channels’ reply windows. WhatsApp expiry alerts skip those conversations.",
+      "Replies from connected apps no longer count as a teammate’s first response. Notifications show customer names or usernames when available."
+    ]
+  },
+  {
+    slug: "team-inbox-coexistence-history-change",
+    version: "2026.11.26",
+    title: "Team Inbox: WhatsApp Business Sync Now Focuses on New Messages",
+    releaseDate: "2026-11-26",
+    type: "improvement",
+    app: "business-api",
+    summary: "WhatFlow has stopped importing older WhatsApp Business app chats into the Inbox to prevent delays to new messages.",
+    highlights: [
+      "This changes the history import introduced in October. Earlier messages from the phone are no longer copied into the Inbox.",
+      "Contact sync and new messages from connected phones continue to work."
+    ]
+  },
+  {
+    slug: "team-inbox-whatsapp-usernames",
+    version: "2026.11.26",
+    title: "Team Inbox: Reply to WhatsApp Customers Who Hide Their Number",
+    releaseDate: "2026-11-26",
+    type: "feature",
+    app: "business-api",
+    summary: "Customers can reach your team using a WhatsApp username even when their phone number is hidden.",
+    highlights: [
+      "See the customer’s username when available and reply in the same chat. If their number becomes available, the conversation can be linked to it.",
+      "Chats without a phone number are skipped when importing broadcast audiences from conversations."
+    ]
+  },
+  {
+    slug: "team-inbox-instagram-messenger",
+    version: "2026.11.24",
+    title: "Team Inbox: Instagram and Messenger Conversations in Live Inbox",
+    releaseDate: "2026-11-24",
+    type: "feature",
+    app: "business-api",
+    summary: "Teams with connected Instagram or Messenger accounts can now read and answer customer messages alongside WhatsApp chats.",
+    highlights: [
+      "Filter the conversation list by channel or open a specific channel directly from the app.",
+      "View incoming media and share attachments in replies. Each channel follows its own reply window."
+    ]
+  },
+  {
+    slug: "team-inbox-today-follow-ups",
+    version: "2026.11.22",
+    title: "Team Inbox: Today View and Follow-Up Reminders",
+    releaseDate: "2026-11-22",
+    type: "feature",
+    app: "business-api",
+    summary: "Set a reminder on a chat and use Today to plan which customers to contact next.",
+    highlights: [
+      "Choose a preset or a custom time, add a note and mark the follow-up done when you finish.",
+      "See overdue reminders, today’s work and the next seven days. Switch between your own queue and the whole team."
+    ]
+  },
+  {
+    slug: "team-inbox-push-notifications",
+    version: "2026.11.22",
+    title: "Team Inbox: Get Inbox Alerts Even When the Tab Is Closed",
+    releaseDate: "2026-11-22",
+    type: "feature",
+    app: "business-api",
+    summary: "Turn on push notifications for new messages and follow-ups on supported phones and computers.",
+    highlights: [
+      "Enable alerts for each device in Settings and send a test notification.",
+      "On iPhone or iPad, add the Inbox to your Home Screen before enabling notifications."
+    ]
+  },
+  {
+    slug: "team-inbox-response-reports",
+    version: "2026.11.22",
+    title: "Team Inbox: Team Response Times and Inbox Reports",
+    releaseDate: "2026-11-22",
+    type: "feature",
+    app: "business-api",
+    summary: "See how long customers wait for a person to reply and when your team handles the most conversations.",
+    highlights: [
+      "Compare median response times, unanswered messages and the share answered within five minutes, one hour or a day.",
+      "Review individual teammates’ replies and export daily, teammate or ad reports as CSV files. Automated and AI replies are counted separately."
+    ]
+  },
+  {
+    slug: "team-inbox-ad-attribution",
+    version: "2026.11.22",
+    title: "Team Inbox: See Which Ads Started WhatsApp Chats",
+    releaseDate: "2026-11-22",
+    type: "feature",
+    app: "business-api",
+    summary: "Trace conversations back to the click-to-WhatsApp ad or boosted post that brought the customer to your store.",
+    highlights: [
+      "Use the From ads filter to find conversations and see the ad headline when available.",
+      "Compare new conversations and first response times by ad. The original referral stays recorded when a customer returns through another ad."
+    ]
+  },
+  {
+    slug: "team-inbox-message-workflows",
+    version: "2026.11.22",
+    title: "Team Inbox: Start Workflows from WhatsApp Messages",
+    releaseDate: "2026-11-22",
+    type: "feature",
+    app: "business-api",
+    summary: "Trigger a workflow when a customer sends a keyword, starts a new chat or contacts you from an ad.",
+    highlights: [
+      "Choose how often a customer can trigger the workflow, from every match to once per customer.",
+      "Wait for the next customer reply and use its text to choose a branch. The run ends if the wait expires."
+    ]
+  },
+  {
+    slug: "team-inbox-workflow-shadow-mode",
+    version: "2026.11.22",
+    title: "Team Inbox: Test Workflows on Real Messages Without Sending Replies",
+    releaseDate: "2026-11-22",
+    type: "feature",
+    app: "business-api",
+    summary: "Shadow mode shows how a workflow would handle incoming messages while keeping outgoing actions off.",
+    highlights: [
+      "Review which triggers matched, which decisions the workflow made and what it would have sent.",
+      "Shadow runs leave replies available to live workflows. You can also test a draft with a sample message and reply."
+    ]
+  },
+  {
+    slug: "team-inbox-spreadsheet-phone-checks",
+    version: "2026.11.16",
+    title: "Team Inbox: Catch Shortened Phone Numbers Before a Broadcast",
+    releaseDate: "2026-11-16",
+    type: "fix",
+    app: "business-api",
+    summary: "Inbox flags phone numbers that a spreadsheet converted to scientific notation before they reach your audience.",
+    highlights: [
+      "The import stops and explains how to fix the affected numbers instead of guessing the missing digits.",
+      "Broadcasts also check header images before sending and flag unusable files."
+    ]
+  },
+  {
+    slug: "team-inbox-chat-scroll-and-notes",
+    version: "2026.11.16",
+    title: "Team Inbox: Reach the Latest Message and Collapse the Reply Bar",
+    releaseDate: "2026-11-16",
+    type: "fix",
+    app: "business-api",
+    summary: "Fixed chats that stopped scrolling just above the newest message and made more room for message history.",
+    highlights: [
+      "Collapse the Reply and Private note bar when you need more space to read.",
+      "Stores with only one user no longer see unnecessary assignment controls."
+    ]
+  },
+  {
+    slug: "team-inbox-broadcast-progress",
+    version: "2026.11.14",
+    title: "Team Inbox: Large Broadcasts Resume After a Stall",
+    releaseDate: "2026-11-14",
+    type: "fix",
+    app: "business-api",
+    summary: "Fixed broadcasts that could stop partway through the recipient list until someone paused and resumed them.",
+    highlights: [
+      "Long sends now continue in smaller batches and restart after five minutes without progress.",
+      "If delivery is uncertain after an interruption, the recipient is flagged for manual retry to avoid an automatic duplicate."
+    ]
+  },
+  {
+    slug: "team-inbox-template-fields-and-media",
+    version: "2026.11.12",
+    title: "Team Inbox: Check Template Fields and Replace Missing Images",
+    releaseDate: "2026-11-12",
+    type: "improvement",
+    app: "business-api",
+    summary: "Preview required template values and upload header images before sending a WhatsApp message.",
+    highlights: [
+      "Check the required fields and preview their values in the Inbox.",
+      "Upload template images directly to WhatsApp or replace an unavailable image before retrying a broadcast."
+    ]
+  },
+  {
+    slug: "team-inbox-broadcast-button-options",
+    version: "2026.11.11",
+    title: "Team Inbox: Customize Broadcast Buttons, Images and Copy Codes",
+    releaseDate: "2026-11-11",
+    type: "feature",
+    app: "business-api",
+    summary: "Set a dynamic button destination, header image or copy code when preparing a broadcast.",
+    highlights: [
+      "Choose the link destination for a template with a dynamic button.",
+      "When you leave an override blank, WhatFlow can reuse the approved template image or copy code."
+    ]
+  },
+  {
+    slug: "team-inbox-shopify-broadcast-audience",
+    version: "2026.11.10",
+    title: "Team Inbox: Build a Broadcast Audience from Shopify Contacts",
+    releaseDate: "2026-11-10",
+    type: "feature",
+    app: "business-api",
+    summary: "Use synced Shopify customers who agreed to WhatsApp messages as a broadcast audience.",
+    highlights: [
+      "Tag customers who gave permission with whatsapp-opt-in in Shopify, then sync Contacts. An SMS subscription alone does not qualify.",
+      "Opt-outs and blocklist exclusions take priority. WhatFlow checks consent again before sends and retries and pauses if it cannot verify permission."
+    ]
+  },
+  {
+    slug: "team-inbox-mobile-chat-controls",
+    version: "2026.11.10",
+    title: "Team Inbox: Easier Chat Filtering and Delivery Recovery on Mobile",
+    releaseDate: "2026-11-10",
+    type: "improvement",
+    app: "business-api",
+    summary: "Separate status and label filters make it easier to find chats on small screens and choose the right next step after a failed send.",
+    highlights: [
+      "Search, chat status and reply time stay visible on narrow screens. Notifications leave the composer accessible.",
+      "When a reply window has closed, the Inbox offers an approved template. Direct retry is reserved for supported text replies."
+    ]
+  },
+  {
+    slug: "team-inbox-attachment-loading",
+    version: "2026.11.08",
+    title: "Team Inbox: Open Attachments After the Original Link Expires",
+    releaseDate: "2026-11-08",
+    type: "fix",
+    app: "business-api",
+    summary: "Fixed missing chat attachments caused by temporary media links expiring.",
+    highlights: [
+      "The Inbox can request an available attachment again using its WhatsApp media reference.",
+      "This helps when reopening a conversation after the original download link has stopped working."
+    ]
+  },
+  {
+    slug: "team-inbox-history-message-types",
+    version: "2026.11.05",
+    title: "Team Inbox: More Message Types in Imported WhatsApp History",
+    releaseDate: "2026-11-05",
+    type: "fix",
+    app: "business-api",
+    summary: "The November history import update added support for stickers, shared locations and contacts from the WhatsApp Business app.",
+    highlights: [
+      "The importer also avoided queuing the same batch repeatedly.",
+      "On November 26, automatic imports of older phone chats ended. New messages and contact sync continue."
+    ]
+  },
+  {
     slug: "team-inbox-typing-and-unread-triage",
     version: "2026.11.03",
     title: "Team Inbox: Teammate Typing Warnings and Unread Markers",

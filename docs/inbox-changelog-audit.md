@@ -211,3 +211,48 @@ Audited source snapshot: `ec91c6591c5fa355c018a21f41292e40907a7fae`.
 - Offline CMS-failure verification returned the full curated fallback and all 26 new rich-text bodies yielded their expected bullet lists.
 - Unique slugs, chronological sorting, date/version agreement, Official API app attribution and summary lengths passed. The seed public-copy guards, targeted ESLint and TypeScript check passed.
 - TypeScript command: `node --stack-size=8192 node_modules/typescript/bin/tsc --noEmit`.
+
+## December 15, 2026 update
+
+Reviewed the 59 commits after ec91c65 through 4bac134 and the local December 15 Groups release record. Dates use the source milestone unless a rollout date is documented, including November 30 for rescheduling. The November 26 decision to end phone history imports supersedes the October import notes. The original entries remain historical. The December 12 theme replaces the earlier dark design.
+
+Groups is documented in the local Inbox file docs/releases/2026-12-15-whatsapp-groups.md and the accompanying operations guide. The receipt records production deployment and client verification, while the Inbox source changes were still uncommitted at review time. End-to-end group delivery was unverified because the demo account was ineligible. No Inbox worktree changes are part of this marketing update.
+
+| Date | Added slug | Inbox evidence |
+| --- | --- | --- |
+| 2026-12-15 | team-inbox-whatsapp-groups | December 15 production receipt |
+| 2026-12-14 | team-inbox-workflow-run-details | 8a54bfd |
+| 2026-12-14 | team-inbox-mcp-attachments | 36d98cd 4bac134 |
+| 2026-12-13 | team-inbox-delayed-incoming-messages | d6e86cf 04d7989 |
+| 2026-12-12 | team-inbox-light-theme | 3ccc818 3981d13 |
+| 2026-12-10 | team-inbox-template-preview-details | 193cdee ed9983d c72662b bf74985 f11d879 d39bac4 |
+| 2026-12-03 | team-inbox-checkout-workflow-retries | da00270 |
+| 2026-12-02 | team-inbox-product-carousels | 651491e 5522263 158e1ae |
+| 2026-12-02 | team-inbox-workflow-trigger-recovery | 423260a |
+| 2026-12-01 | team-inbox-staff-reply-hold | 4088f6d |
+| 2026-12-01 | team-inbox-mirrored-messages | d52d85a d344f8b c73d97a 43f5e60 |
+| 2026-12-01 | team-inbox-stuck-workflow-runs | 6929398 |
+| 2026-11-30 | team-inbox-reschedule-broadcasts | a2861a9 1f257d8 |
+| 2026-11-28 | team-inbox-draft-mode-controls | 6a6ec32 |
+| 2026-11-28 | team-inbox-broadcast-usage | 0a1b338 |
+| 2026-11-27 | team-inbox-social-reply-reporting | d4afe8c f287792 |
+| 2026-11-26 | team-inbox-coexistence-history-change | d6e99df |
+| 2026-11-26 | team-inbox-whatsapp-usernames | 8091e25 faa4e71 5816af2 |
+| 2026-11-24 | team-inbox-instagram-messenger | c9795d5 c14f6b5 b618249 |
+| 2026-11-22 | team-inbox-today-follow-ups | ce6c954 |
+| 2026-11-22 | team-inbox-push-notifications | ce6c954 |
+| 2026-11-22 | team-inbox-response-reports | ce6c954 |
+| 2026-11-22 | team-inbox-ad-attribution | ce6c954 |
+| 2026-11-22 | team-inbox-message-workflows | ce6c954 |
+| 2026-11-22 | team-inbox-workflow-shadow-mode | ce6c954 |
+| 2026-11-16 | team-inbox-spreadsheet-phone-checks | 73bbb6b |
+| 2026-11-16 | team-inbox-chat-scroll-and-notes | e9ea8e9 3b9e4f7 70e441d |
+| 2026-11-14 | team-inbox-broadcast-progress | 8d15855 |
+| 2026-11-12 | team-inbox-template-fields-and-media | 383648b a417d0e 480e689 |
+| 2026-11-11 | team-inbox-broadcast-button-options | 8d26b46 7d0495e 8c3b5e3 dd59f75 |
+| 2026-11-10 | team-inbox-shopify-broadcast-audience | e1f4f96 |
+| 2026-11-10 | team-inbox-mobile-chat-controls | f55feac efb6f4e |
+| 2026-11-08 | team-inbox-attachment-loading | b9d495e |
+| 2026-11-05 | team-inbox-history-message-types | ee23988 b63317d 8b709a3 |
+
+Other commits in the range covered merge history, release documentation or branding without a separate feature announcement.
