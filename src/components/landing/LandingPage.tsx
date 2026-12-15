@@ -4,7 +4,7 @@ import { HOMEPAGE_FAQS } from "@/lib/marketing-faqs";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero, Arrow } from "./Hero";
-import { HeroScene } from "./HeroScene";
+import { ChatExchange } from "../site/ChatExchange";
 import { Workflow } from "./Workflow";
 import { CtaBand } from "../site/CtaBand";
 import { ReviewsSection } from "../ReviewsSection";
@@ -102,7 +102,18 @@ export function LandingPage() {
 					<h2>
 						Beyond the <em>first message.</em>
 					</h2>
-					<HeroScene />
+					<div className="story-florist">
+						<Image
+							src="/brand/stories/florist.webp"
+							alt="A florist arranging a bouquet"
+							fill
+							unoptimized
+						/>
+						<ChatExchange
+							message="Can you deliver today?"
+							reply="Yes! Order by noon for delivery by 5 💐"
+						/>
+					</div>
 				</div>
 				<div>
 					{tools.map(([title, description, anchor, sticker]) => (
