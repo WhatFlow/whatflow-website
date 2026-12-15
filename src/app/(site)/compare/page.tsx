@@ -1,6 +1,6 @@
 import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import type { CSSProperties } from "react";
 import { COMPARISON_CATEGORIES, getComparisons } from "@/lib/comparisons-api";
 import { SITE_URL } from "@/lib/schema-org";

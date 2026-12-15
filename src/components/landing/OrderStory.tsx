@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { scrollToY } from "./LandingMotion";
 import { Bubble, Phone, type ChatMessage } from "./Phone";
 import { useScrollScene } from "./useScrollScene";

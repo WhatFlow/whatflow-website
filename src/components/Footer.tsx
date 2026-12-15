@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { WhatFlowLogo } from "./Navbar";
 import { FooterCta } from "./site/FooterCta";
 import "./site/footer.css";

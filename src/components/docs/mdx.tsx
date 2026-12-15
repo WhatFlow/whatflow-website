@@ -1,6 +1,6 @@
 import { isOrderPair, OrderChoices } from "../site/OrderChoices";
 import {MessageTime} from "../site/MessageTime";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { CopyButton } from "./CopyButton";
 

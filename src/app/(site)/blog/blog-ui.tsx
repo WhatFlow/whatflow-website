@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import { getBlogCategory } from "@/lib/blog-taxonomy";
 import { formatDate, calculateReadingTime, CATEGORY_LABELS, type Post } from "@/lib/payload-api";

@@ -1,7 +1,7 @@
 import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { BLOG_CATEGORIES, getBlogCategory } from "@/lib/blog-taxonomy";
 import { SITE_URL } from "@/lib/schema-org";
 import { getPosts, type Post } from "@/lib/payload-api";

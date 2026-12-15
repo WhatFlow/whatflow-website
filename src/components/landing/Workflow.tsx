@@ -5,7 +5,7 @@ import { Sticker } from "../site/Sticker";
 import Image from "next/image";
 import { MessageTime } from "../site/MessageTime";
 import { Phone } from "./Phone";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Arrow } from "./Hero";
 

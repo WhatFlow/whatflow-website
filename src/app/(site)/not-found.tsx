@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageKit";
 import { Bubble, Phone } from "@/components/landing/Phone";

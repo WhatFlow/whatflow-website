@@ -3,7 +3,7 @@ import { Phone } from "../landing/Phone";
 import {MessageTime} from "../site/MessageTime";
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import "./blocks.css";
 
 // ─── 1. Callout / Alert Block ────────────────────────────────────────────────

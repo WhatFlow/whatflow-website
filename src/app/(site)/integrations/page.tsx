@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { PageHero, Section, SectionHead, Hl } from "@/components/site/PageKit";

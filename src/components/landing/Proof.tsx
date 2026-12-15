@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { ReviewRotationButton } from "@/components/ReviewRotationButton";
 import { useEffect, useState } from "react";
 import { prefersReducedMotion, useInView } from "./useScrollScene";

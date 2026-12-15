@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { DOCS_NAV } from "@/lib/docs/nav";

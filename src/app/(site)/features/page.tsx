@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { PageHero } from "@/components/site/PageKit";
 import { AutomationGallery } from "@/components/landing/AutomationGallery";

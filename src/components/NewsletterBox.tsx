@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 
 /**
  * Follow-the-blog card. There is no email newsletter service behind the site, so this

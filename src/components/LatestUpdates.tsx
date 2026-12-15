@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { CHANGELOG_SEED, releaseDateToISO } from "@/lib/changelog-data";
 import {
   CHANGELOG_APP_LABELS,

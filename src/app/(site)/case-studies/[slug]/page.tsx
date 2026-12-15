@@ -2,7 +2,7 @@ import { getShopifyAppUrl } from "@/lib/shopify-app";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import Image from "next/image";
 import {
   getCaseStudy,

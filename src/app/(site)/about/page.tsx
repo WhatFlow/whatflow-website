@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import type { CSSProperties } from "react";
 import { Hl, PageHero, Section, SectionHead } from "@/components/site/PageKit";
 import { getBreadcrumbSchema, getOrganizationSchema, SITE_URL } from "@/lib/schema-org";

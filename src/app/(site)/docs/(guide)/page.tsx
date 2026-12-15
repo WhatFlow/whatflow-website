@@ -1,6 +1,6 @@
 import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { DOCS_NAV } from "@/lib/docs/nav";
 
 export const metadata: Metadata = {

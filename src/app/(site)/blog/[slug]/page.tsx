@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { SITE_URL, getFAQSchema } from "@/lib/schema-org";
 import { safeJSON } from "@/lib/comparisons-api";
 import {

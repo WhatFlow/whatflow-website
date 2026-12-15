@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { PageHero } from "@/components/site/PageKit";
 import { RssIcon } from "../blog/blog-ui";
 import { TypePill, typeColor } from "./type-pill";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { getShopifyAppUrl } from "@/lib/shopify-app";

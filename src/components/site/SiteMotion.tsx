@@ -1,6 +1,6 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -24,14 +24,17 @@ export function SiteMotion() {
 	const pathname = usePathname();
 
 	useEffect(() => {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { offset: -72 } });
-		let frame = requestAnimationFrame(function raf(time) {
-			lenis?.raf(time);
-			frame = requestAnimationFrame(raf);
+		// Touch scrolling is native. Avoid a permanent animation loop on phones.
+		if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+		let disposed = false;
+		void import("lenis").then(({ default: SmoothScroll }) => {
+			if (disposed) return;
+			lenis = new SmoothScroll({ autoRaf: true, lerp: 0.09, wheelMultiplier: 0.95, anchors: { offset: -72 } });
+		}).catch(() => {
+			// Native scrolling remains available if the optional chunk fails.
 		});
 		return () => {
-			cancelAnimationFrame(frame);
+			disposed = true;
 			lenis?.destroy();
 			lenis = null;
 		};

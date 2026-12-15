@@ -1,7 +1,7 @@
 "use client";
 
 import { ClosingChats } from "../site/ChatExchange";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { useScrollScene } from "@/components/landing/useScrollScene";
 

@@ -2,7 +2,7 @@ import { Sticker } from "../site/Sticker";
 import { MessageTime } from "../site/MessageTime";
 import { HOMEPAGE_FAQS } from "@/lib/marketing-faqs";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SiteLink";
 import { Hero, Arrow } from "./Hero";
 import { ChatExchange } from "../site/ChatExchange";
 import { Workflow } from "./Workflow";
