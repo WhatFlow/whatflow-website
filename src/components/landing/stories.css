@@ -12,14 +12,6 @@
 	letter-spacing: -0.057em;
 	margin: 0;
 }
-.stories :is(h1, h2) em {
-	font: inherit;
-	letter-spacing: inherit;
-	color: var(--accent-text);
-}
-.story-inbox h2 em {
-	color: var(--accent-on-dark);
-}
 .story-inbox p {
 	font-size: clamp(17px, 1.42vw, 21px);
 	line-height: 1.55;

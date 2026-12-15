@@ -4,7 +4,7 @@
 	--paper: #faf7f0;
 	--green: #00d261;
 	--accent-text: #007663;
-	--accent-on-dark: #70f1c4;
+	--accent-on-dark: var(--green);
 	--green-deep: var(--accent-text);
 	--green-text-on-tint: #005747;
 	--forest: #091e17;

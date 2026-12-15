@@ -385,12 +385,19 @@ body .wf-compose .wf-compose-field {
 body .wf-cta:has(.wf-exchange) {
 	padding-block: 104px;
 }
-.wf-emphasis {
+.wf-emphasis,
+.stories h2 em {
 	font: inherit;
-	color: var(--accent-text);
+	letter-spacing: inherit;
+	color: var(--green);
+	-webkit-text-stroke: 0.055em var(--ink);
+	paint-order: stroke fill;
+	text-shadow: 0.035em 0.035em var(--ink);
 }
-:is([data-light="true"], [data-tone="dark"]) .wf-emphasis {
-	color: var(--accent-on-dark);
+:is([data-light="true"], [data-tone="dark"]) .wf-emphasis,
+.story-inbox h2 em {
+	-webkit-text-stroke: 0;
+	text-shadow: none;
 }
 body .wf-pricing-header {
 	padding-block: clamp(44px, 6vw, 100px);
