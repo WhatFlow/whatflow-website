@@ -6,7 +6,7 @@ import Image from "next/image";
 import { MessageTime } from "../site/MessageTime";
 import { Phone } from "./Phone";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Arrow } from "./Hero";
 
 const workflows = [
@@ -65,101 +65,135 @@ const workflows = [
 	},
 ];
 
+const mobileQuery = "(max-width: 850px)";
+
 export function Workflow() {
 	const [index, select] = useState(0);
-	const [complete, setComplete] = useState<OrderChoice | "done">();
-	const cancelled = complete === "Cancel";
-	const item = workflows[index];
+	const [collapsed, setCollapsed] = useState(false);
+	const pendingHeading = useRef<HTMLButtonElement | null>(null);
+
+	useEffect(() => {
+		const mobile = window.matchMedia(mobileQuery);
+		const restoreDesktop = () => {
+			if (!mobile.matches) setCollapsed(false);
+		};
+		mobile.addEventListener("change", restoreDesktop);
+		return () => mobile.removeEventListener("change", restoreDesktop);
+	}, []);
+
+	useLayoutEffect(() => {
+		const heading = pendingHeading.current;
+		pendingHeading.current = null;
+		if (!heading) return;
+		// Closing a tall panel above the tapped heading can move it offscreen.
+		heading.scrollIntoView({ block: "start", behavior: "instant" });
+	}, [index, collapsed]);
+
 	return (
 		<section id="see-it-work" className="story-width workflow">
-			<div>
-				<h2>
-					Try the customer <em>experience.</em>
-				</h2>
-				{workflows.map((flow, i) => (
+			<h2>
+				Try the customer <em>experience.</em>
+			</h2>
+			{workflows.map((flow, i) => {
+				const open = i === index && !collapsed;
+				return (
 					<div className="flow-row" key={flow.title}>
 						<button
-							aria-expanded={i === index}
+							type="button"
+							aria-expanded={open}
 							aria-controls={`flow-${i}`}
-							onClick={() => {
+							onClick={(event) => {
+								const mobile = window.matchMedia(mobileQuery).matches;
+								if (mobile && !open) pendingHeading.current = event.currentTarget;
+								setCollapsed(mobile && open);
 								select(i);
-								setComplete(undefined);
 							}}
 						>
 							{flow.title}
 							<Arrow />
 						</button>
-						<div id={`flow-${i}`} hidden={i !== index}>
-							<p>{flow.body}</p>
-							<Link href={flow.href}>Explore this feature</Link>
+						<div className="flow-panel" id={`flow-${i}`} hidden={!open}>
+							{open && <WorkflowDemo index={i} />}
+							<div className="flow-copy">
+								<p>{flow.body}</p>
+								<Link href={flow.href}>Explore this feature</Link>
+							</div>
 						</div>
 					</div>
-				))}
-			</div>
-			<div className="flow-stage">
-				<Sticker key={index} name={(["bag", "confirmed", "delivery", "review"] as const)[index]} />
-				<Phone className="flow-demo" interactive label="Interactive WhatsApp conversation with Juniper Goods">
-					<div key={index} className="flow-thread" aria-live="polite" data-reveal>
-						<span className="flow-day">Today</span>
-						<div className="flow-photo wa-out">
-							<Image
-								src={`/brand/stories/${item.image}.webp`}
-								width={240}
-								height={130}
-								alt={item.caption}
-								unoptimized
-							/>
-							<span>
-								{item.question}
-								<MessageTime time="10:22" read />
-							</span>
+				);
+			})}
+		</section>
+	);
+}
+
+function WorkflowDemo({ index }: { index: number }) {
+	const [complete, setComplete] = useState<OrderChoice | "done">();
+	const cancelled = complete === "Cancel";
+	const item = workflows[index];
+	return (
+		<div className="flow-stage">
+			<Sticker name={(["bag", "confirmed", "delivery", "review"] as const)[index]} />
+			<Phone className="flow-demo" interactive label="Interactive WhatsApp conversation with Juniper Goods">
+				<div className="flow-thread" aria-live="polite" data-reveal>
+					<span className="flow-day">Today</span>
+					<div className="flow-photo wa-out">
+						<Image
+							src={`/brand/stories/${item.image}.webp`}
+							width={240}
+							height={130}
+							alt={item.caption}
+							unoptimized
+						/>
+						<span>
+							{item.question}
+							<MessageTime time="10:22" read />
+						</span>
+					</div>
+					<div className="flow-question">
+						<div>
+							{item.message}
+							<MessageTime time="10:23" />
 						</div>
-						<div className="flow-question">
-							<div>
-								{item.message}
-								<MessageTime time="10:23" />
-							</div>
-							{item.confirmation ? (
-								<OrderChoices onChoose={setComplete} selected={complete === "done" ? undefined : complete} />
-							) : (
-								<button disabled={Boolean(complete)} onClick={() => setComplete("done")}>
-									<svg
-										width="18"
-										height="18"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="2"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										aria-hidden="true"
-									>
-										<path d="M7 17 17 7M7 7h10v10" />
-									</svg>
-									{item.action}
-								</button>
-							)}
-						</div>
-						{complete && (
-							<div className="flow-answer wa-out">
-								{cancelled ? "Cancel" : item.reply}
-								<MessageTime time="10:24" read />
-							</div>
+						{item.confirmation ? (
+							<OrderChoices onChoose={setComplete} selected={complete === "done" ? undefined : complete} />
+						) : (
+							<button disabled={Boolean(complete)} onClick={() => setComplete("done")}>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="2"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M7 17 17 7M7 7h10v10" />
+								</svg>
+								{item.action}
+							</button>
 						)}
 					</div>
-				</Phone>
-				<div className="flow-bottom" aria-live="polite">
-					{complete ? (
-						<>
-							<b>{cancelled ? "Cancellation requested" : item.result}</b>{" "}
-							{cancelled ? "The customer asked to cancel order #1048." : item.note}{" "}
-							<button onClick={() => setComplete(undefined)}>Replay example</button>
-						</>
-					) : (
-						"Try the sample chat above"
+					{complete && (
+						<div className="flow-answer wa-out">
+							{cancelled ? "Cancel" : item.reply}
+							<MessageTime time="10:24" read />
+						</div>
 					)}
 				</div>
+			</Phone>
+			<div className="flow-bottom" aria-live="polite">
+				{complete ? (
+					<>
+						<b>{cancelled ? "Cancellation requested" : item.result}</b>{" "}
+						{cancelled ? "The customer asked to cancel order #1048." : item.note}{" "}
+						<button onClick={() => setComplete(undefined)}>Replay example</button>
+					</>
+				) : (
+					"Try the sample chat above"
+				)}
 			</div>
-		</section>
+		</div>
 	);
 }
