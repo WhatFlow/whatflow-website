@@ -207,7 +207,7 @@ body .wf-nav[data-scrolled="true"] {
 body .wf-nav-link[aria-current="page"],
 body .wf-nav-link[data-active="true"] {
 	background: var(--mint);
-	color: #08623c;
+	color: var(--green-text-on-tint);
 }
 body .wf-hero-title {
 	margin-top: 0;
@@ -391,10 +391,10 @@ body .wf-cta:has(.wf-exchange) {
 }
 .wf-emphasis {
 	font: inherit;
-	color: #007a39;
+	color: var(--accent-text);
 }
 :is([data-light="true"], [data-tone="dark"]) .wf-emphasis {
-	color: #8bf8ad;
+	color: var(--accent-on-dark);
 }
 body .wf-pricing-header {
 	padding-block: clamp(44px, 6vw, 100px);

@@ -3,8 +3,10 @@
 	--ink: #0b0f0c;
 	--paper: #faf7f0;
 	--green: #00d261;
-	--green-deep: #05753a;
-	--green-text-on-tint: #045a2d;
+	--accent-text: #007663;
+	--accent-on-dark: #70f1c4;
+	--green-deep: var(--accent-text);
+	--green-text-on-tint: #005747;
 	--forest: #091e17;
 	--mint: #dcf6e8;
 	--yellow: #ffc107;

@@ -15,10 +15,10 @@
 .stories :is(h1, h2) em {
 	font: inherit;
 	letter-spacing: inherit;
-	color: #007939;
+	color: var(--accent-text);
 }
 .story-inbox h2 em {
-	color: var(--green);
+	color: var(--accent-on-dark);
 }
 .story-inbox p {
 	font-size: clamp(17px, 1.42vw, 21px);
@@ -59,7 +59,7 @@
 	letter-spacing: -0.02em;
 }
 .story-trust span {
-	color: #087348;
+	color: var(--accent-text);
 	letter-spacing: 1px;
 	font-size: 18px;
 }
@@ -102,7 +102,7 @@
 .flow-row a,
 .story-tools a:hover,
 .story-tools a:last-child {
-	color: #057044;
+	color: var(--accent-text);
 }
 .flow-row button[aria-expanded="false"] svg {
 	transform: rotate(90deg) !important;
@@ -229,7 +229,7 @@
 .flow-bottom button {
 	cursor: pointer;
 	text-decoration: underline;
-	color: #066b3b;
+	color: var(--accent-text);
 	font-weight: 600;
 }
 .wf-js .flow-thread[data-reveal] {
@@ -310,7 +310,7 @@
 	color: #d0e3d9;
 }
 .story-inbox a {
-	color: #8bf8ad;
+	color: var(--accent-on-dark);
 	margin-top: 32px;
 }
 .story-tools p {
