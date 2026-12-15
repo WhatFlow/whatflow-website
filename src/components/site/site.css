@@ -295,7 +295,7 @@ a.wf-card:hover, .wf-card[data-hover]:hover { transform: translateY(-6px); box-s
 }
 .wf-sent::before, .wf-sent::after { left: calc(100% - 1px); }
 .wf-sent small { display: flex; gap: .22em; align-items: center; color: var(--text-muted); font-size: .65em; font-weight: 500; }
-.wf-sent svg { width: 1.4em; color: var(--link-blue); }
+.wf-sent .wa-time svg { width: 1.4em; color: var(--link-blue); }
 .wf-received {
 	--bubble: var(--surface);
 	border-top-left-radius: 0;

@@ -574,3 +574,11 @@
 	height: 34px;
 	color: black;
 }
+
+/* Keep the buyer's response above the composer when both quick replies are shown. */
+.flow-thread:has(.wf-order-choices) .flow-photo img {
+	height: 96px;
+}
+.flow-thread .flow-question:has(.wf-order-choices) {
+	margin-block: 18px;
+}

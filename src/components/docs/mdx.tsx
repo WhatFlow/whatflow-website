@@ -1,3 +1,4 @@
+import { isOrderPair, OrderChoices } from "../site/OrderChoices";
 import {MessageTime} from "../site/MessageTime";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
@@ -85,7 +86,7 @@ export function Preview({ children, buttons }: { children: ReactNode; buttons?: 
 		<figure data-reveal className="docs-preview" aria-label="Example WhatsApp message">
 			<div className="docs-preview-bubble">
 				<div className="docs-preview-text">{children}<MessageTime time="10:24" /></div>
-				{buttons && buttons.length > 0 && (
+				{isOrderPair(buttons) ? <OrderChoices labels={buttons} /> : buttons && buttons.length > 0 && (
 					<div className="docs-preview-buttons">
 						{buttons.map((label) => <span key={label}>{label}</span>)}
 					</div>

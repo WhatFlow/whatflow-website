@@ -1,3 +1,4 @@
+import { OrderChoices } from "../site/OrderChoices";
 import { MessageTime } from "../site/MessageTime";
 import type { ReactNode } from "react";
 import { HorizontalGallery } from "./ScrollPrimitives";
@@ -13,7 +14,7 @@ const cards: Card[] = [
 	{
 		kicker: "Order confirmation", title: "Confirm before you ship.", tone: "#C9F5DC", tag: "⚠ Confirmation Pending",
 		body: "Customers confirm or cancel with one tap. Each button replies and tags the order its own way.",
-		demo: <><Mini>Please confirm order #1027 for $84.00 🙏</Mini><Btns items={["Confirm", "Cancel"]} tapped={0} /></>,
+		demo: <span className="wa-surface lp-mini">Please confirm order #1027 for $84.00 🙏<MessageTime time="10:24" /><OrderChoices /></span>,
 	},
 	{
 		kicker: "Follow-ups", title: "Nudge the quiet ones.", tone: "#FFE7A3", tag: "Up to 3 reminders in 72h",

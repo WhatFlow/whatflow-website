@@ -757,35 +757,56 @@ body .lp-mini .wa-time {
 	}
 }
 
+/* WhatsApp quick replies share the message surface, including its rounded bottom corners. */
+body :is(.story-sequence .story-sent, .wf-sent, .wfrt-bubble, .lp-bubble, .lp-mini):has(> .wf-order-choices) {
+	padding-bottom: 0;
+}
+body .wf-sent:has(> .wf-order-choices) {
+	display: block;
+	--reply-inset: 0.72em;
+}
+.flow-question, .wfrt-bubble { --reply-inset: 12px; }
+.lp-bubble, .lp-mini { --reply-inset: var(--space-8); }
 .wf-order-choices {
 	clear: both;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	margin-top: 8px;
-	border-top: 1px solid #07241926;
-	color: #00634e;
-	text-align: center;
-	font:
-		600 15px/1.2 Arial,
-		sans-serif;
+	margin: 8px calc(-1 * var(--reply-inset, 0px)) 0;
+	color: #008069;
+	border-radius: 0 0 12px 12px;
+	overflow: hidden;
+}
+.docs-preview-bubble .wf-order-choices,
+.wfrt-bubble .wf-order-choices {
+	margin-top: 0;
 }
 .wf-order-choices > * {
-	padding: 10px 3px 5px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 38px;
+	border-top: 1px solid rgb(11 20 26 / 12%);
+	color: inherit;
+	font: 500 15px/1.25 -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+	letter-spacing: 0;
 }
-.wf-order-choices > :last-child {
-	border-left: 1px solid #07241926;
+.wf-order-choices svg {
+	width: 1.15em;
+	height: 1.15em;
+	color: inherit;
 }
 .wf-order-choices button {
 	cursor: pointer;
 	min-height: 44px;
-	padding: 6px 0;
 }
-.wf-order-choices button:is(:hover, [aria-pressed="true"]) {
-	background: #d9fdd3;
+.wf-order-choices button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -3px;
 }
-body .wf-sent:has(.wf-order-choices) {
-	display: block;
+@media (hover: hover) and (pointer: fine) {
+	.wf-order-choices button:hover { background: rgb(0 128 105 / 6%); }
 }
-.wf-sent .wf-order-choices {
-	font-size: 0.92em;
+.wf-order-choices button:active { background: rgb(0 128 105 / 12%); }
+body .wf-sent:has(> .wf-order-choices) .wa-time {
+	margin: 0.45em 0 0 0.65em;
 }

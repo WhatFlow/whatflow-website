@@ -156,7 +156,8 @@ body .story-actions .story-install {
 .story-hero .story-sequence .story-reply {
 	display: flow-root;
 	position: absolute;
-	padding: 14px 17px;
+	--reply-inset: 17px;
+	padding: 14px var(--reply-inset);
 	width: 21vw;
 	left: 4%;
 	bottom: 16%;
@@ -297,7 +298,8 @@ body .story-actions .story-install {
 		width: 22%;
 		bottom: 12%;
 		font-size: 14px;
-		padding: 12px;
+		--reply-inset: 12px;
+		padding: var(--reply-inset);
 	}
 	.story-hero .story-sequence .story-reply {
 		left: auto;
@@ -412,7 +414,8 @@ body .story-actions .story-install {
 		inset: auto;
 		width: fit-content;
 		max-width: 87%;
-		padding: 11px 13px;
+		--reply-inset: 13px;
+		padding: 11px var(--reply-inset);
 		font-size: clamp(14px, 3.8vw, 17px);
 		border-radius: 0 14px 14px;
 		box-shadow:

@@ -1,3 +1,4 @@
+import { isOrderPair, OrderChoices } from "../site/OrderChoices";
 import "./phone.css";
 import Image from "next/image";
 import { MessageTime } from "../site/MessageTime";
@@ -15,6 +16,7 @@ export type ChatMessage = {
 };
 
 export function Bubble({ message, shown = true }: { message: ChatMessage; shown?: boolean }) {
+	const orderPair = isOrderPair(message.buttons);
 	const outgoing = message.from !== "customer";
 	return (
 		<div className={`lp-msg ${outgoing ? "lp-msg-in" : "lp-msg-out"} ${shown ? "is-shown" : ""}`} aria-hidden={!shown}>
@@ -35,8 +37,9 @@ export function Bubble({ message, shown = true }: { message: ChatMessage; shown?
 					)}
 					<span className="block">{message.text}</span>
 					<MessageTime time={message.time ?? "10:24"} read={!outgoing} />
+					{orderPair && <OrderChoices />}
 				</div>
-				{message.buttons && (
+				{message.buttons && !orderPair && (
 					<div className="lp-bubble-buttons">
 						{message.buttons.map((label, index) => (
 							<span key={label} className={message.tapped === index ? "is-tapped" : ""}>
