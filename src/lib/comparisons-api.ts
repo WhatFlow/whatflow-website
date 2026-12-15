@@ -55,11 +55,18 @@ export async function getComparisons(options: { category?: string; query?: strin
       },
     });
   }
+  // Directory cards and sitemap entries never render the full article or its
+  // related guides. Full-text search above still receives the original fields.
+  for (const field of ["title", "slug", "category", "excerpt", "author", "coverImage", "imageUrl", "publishedAt", "updatedAt"]) {
+    params.set(`select[${field}]`, "true");
+  }
   return payloadFetch<ComparisonResponse>(`/api/comparisons?${params}`);
 }
 
 export async function getComparison(slug: string): Promise<Comparison | null> {
   const params = new URLSearchParams({ "where[_status][equals]": "published", "where[slug][equals]": slug, limit: "1", depth: "1" });
+  // Related guides appear as short text links below the article.
+  for (const field of ["slug", "title", "excerpt"]) params.set(`populate[comparisons][${field}]`, "true");
   const data = await payloadFetch<ComparisonResponse>(`/api/comparisons?${params}`);
   return data.docs[0] ?? null;
 }
