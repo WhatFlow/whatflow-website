@@ -1,10 +1,11 @@
+import type { portraits } from "./portraits";
 import { Sticker } from "../site/Sticker";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ChatExchange } from "./ChatExchange";
 
 type Story = {
-	photo: string;
+	photo: (typeof portraits)[number];
 	sticker: import("./Sticker").StickerName;
 	message?: string;
 	orderConfirmation?: boolean;
@@ -32,7 +33,10 @@ export function StoryPortrait({ story }: { story: Story }) {
 	return (
 		<div className="wf-portrait">
 			<Sticker name={story.sticker} />
-			<Image priority unoptimized fill alt="" src={`/brand/stories/${story.photo}.webp`} />
+			<picture>
+				<source media="(max-width: 540px)" srcSet={`/brand/optimized/${story.photo}-mobile.webp`} />
+				<Image loading="eager" fetchPriority="high" unoptimized fill alt="" src={`/brand/stories/${story.photo}.webp`} />
+			</picture>
 			{story.message && story.reply && (
 				<ChatExchange orderConfirmation={story.orderConfirmation} message={story.message} reply={story.reply} />
 			)}

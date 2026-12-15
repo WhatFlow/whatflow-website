@@ -1,3 +1,4 @@
+import { portraits } from "../src/components/site/portraits";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { stories } from "../src/components/landing/hero-stories";
@@ -9,6 +10,14 @@ async function build() {
 	const logo = sharp("public/brand/whatflow-logo.png");
 	await logo.clone().resize(192).webp({ lossless: true }).toFile(`${output}/logo.webp`);
 	await logo.clone().resize(48).png().toFile(`${output}/icon.png`);
+
+	// Match the 1.08 aspect ratio of the public page portraits at phone pixel density.
+	for (const name of portraits) {
+		const source = await readFile(`public/brand/stories/${name}.webp`);
+		const mobile = await sharp(source).resize(756, 700, { withoutEnlargement: true })
+			.webp({ quality: 77 }).toBuffer();
+		await writeFile(`${output}/${name}-mobile.webp`, mobile.length < source.length ? mobile : source);
+	}
 
 	// The two collage frames are portrait crops. Drop the invisible sides of wide photos.
 	for (const story of stories) {
