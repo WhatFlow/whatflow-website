@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<style>@media(prefers-reduced-motion:no-preference){
+g{transform-box:fill-box;transform-origin:center}
+.body{animation:rock 4s ease-in-out infinite}
+.jump{animation:jump 3.4s ease-in-out infinite}
+.shine{animation:shine 3s ease-in-out infinite}
+.rock{animation:rock 2.8s ease-in-out infinite}
+.dash{animation:dash 2s ease-out infinite}
+.toggle{animation:toggle 4s ease-in-out infinite}
+.back{animation:toggle 4s ease-in-out infinite reverse;--shift:-34px}
+.late{animation-delay:.12s}.later{animation-delay:.24s}
+@keyframes rock{0%,38%,100%{transform:none}12%{transform:rotate(-7deg) translateY(-3px)}24%{transform:rotate(5deg)}}
+@keyframes jump{0%,30%,100%{transform:none}14%{transform:translateY(-7px)}}
+@keyframes shine{0%,48%,100%{transform:none}18%{transform:scale(.86);opacity:.55}31%{transform:scale(1.08)}}
+@keyframes dash{0%,45%,100%{transform:none}21%{transform:translateX(6px);opacity:.3}}
+@keyframes toggle{0%,20%,80%,100%{transform:none}30%,70%{transform:translateX(var(--shift,34px))}}
+}</style>
+<g class="body" stroke="#10251c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffda46" d="M40 61l12 31q6 8 15-1L54 58Z"/><path fill="#20dc77" d="M20 46L42 43L80 21V85L42 66H20Q7 56 20 46Z"/><path fill="none" d="M42 43V66"/><rect x="75" y="19" width="9" height="69" rx="4" fill="#e3ffda"/><g class="dash"><path fill="none" d="M94 39l7-7M95 52h12M94 66l8 6"/></g></g>
+</svg>

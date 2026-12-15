@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<style>@media(prefers-reduced-motion:no-preference){
+g{transform-box:fill-box;transform-origin:center}
+.body{animation:rock 4s ease-in-out infinite}
+.jump{animation:jump 3.4s ease-in-out infinite}
+.shine{animation:shine 3s ease-in-out infinite}
+.rock{animation:rock 2.8s ease-in-out infinite}
+.dash{animation:dash 2s ease-out infinite}
+.toggle{animation:toggle 4s ease-in-out infinite}
+.back{animation:toggle 4s ease-in-out infinite reverse;--shift:-34px}
+.late{animation-delay:.12s}.later{animation-delay:.24s}
+@keyframes rock{0%,38%,100%{transform:none}12%{transform:rotate(-7deg) translateY(-3px)}24%{transform:rotate(5deg)}}
+@keyframes jump{0%,30%,100%{transform:none}14%{transform:translateY(-7px)}}
+@keyframes shine{0%,48%,100%{transform:none}18%{transform:scale(.86);opacity:.55}31%{transform:scale(1.08)}}
+@keyframes dash{0%,45%,100%{transform:none}21%{transform:translateX(6px);opacity:.3}}
+@keyframes toggle{0%,20%,80%,100%{transform:none}30%,70%{transform:translateX(var(--shift,34px))}}
+}</style>
+<g class="body" stroke="#10251c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="46" width="68" height="50" rx="7" fill="#e3ffda"/><rect x="21" y="39" width="78" height="18" rx="4" fill="#20dc77"/><rect x="53" y="40" width="14" height="56" rx="1" fill="#ffda46"/><g class="rock"><path fill="#20dc77" d="M60 39C43-7 10 32 60 39C79-9 111 34 60 39Z"/></g><g class="shine"><g transform="translate(93 23) scale(0.62)"><path fill="#ffda46" d="M-4-16Q0-24 4-16L7-8Q8-7 16-4Q24 0 16 4L8 7Q7 8 4 16Q0 24-4 16L-7 8Q-8 7-16 4Q-24 0-16-4L-8-7Z"/></g><g transform="translate(18 84) scale(0.45)"><path fill="#fffaf0" d="M-4-16Q0-24 4-16L7-8Q8-7 16-4Q24 0 16 4L8 7Q7 8 4 16Q0 24-4 16L-7 8Q-8 7-16 4Q-24 0-16-4L-8-7Z"/></g></g></g>
+</svg>
