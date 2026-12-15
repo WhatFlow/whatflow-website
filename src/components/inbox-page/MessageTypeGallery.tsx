@@ -66,11 +66,11 @@ export function MessageTypeGallery() {
               time="10:15 AM"
               media={{
                 type: "image",
-                title: "Apricot cotton tees",url:"/brand/stories/linen.webp",
+                title: "Cotton tees",url:"/brand/stories/cotton-stack.webp",
                 subtitle: "High resolution • Tap to expand full-screen",
               }}
             >
-              Here is the updated photo of the apricot fabric under natural daylight as requested!
+              Here is the updated photo of the fabric colors under natural daylight as requested!
             </WhatsAppBubble>
           )}
 
@@ -79,7 +79,7 @@ export function MessageTypeGallery() {
               sender="bot"
               time="10:16 AM"
               media={{
-                type:"video",url:"/brand/stories/headset.webp",title:"How to pair your headphones",
+                type:"video",url:"/brand/stories/peach-audio.webp",title:"How to pair your headphones",
                 subtitle: "MP4 Video • Tap to play in-chat",
               }}
             >

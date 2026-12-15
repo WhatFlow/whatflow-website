@@ -85,7 +85,7 @@ export function ShopifyStack() {
 						<Panel key="templates" kicker="Templates" tone="var(--lilac)" title="46 templates. No blank pages." body="Start from a ready-made library, then personalize with about 50 order variables, product images from the order, and quick-reply, link, call or copy-code buttons.">
 							<div className="lp-tpl" data-reveal>
 								<div className="lp-tpl-card wa-surface">
-									<Image className="lp-tpl-img" src="/brand/stories/shoes.webp" alt="Weekend sneakers" unoptimized width={640} height={460} />
+									<Image className="lp-tpl-img" src="/brand/stories/blue-trainers.webp" alt="Weekend sneakers" unoptimized width={640} height={460} />
 									<p>Hi <i>{"{{First Name}}"}</i>, order <i>{"{{Order Name}}"}</i> is on its way! Track it here: <i>{"{{Tracking URL}}"}</i><MessageTime time="10:24"/></p>
 									<span className="lp-tpl-btn">Track order</span>
 								</div>

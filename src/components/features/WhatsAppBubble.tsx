@@ -73,9 +73,9 @@ export function WhatsAppBubble({
 
         {media && (
           <div className="mb-2.5 rounded-xl overflow-hidden border border-black/10 bg-black/5">
-            {(media.type === "image" || media.type === "video") && (
+            {(media.type === "image" || media.type === "video") && media.url && (
               <div className="relative">
-                <Image src={media.url || "/brand/stories/shoes.webp"} width={640} height={460} unoptimized alt={media.title || ""} className="aspect-video object-cover w-full" />
+                <Image src={media.url} width={640} height={460} unoptimized alt={media.title || ""} className="aspect-video object-cover w-full" />
                 {media.type==="video" && <span className="absolute bottom-2 left-2 bg-black/75 text-white rounded px-2 py-1 text-xs">▶ 0:45</span>}
               </div>
             )}

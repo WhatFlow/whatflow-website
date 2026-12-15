@@ -1,6 +1,5 @@
 import { isOrderPair, OrderChoices } from "../site/OrderChoices";
 import "./phone.css";
-import Image from "next/image";
 import { MessageTime } from "../site/MessageTime";
 import type { ReactNode } from "react";
 
@@ -87,11 +86,7 @@ export function Phone({
 						<svg viewBox="0 0 24 24">
 							<path d="M16 3L7 12l9 9" strokeWidth="2.8" />
 						</svg>
-						{contact ? (
-							<span className="wa-initial">{Array.from(contact.name)[0]}</span>
-						) : (
-							<Image src="/brand/stories/shop.webp" width={34} height={34} alt="" unoptimized />
-						)}
+						<span className="wa-initial">{Array.from(contact?.name ?? "Juniper Goods")[0]}</span>
 						<div>
 							<span className="wa-name">
 								<span>{contact?.name ?? "Juniper Goods"}</span>

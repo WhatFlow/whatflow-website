@@ -93,7 +93,7 @@ export default function SolutionsHubPage() {
       />
 
       <PageHero
-        story={{ sticker: "bag", photo: "kitchen", message: "Your cart is still here.", reply: "Just placed my order!" }}
+        story={{ sticker: "bag", photo: "unboxing", message: "Your cart is still here.", reply: "Just placed my order!" }}
         title="Keep shoppers in the loop."
         accent={["loop"]}
         sub={<p>Remind shoppers about a cart, verify cash on delivery orders and share tracking updates in the same WhatsApp thread.</p>}

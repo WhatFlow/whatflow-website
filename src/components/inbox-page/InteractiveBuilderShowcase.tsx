@@ -174,7 +174,7 @@ export function InteractiveBuilderShowcase() {
                 time="11:33 AM"
                 media={{
                   type: "image",
-                  title: "Weekend sneakers",url:"/brand/stories/shoes.webp",
+                  title: "Weekend sneakers",url:"/brand/stories/running-shoes.webp",
                   subtitle: "Card 1 of 4 • Swipe to see more",
                 }}
                 buttons={[{ text: "Add to Bag ($120.00) 🛒", highlight: true }]}

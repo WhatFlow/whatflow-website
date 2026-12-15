@@ -44,7 +44,7 @@ export default function FeaturesPage() {
 		<div className="lp wf-features">
 			<PageHero
 				kicker="Features"
-				story={{ orderConfirmation: true, sticker: "confirmed", photo: "window", message: "Can you confirm order #1027?", reply: "Confirm" }}
+				story={{ orderConfirmation: true, sticker: "confirmed", photo: "checkout", message: "Can you confirm order #1027?", reply: "Confirm" }}
 				title="From checkout to delivery on WhatsApp."
 				accent={["WhatsApp"]}
 				sub={<p>Order automations, recovery, shipping updates, auto-replies, broadcasts and a team inbox, built on Meta&apos;s official Cloud API and wired into Shopify.</p>}

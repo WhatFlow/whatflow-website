@@ -74,10 +74,6 @@ function CollageChat({ story, onSelect }: { story: (typeof stories)[number]; onS
 	);
 }
 
-function pairedPhoto(index: number) {
-	return stories[(index + 6) % stories.length].photo;
-}
-
 export function Hero() {
 	const [index, setIndex] = useState(0);
 	const story = stories[index];
@@ -112,7 +108,7 @@ export function Hero() {
 	useEffect(() => {
 		if (!running) return;
 		const next = (index + 1) % stories.length;
-		for (const asset of [stories[next].photo, pairedPhoto(next), stories[next].image]) {
+		for (const asset of [stories[next].photo, stories[next].companion, stories[next].image]) {
 			const image = new window.Image();
 			image.src = `/brand/stories/${asset}.webp`;
 		}
@@ -146,7 +142,7 @@ export function Hero() {
 					</div>
 				</div>
 				<div className="collage-photos">
-					{[story.photo, pairedPhoto(index)].map((photo) => (
+					{[story.photo, story.companion].map((photo) => (
 						<div className="collage-photo" key={photo} data-photo={photo}>
 							<Image src={`/brand/stories/${photo}.webp`} alt="" fill unoptimized priority />
 						</div>

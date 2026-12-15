@@ -138,7 +138,7 @@ body .story-actions .story-install {
 	object-fit: cover;
 	object-position: 50% 42%;
 }
-.collage-photo:is([data-photo="shopping"], [data-photo="florist"], [data-photo="happy"]) img {
+.collage-photo:is([data-photo="shopping"], [data-photo="nursery"], [data-photo="happy"]) img {
 	object-position: center 20%;
 }
 .story-sequence {

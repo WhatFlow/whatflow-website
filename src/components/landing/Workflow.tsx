@@ -11,7 +11,7 @@ import { Arrow } from "./Hero";
 
 const workflows = [
 	{
-		image: "shoes",
+		image: "red-trainers",
 		question: "Can I still get these in a 42?",
 		caption: "Weekend sneakers",
 		title: "Recover a checkout",
@@ -24,7 +24,7 @@ const workflows = [
 		href: "/solutions/abandoned-cart-recovery",
 	},
 	{
-		image: "headset",
+		image: "studio-audio",
 		question: "Can I pay when they arrive?",
 		caption: "Studio headphones",
 		title: "Confirm a COD order",
@@ -38,9 +38,9 @@ const workflows = [
 		href: "/solutions/cod-order-verification",
 	},
 	{
-		image: "linen",
+		image: "white-tee",
 		question: "When will my order arrive?",
-		caption: "Apricot tee",
+		caption: "White cotton tee",
 		title: "Track a delivery",
 		body: "Choose which shipping events should trigger a message. Customers get the carrier link in the same chat.",
 		message: "Your order is out for delivery! Follow your package here.",
@@ -51,7 +51,7 @@ const workflows = [
 		href: "/solutions/order-tracking-notifications",
 	},
 	{
-		image: "shoes",
+		image: "leather-sneakers",
 		question: "They fit perfectly!",
 		caption: "Weekend sneakers",
 		title: "Ask for a review",

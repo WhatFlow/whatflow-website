@@ -51,10 +51,10 @@ export function LandingPage() {
 			<Hero />
 			<div className="shopper-chats" data-reveal aria-hidden="true">
 				{[
-					["kitchen", "Is it back in stock?"],
-					["cafe", "Order confirmed 👍"],
-					["window", "Where’s my order?"],
-					["home", "Just arrived! 🙌"],
+					["chat-stock", "Is it back in stock?"],
+					["chat-order", "Order confirmed 👍"],
+					["chat-shipping", "Where’s my order?"],
+					["chat-arrival", "Just arrived! 🙌"],
 				].map(([photo, message]) => (
 					<div key={photo}>
 						<span>

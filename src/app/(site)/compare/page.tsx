@@ -44,7 +44,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Sear
         <p>Compare provider pricing, inbox costs, Shopify integration and customer workflows.</p>
         <p>These guides are published by WhatFlow. Each article names its author, links to primary sources and explains when the other product may be a better fit.</p>
       </div>
-        <StoryPortrait story={{ sticker: "chat", photo:"glass",message:"Do these come in black?",reply:"Yes, I’ll send you the link."}} />
+        <StoryPortrait story={{ sticker: "chat", photo:"eyewear",message:"Do these come in black?",reply:"Yes, I’ll send you the link."}} />
       </header>
       <div className="wf-directory-body">
         <aside className="wf-directory-rail" aria-label="Filter comparisons">

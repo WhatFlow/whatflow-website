@@ -2,6 +2,7 @@ export const stories = [
 	{
 		sticker: "bag",
 		photo: "customer",
+		companion: "boutique",
 		image: "linen",
 		product: "Linen shirt",
 		detail: "Apricot · Medium",
@@ -17,6 +18,7 @@ export const stories = [
 	{
 		sticker: "confirmed",
 		photo: "home",
+		companion: "sunlight",
 		image: "shoes",
 		product: "Weekend sneakers",
 		detail: "Cloud · Size 42",
@@ -32,6 +34,7 @@ export const stories = [
 	{
 		sticker: "music",
 		photo: "music",
+		companion: "headphones",
 		image: "headset",
 		product: "Studio headphones",
 		detail: "Black · Wireless",
@@ -46,6 +49,7 @@ export const stories = [
 	{
 		sticker: "delivery",
 		photo: "courier",
+		companion: "bicycle",
 		image: "board",
 		product: "Surfboard",
 		detail: "Order #3028 · Tracking",
@@ -60,6 +64,7 @@ export const stories = [
 	{
 		sticker: "broadcast",
 		photo: "shopper",
+		companion: "frames",
 		image: "glass",
 		product: "Amber sunglasses",
 		detail: "Summer collection",
@@ -74,6 +79,7 @@ export const stories = [
 	{
 		sticker: "review",
 		photo: "window",
+		companion: "street",
 		image: "beauty",
 		product: "Daily skincare set",
 		detail: "Delivered · Monday",
@@ -87,7 +93,8 @@ export const stories = [
 	},
 	{
 		sticker: "gift",
-		photo: "florist",
+		photo: "nursery",
+		companion: "family",
 		image: "bouquet",
 		product: "Spring bouquet",
 		detail: "Order #1834 · Gift",
@@ -102,6 +109,7 @@ export const stories = [
 	{
 		sticker: "switches",
 		photo: "kitchen",
+		companion: "espresso",
 		image: "coffee",
 		product: "House blend",
 		detail: "Pickup · Main Street",
@@ -116,6 +124,7 @@ export const stories = [
 	{
 		sticker: "receipt",
 		photo: "potter",
+		companion: "terrace",
 		image: "ceramics",
 		product: "Handmade vases",
 		detail: "Custom set · $84",
@@ -130,6 +139,7 @@ export const stories = [
 	{
 		sticker: "lock",
 		photo: "happy",
+		companion: "tram",
 		image: "shades",
 		product: "Black frames",
 		detail: "Order #4907 · Verification",
@@ -144,6 +154,7 @@ export const stories = [
 	{
 		sticker: "chat",
 		photo: "shopping",
+		companion: "tailoring",
 		image: "shirts",
 		product: "Cotton overshirt",
 		detail: "Fit guide · Unisex",
@@ -158,6 +169,7 @@ export const stories = [
 	{
 		sticker: "form",
 		photo: "cafe",
+		companion: "barista",
 		image: "latte",
 		product: "Coffee workshop",
 		detail: "Saturday · 10 am",
@@ -172,6 +184,7 @@ export const stories = [
 	{
 		sticker: "parcel",
 		photo: "listener",
+		companion: "playlist",
 		image: "vinyl",
 		product: "Vinyl duo",
 		detail: "Order #8312 · Paid",
@@ -185,7 +198,8 @@ export const stories = [
 	},
 	{
 		sticker: "flow",
-		photo: "studio",
+		photo: "routine",
+		companion: "garden",
 		image: "skin",
 		product: "Face serum",
 		detail: "30 ml · Fragrance free",
@@ -200,6 +214,7 @@ export const stories = [
 	{
 		sticker: "spark",
 		photo: "merchant",
+		companion: "roadtrip",
 		image: "puppy",
 		product: "Pet portrait",
 		detail: "Custom print · Proof",
@@ -214,6 +229,7 @@ export const stories = [
 	{
 		sticker: "chart",
 		photo: "owner",
+		companion: "baker",
 		image: "bread",
 		product: "Weekly store report",
 		detail: "Shopify Analytics",

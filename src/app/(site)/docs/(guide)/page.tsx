@@ -26,7 +26,7 @@ export default function DocsHome() {
 					<p className="docs-lead">
 						Connect WhatsApp to Shopify, send your first order update and troubleshoot delivery issues.
 					</p>
-				</div><StoryPortrait story={{ sticker: "learn", photo:"courier",message:"Your parcel is on its way.",reply:"Can I track it?"}}/></header>
+				</div><StoryPortrait story={{ sticker: "learn", photo:"delivery",message:"Your parcel is on its way.",reply:"Can I track it?"}}/></header>
 
 				<section className="docs-home-start" aria-labelledby="docs-start">
 					<h2 id="docs-start">Start here</h2>

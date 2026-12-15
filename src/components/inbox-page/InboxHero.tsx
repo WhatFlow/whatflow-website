@@ -8,7 +8,7 @@ export function InboxHero() {
   return (
     <PageHero
       tone="dark"
-      story={{ sticker: "gift", photo: "merchant", message: "We can gift wrap it for you.", reply: "That would be perfect!" }}
+      story={{ sticker: "gift", photo: "packing", message: "We can gift wrap it for you.", reply: "That would be perfect!" }}
       title="A shared WhatsApp inbox for Shopify."
       accent={["inbox"]}
       sub={

@@ -51,7 +51,7 @@ export default async function IntegrationsPage({ searchParams }: IntegrationsPag
   return (
     <div className="min-h-screen bg-[var(--paper)]">
       <PageHero
-        story={{ sticker: "review", photo: "cafe", message: "How was your order?", reply: "I just left a review!" }}
+        story={{ sticker: "review", photo: "feedback", message: "How was your order?", reply: "I just left a review!" }}
         title="Connect WhatsApp to your Shopify tools."
         accent={["tools"]}
         sub={<p>Native integrations connect your Shopify store to reviews, helpdesks, marketing automation, and subscriptions.</p>}
