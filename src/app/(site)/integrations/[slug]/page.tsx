@@ -98,7 +98,7 @@ export default async function IntegrationDetailPage({ params }: IntegrationPageP
           </span>
           <span className="int-link-wire" />
           <span className="int-link-node">
-            <Image src="/brand/whatflow-logo.png" unoptimized alt="" width={72} height={72} className="int-wf" />
+            <Image src="/brand/optimized/logo.webp" unoptimized alt="" width={72} height={72} className="int-wf" />
           </span>
         </div>
       </PageHero>

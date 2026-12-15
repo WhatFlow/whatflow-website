@@ -12,6 +12,9 @@ import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { APP_RATINGS } from "@/lib/app-ratings";
 
 const STORY_DURATION = 8000;
+const smallFrame = "(max-width: 540px)";
+const portrait = (name: string, compact = false) => `/brand/optimized/${name}-${compact ? 540 : 960}.webp`;
+const thumbnail = (name: string) => `/brand/optimized/${name}-thumb.webp`;
 
 export function Arrow({ back = false }: { back?: boolean }) {
 	return (
@@ -42,7 +45,7 @@ function CollageChat({ story, onSelect }: { story: (typeof stories)[number]; onS
 			<Sticker name={story.sticker} />
 			<div className="story-sent">
 				<div className="story-item">
-					<Image src={`/brand/stories/${story.image}.webp`} width={58} height={58} alt="" unoptimized />
+					<Image src={thumbnail(story.image)} width={58} height={58} alt="" unoptimized />
 					<div>
 						<strong>{story.product}</strong>
 						<span>{story.detail}</span>
@@ -108,12 +111,21 @@ export function Hero() {
 	useEffect(() => {
 		if (!running) return;
 		const next = (index + 1) % stories.length;
-		for (const asset of [stories[next].photo, stories[next].companion, stories[next].image]) {
-			const image = new window.Image();
-			image.src = `/brand/stories/${asset}.webp`;
-		}
+		// Let the current slide finish first. Don't fetch future slides when paused or offscreen.
+		const warmup = window.setTimeout(() => {
+			const compact = window.matchMedia(smallFrame).matches;
+			const { photo, companion, image } = stories[next];
+			for (const src of [portrait(photo, compact), portrait(companion, compact), thumbnail(image)]) {
+				const preload = new window.Image();
+				preload.fetchPriority = "low";
+				preload.src = src;
+			}
+		}, STORY_DURATION - 3000);
 		const timer = window.setTimeout(() => setIndex(next), STORY_DURATION);
-		return () => window.clearTimeout(timer);
+		return () => {
+			window.clearTimeout(warmup);
+			window.clearTimeout(timer);
+		};
 	}, [index, running]);
 
 	return (
@@ -144,7 +156,10 @@ export function Hero() {
 				<div className="collage-photos">
 					{[story.photo, story.companion].map((photo) => (
 						<div className="collage-photo" key={photo} data-photo={photo}>
-							<Image src={`/brand/stories/${photo}.webp`} alt="" fill unoptimized priority />
+							<picture>
+								<source media={smallFrame} srcSet={portrait(photo, true)} />
+								<Image src={portrait(photo)} alt="" fill unoptimized loading="eager" fetchPriority="high" />
+							</picture>
 						</div>
 					))}
 				</div>

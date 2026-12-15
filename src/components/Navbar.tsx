@@ -3,18 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 
 export function WhatFlowLogo({ footer = false }: { footer?: boolean }) {
 	return (
 		<Link
 			href="/"
+			prefetch={false}
 			className="wf-logo"
 			id={footer ? undefined : "nav-logo"}
 			aria-label="WhatFlow home"
 		>
-			<Image className="wf-logo-mark" src="/brand/whatflow-logo.png" unoptimized alt="" width={40} height={40} />
+			<Image className="wf-logo-mark" src="/brand/optimized/logo.webp" unoptimized alt="" width={40} height={40} />
 			<span className="wf-logo-word">WhatFlow</span>
 		</Link>
 	);
@@ -48,6 +49,7 @@ export function Navbar() {
 }
 
 function NavbarMenu({ pathname }: { pathname: string }) {
+	const router = useRouter();
 	const [mobileOpen, setMobileOpen] = useState(false);
 	const [resourcesOpen, setResourcesOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
@@ -87,6 +89,9 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 						<Link
 							key={item.href}
 							href={item.href}
+							prefetch={false}
+							onMouseEnter={() => router.prefetch(item.href)}
+							onFocus={() => router.prefetch(item.href)}
 							className="wf-nav-link"
 							aria-current={isActive(pathname, item.href) ? "page" : undefined}
 						>
@@ -130,6 +135,9 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 								<Link
 									key={item.href}
 									href={item.href}
+									prefetch={false}
+									onMouseEnter={() => router.prefetch(item.href)}
+									onFocus={() => router.prefetch(item.href)}
 									className="wf-nav-menu-item"
 									aria-current={isActive(pathname, item.href) ? "page" : undefined}
 								>
@@ -182,6 +190,9 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 						<Link
 							key={item.href}
 							href={item.href}
+							prefetch={false}
+							onMouseEnter={() => router.prefetch(item.href)}
+							onFocus={() => router.prefetch(item.href)}
 							className="wf-mobile-link"
 							style={{ "--i": index } as React.CSSProperties}
 							aria-current={isActive(pathname, item.href) ? "page" : undefined}

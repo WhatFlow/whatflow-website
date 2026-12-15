@@ -92,3 +92,6 @@ next-env.d.ts
 
 # Local deliverables and customer lists; this repo is public
 /outputs/
+
+# Generated from original story photos before dev/build
+/public/brand/optimized/

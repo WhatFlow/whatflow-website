@@ -9,3 +9,12 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
 
+
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/shopify-brand-assets/*
+  Cache-Control: public, max-age=604800
+
+/meta-brand-assets/*
+  Cache-Control: public, max-age=604800

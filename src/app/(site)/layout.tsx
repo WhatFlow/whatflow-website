@@ -112,7 +112,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${bricolage.variable}`}>
 			<head>
-				<link rel="icon" href="/brand/whatflow-logo.png" type="image/png" />
+				<link rel="icon" href="/brand/optimized/icon.png" type="image/png" />
 				<link rel="alternate" type="application/json" title="WhatFlow service capabilities" href="/ai/service.json" />
 				<link
 					rel="alternate"

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run docs:index",
+    "prebuild": "npm run docs:index && npm run images:build",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
@@ -21,7 +21,9 @@
     "predeploy": "npm run migrate -- --remote",
     "docs:index": "tsx scripts/build-docs-search.ts",
     "docs:check": "tsx scripts/build-docs-search.ts --check",
-    "ai:track": "tsx scripts/ai-visibility/track.ts"
+    "ai:track": "tsx scripts/ai-visibility/track.ts",
+    "images:build": "tsx scripts/build-brand-images.ts",
+    "predev": "npm run images:build"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -55,6 +57,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.11",
     "github-slugger": "^2.0.0",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5.7.4",
     "wrangler": "^4.118.0"
