@@ -26,7 +26,8 @@ export const stories = [
 		guide: "automations/cod-verification",
 		description: "Ask shoppers to confirm cash on delivery orders on WhatsApp before your team starts packing.",
 		message: "Hi Leo, can you confirm your cash on delivery order?",
-		reply: "Yes, confirm my order",
+		orderConfirmation: true,
+		reply: "Confirm",
 	},
 	{
 		sticker: "music",

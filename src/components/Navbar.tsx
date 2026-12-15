@@ -79,7 +79,7 @@ function NavbarMenu({ pathname }: { pathname: string }) {
 	};
 
 	return (
-		<header className="wf-nav" data-home={pathname === "/"} data-scrolled={scrolled || mobileOpen}>
+		<header className="wf-nav" data-scrolled={scrolled || mobileOpen}>
 			<div className="wf-nav-inner">
 				<WhatFlowLogo />
 

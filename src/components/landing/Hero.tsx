@@ -1,5 +1,7 @@
 "use client";
 
+import "./collage.css";
+import { OrderChoices, type OrderChoice } from "../site/OrderChoices";
 import { Sticker } from "../site/Sticker";
 import { MessageTime } from "../site/MessageTime";
 import Image from "next/image";
@@ -28,6 +30,52 @@ export function Arrow({ back = false }: { back?: boolean }) {
 			<path d="M4 12h16m-7-7 7 7-7 7" />
 		</svg>
 	);
+}
+
+function CollageChat({ story, onSelect }: { story: (typeof stories)[number]; onSelect: () => void }) {
+	const [answer, choose] = useState<OrderChoice>("Confirm");
+	const confirmation = "orderConfirmation" in story;
+	const cancelled = answer === "Cancel";
+	return (
+		<div className="story-sequence">
+<span className="sr-only">{story.description}</span>
+			<Sticker name={story.sticker} />
+			<div className="story-sent">
+				<div className="story-item">
+					<Image src={`/brand/stories/${story.image}.webp`} width={58} height={58} alt="" unoptimized />
+					<div>
+						<strong>{story.product}</strong>
+						<span>{story.detail}</span>
+					</div>
+				</div>
+				<div className="collage-text">
+					{story.message}
+					<MessageTime time="10:24" />
+				</div>
+				{confirmation && (
+					<OrderChoices
+						selected={answer}
+						onChoose={(value) => {
+							choose(value);
+							onSelect();
+						}}
+					/>
+				)}
+			</div>
+			<div key={answer} className="story-reply">
+				{confirmation ? answer : story.reply}
+				<MessageTime time="10:25" read />
+				<span className="story-reaction" aria-hidden="true">
+					{cancelled ? "👌" : story.reaction}
+				</span>
+			</div>
+			<span className="story-stamp">{cancelled ? "Cancellation requested" : "✓ " + story.result}</span>
+		</div>
+	);
+}
+
+function pairedPhoto(index: number) {
+	return stories[(index + 6) % stories.length].photo;
 }
 
 export function Hero() {
@@ -64,7 +112,7 @@ export function Hero() {
 	useEffect(() => {
 		if (!running) return;
 		const next = (index + 1) % stories.length;
-		for (const asset of [stories[next].photo, stories[next].image]) {
+		for (const asset of [stories[next].photo, pairedPhoto(next), stories[next].image]) {
 			const image = new window.Image();
 			image.src = `/brand/stories/${asset}.webp`;
 		}
@@ -75,97 +123,74 @@ export function Hero() {
 	return (
 		<>
 			<section ref={hero} className="story-hero" aria-labelledby="story-headline" aria-roledescription="carousel">
-				<div className="story-photo" data-photo={story.photo} key={story.photo}>
-					<Image src={`/brand/stories/${story.photo}.webp`} alt="" fill unoptimized priority />
+				<div className="collage-copy">
+					<h1 id="story-headline">
+						Your Shopify
+						<br />
+						store, one
+						<br />
+						<em>chat away.</em>
+					</h1>
+					<p className="collage-wide">
+						Answer questions, send product links and follow up on orders in WhatsApp. Your whole team shares one inbox.
+					</p>
+					<p className="collage-small">Recover carts, confirm orders and support shoppers in one WhatsApp inbox.</p>
+					<div className="story-actions">
+						<a href={getShopifyAppUrl("hero_cta")} target="_blank" rel="noopener noreferrer" className="story-install">
+							<Image src="/shopify-brand-assets/02-glyph/svg/glyph-black.svg" width={21} height={23} alt="" /> Install
+							on Shopify
+						</a>
+						<a href="#see-it-work">
+							See how it works <Arrow />
+						</a>
+					</div>
 				</div>
-				<div className="story-frame">
-					<div className="story-intro">
-						<h1 id="story-headline">
-							Turn WhatsApp
-							<br />
-							chats into <em>sales.</em>
-						</h1>
-						<div className="story-description">
-							{stories.map((item, i) => (
-								<p key={item.label} aria-hidden={i !== index}>
-									{item.description}
-								</p>
-							))}
+				<div className="collage-photos">
+					{[story.photo, pairedPhoto(index)].map((photo) => (
+						<div className="collage-photo" key={photo} data-photo={photo}>
+							<Image src={`/brand/stories/${photo}.webp`} alt="" fill unoptimized priority />
 						</div>
-						<div className="story-actions">
-							<a
-								href={getShopifyAppUrl("hero_cta")}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="story-install"
-							>
-								<Image src="/shopify-brand-assets/02-glyph/svg/glyph-black.svg" width={21} height={23} alt="" /> Install
-								on Shopify
-							</a>
-							<a href="#see-it-work">
-								See how it works <Arrow />
-							</a>
-						</div>
-					</div>
-					<div className="story-chat" aria-live={running ? "off" : "polite"} aria-atomic="true">
-						<div key={story.label} className="story-sequence">
-							<Sticker name={story.sticker} />
-							<span className="story-stamp">
-								<Image src="/shopify-brand-assets/02-glyph/svg/glyph-black.svg" width={16} height={18} alt="" />
-								{story.result}
-							</span>
-							<div className="story-sent">
-								<div className="story-item">
-									<Image src={`/brand/stories/${story.image}.webp`} width={50} height={50} alt="" unoptimized />
-									<div>
-										<strong>{story.product}</strong>
-										<span>{story.detail}</span>
-									</div>
-								</div>
-								{story.message}
-								<MessageTime time="10:24" />
-							</div>
-							<div className="story-reply">
-								{story.reply}
-								<span className="story-reaction" aria-hidden="true">
-									{story.reaction}
-								</span>
-								<MessageTime time="10:25" read />
-							</div>
-						</div>
-					</div>
-					<div className="story-controls">
+					))}
+				</div>
+				<div
+					className="story-chat"
+					aria-live={running ? "off" : "polite"}
+					aria-atomic="true"
+					onFocus={() => setPaused(true)}
+				>
+					<CollageChat key={story.label} story={story} onSelect={() => setPaused(true)} />
+				</div>
+				<div className="story-controls">
+					<button
+						aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+						onClick={() => setPaused((value) => !value)}
+					>
+						<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+							<path d={paused ? "M4 2L16 9L4 16Z" : "M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"} />
+						</svg>
+					</button>
+					{[-1, 1].map((step) => (
 						<button
-							aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-							onClick={() => setPaused((value) => !value)}
+							key={step}
+							aria-label={step < 0 ? "Previous conversation" : "Next conversation"}
+							onClick={() => setIndex((index + step + stories.length) % stories.length)}
 						>
-							<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
-								<path d={paused ? "M4 2L16 9L4 16Z" : "M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"} />
-							</svg>
+							<Arrow back={step < 0} />
 						</button>
-						{[-1, 1].map((step) => (
-							<button
-								key={step}
-								aria-label={step < 0 ? "Previous conversation" : "Next conversation"}
-								onClick={() => setIndex((index + step + stories.length) % stories.length)}
-							>
-								<Arrow back={step < 0} />
-							</button>
-						))}
-						<div>
-							<span>
-								{String(index + 1).padStart(2, "0")} / {stories.length}
-							</span>
-							<Link
-								href={`/docs/${story.guide}`}
-								prefetch={false}
-								onMouseEnter={() => setReading(true)}
-								onMouseLeave={() => setReading(false)}
-								onFocus={() => setPaused(true)}
-							>
-								{story.label} <Arrow />
-							</Link>
-						</div>
+					))}
+					<div>
+						<span className="sr-only">
+							{String(index + 1).padStart(2, "0")} / {stories.length}
+						</span>
+						<Link
+							href={`/docs/${story.guide}`}
+							prefetch={false}
+							onMouseEnter={() => setReading(true)}
+							onMouseLeave={() => setReading(false)}
+							onFocus={() => setPaused(true)}
+						>
+							{story.label} <Arrow />
+						</Link>
 					</div>
 				</div>
 			</section>

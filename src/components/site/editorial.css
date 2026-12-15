@@ -50,18 +50,6 @@ body .wf-nav-menu {
 body .wf-nav-burger {
 	margin-left: auto;
 }
-body .wf-nav[data-home="true"][data-scrolled="false"] {
-	background: transparent;
-	border-bottom-color: #ffffff26;
-	color: white;
-}
-.wf-nav[data-home="true"][data-scrolled="false"] :is(.wf-logo-word, .wf-nav-link) {
-	color: white;
-}
-.wf-nav[data-home="true"][data-scrolled="false"] .wf-nav-link:hover {
-	background: #ffffff20;
-}
-
 body :is(.wf-btn, .lp-btn, .story-install, .wf-compose-field, .wf-compose-send) {
 	border: 2px solid black;
 	box-shadow: var(--lift);

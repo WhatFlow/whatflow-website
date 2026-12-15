@@ -8,18 +8,12 @@
 	filter: drop-shadow(2px 3px 0 #091911ba);
 	rotate: -11deg;
 }
-.story-sequence > .wf-sticker,
 .wf-portrait > .wf-sticker,
 .story-team > .wf-sticker,
 .flow-stage > .wf-sticker,
 .wf-exchange > .wf-sticker {
 	position: absolute;
 	z-index: 2;
-}
-.story-sequence > .wf-sticker {
-	width: clamp(68px, 7.6vw, 112px);
-	left: -6%;
-	bottom: calc(100% - 12px);
 }
 .wf-portrait > .wf-sticker,
 .story-team > .wf-sticker {
@@ -53,10 +47,6 @@
 	margin-top: 24px;
 }
 @media (max-width: 850px) {
-	.story-sequence > .wf-sticker {
-		width: 68px;
-		left: -4%;
-	}
 	.lp-faq .wf-sticker,
 	.wf-exchange-first > .wf-sticker {
 		display: none;
