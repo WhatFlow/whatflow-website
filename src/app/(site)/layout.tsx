@@ -1,11 +1,7 @@
 import { MarketingAnalytics } from "@/components/MarketingAnalytics";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, Space_Grotesk } from "next/font/google";
-import "@/components/site/tokens.css";
-import "../globals.css";
-import "@/components/site/site.css";
-import "@/components/site/editorial.css";
-import "@/components/site/public-pages.css";
+import "./marketing.css";
 import { SiteMotion } from "@/components/site/SiteMotion";
 
 import { Navbar } from "@/components/Navbar";

@@ -92,7 +92,19 @@ const withMDX = createMDX({
 	},
 });
 
-export default withPayload(withMDX(nextConfig), { devBundleServerPackages: false });
+const config = withPayload(withMDX(nextConfig), { devBundleServerPackages: false });
+const payloadHeaders = config.headers!;
+// Only the CMS renders a theme from client hints. Asking for a critical color
+// hint on public routes restarts a first-time Chrome navigation.
+config.headers = async () => (await payloadHeaders()).flatMap(rule => {
+	if (rule.source !== "/:path*" || !rule.headers.some(h => h.key === "Critical-CH")) return [rule];
+	const hint = (h: { value: string }) => h.value.toLowerCase() === "sec-ch-prefers-color-scheme";
+	return [
+		{ ...rule, headers: rule.headers.filter(h => !hint(h)) },
+		{ source: "/admin/:path*", headers: rule.headers.filter(hint) },
+	].filter(group => group.headers.length);
+});
+export default config;
 
 // Enable calling `getCloudflareContext()` in `next dev`.
 // See https://opennext.js.org/cloudflare/bindings#local-access-to-bindings.

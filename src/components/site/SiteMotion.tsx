@@ -1,7 +1,6 @@
 "use client";
 
 import type Lenis from "lenis";
-import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 

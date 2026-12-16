@@ -5,7 +5,6 @@ import { useEffect, useRef } from "react";
 import Link from "@/components/site/SiteLink";
 import { WhatFlowLogo } from "./Navbar";
 import { FooterCta } from "./site/FooterCta";
-import "./site/footer.css";
 
 const columns = [
 	{

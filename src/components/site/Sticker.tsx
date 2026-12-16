@@ -1,4 +1,3 @@
-import "./stickers.css";
 
 export type StickerName =
 	| "bag"

@@ -1,0 +1,9 @@
+/* One render-blocking request for the common shell. Keep cascade order. */
+@import "../../components/site/stickers.css";
+@import "../../components/site/footer.css";
+@import "lenis/dist/lenis.css";
+@import "../../components/site/tokens.css";
+@import "../globals.css";
+@import "../../components/site/site.css";
+@import "../../components/site/editorial.css";
+@import "../../components/site/public-pages.css";
