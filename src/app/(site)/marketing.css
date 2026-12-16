@@ -1,9 +1,10 @@
-/* One render-blocking request for the common shell. Keep cascade order. */
+/* Match the cascade of the previously separate production bundles.
+   In particular the editorial headline rules follow the page defaults. */
+@import "../globals.css";
 @import "../../components/site/stickers.css";
 @import "../../components/site/footer.css";
+@import "../../components/site/site.css";
+@import "../../components/site/public-pages.css";
 @import "lenis/dist/lenis.css";
 @import "../../components/site/tokens.css";
-@import "../globals.css";
-@import "../../components/site/site.css";
 @import "../../components/site/editorial.css";
-@import "../../components/site/public-pages.css";
