@@ -15,7 +15,7 @@ export function WhatFlowLogo({ footer = false }: { footer?: boolean }) {
 			id={footer ? undefined : "nav-logo"}
 			aria-label="WhatFlow home"
 		>
-			<Image className="wf-logo-mark" src="/brand/optimized/logo.webp" unoptimized alt="" width={40} height={40} />
+			<Image className="wf-logo-mark" src={footer ? "/brand/optimized/logo.webp" : "/brand/optimized/nav.webp"} unoptimized alt="" width={40} height={40} />
 			<span className="wf-logo-word">WhatFlow</span>
 		</Link>
 	);

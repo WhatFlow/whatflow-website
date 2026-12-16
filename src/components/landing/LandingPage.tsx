@@ -58,7 +58,7 @@ export function LandingPage() {
 				].map(([photo, message]) => (
 					<div key={photo}>
 						<span>
-							<Image src={`/brand/stories/${photo}.webp`} alt="" fill unoptimized />
+							<Image src={`/brand/optimized/${photo}-inline.webp`} alt="" fill unoptimized />
 						</span>
 						<b>
 							{message}
@@ -73,7 +73,7 @@ export function LandingPage() {
 					<div className="story-team">
 						<Sticker name="gift" />
 						<Image
-							src="/brand/stories/studio.webp"
+							src="/brand/optimized/studio-inline.webp"
 							fill
 							unoptimized
 							alt="A shop owner checking her phone at her workbench"
@@ -104,7 +104,7 @@ export function LandingPage() {
 					</h2>
 					<div className="story-florist">
 						<Image
-							src="/brand/stories/florist.webp"
+							src="/brand/optimized/florist-inline.webp"
 							alt="A florist arranging a bouquet"
 							fill
 							unoptimized

@@ -6,14 +6,13 @@ import { Sticker } from "../site/Sticker";
 import { MessageTime } from "../site/MessageTime";
 import Image from "next/image";
 import Link from "next/link";
+import { smallFrame, portrait } from "./portrait";
 import { stories } from "./hero-stories";
 import { useEffect, useRef, useState } from "react";
 import { getShopifyAppUrl } from "@/lib/shopify-app";
 import { APP_RATINGS } from "@/lib/app-ratings";
 
 const STORY_DURATION = 8000;
-const smallFrame = "(max-width: 540px)";
-const portrait = (name: string, compact = false) => `/brand/optimized/${name}-${compact ? 540 : 960}.webp`;
 const thumbnail = (name: string) => `/brand/optimized/${name}-thumb.webp`;
 
 export function Arrow({ back = false }: { back?: boolean }) {

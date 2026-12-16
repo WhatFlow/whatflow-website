@@ -10,6 +10,7 @@ for (const path of readdirSync("src", { recursive: true })) {
   const source = readFileSync("src/" + path, "utf8");
   const references = [
     ...source.matchAll(/\/brand\/stories\/([\w-]+)\.webp/g),
+    ...source.matchAll(/\/brand\/optimized\/([\w-]+)-inline\.webp/g),
     ...source.matchAll(/\b(?:photo|companion):\s*["']([\w-]+)["']/g),
   ];
   if (/\b(?:hero-stories\.ts|Workflow\.tsx)$/.test(path)) {

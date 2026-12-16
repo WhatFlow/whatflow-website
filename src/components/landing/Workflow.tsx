@@ -138,7 +138,7 @@ function WorkflowDemo({ index }: { index: number }) {
 					<span className="flow-day">Today</span>
 					<div className="flow-photo wa-out">
 						<Image
-							src={`/brand/stories/${item.image}.webp`}
+							src={`/brand/optimized/${item.image}-inline.webp`}
 							width={240}
 							height={130}
 							alt={item.caption}

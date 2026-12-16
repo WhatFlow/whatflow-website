@@ -11,6 +11,19 @@ async function build() {
 	await logo.clone().resize(192).webp({ lossless: true }).toFile(`${output}/logo.webp`);
 	await logo.clone().resize(48).png().toFile(`${output}/icon.png`);
 
+	await logo.clone().resize(120).webp({ lossless: true }).toFile(`${output}/nav.webp`);
+
+	// Preserve the full composition and CSS positioning of the smaller homepage photos.
+	for (const [name, width] of Object.entries({
+		"chat-order": 420, "chat-arrival": 420, "chat-shipping": 420, "chat-stock": 420,
+		"red-trainers": 540, "studio-audio": 540, "white-tee": 540, "leather-sneakers": 540,
+		florist: 1040, studio: 1120,
+	})) {
+		const source = await readFile(`public/brand/stories/${name}.webp`);
+		const photo = await sharp(source).resize({ width, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+		await writeFile(`${output}/${name}-inline.webp`, photo.length < source.length ? photo : source);
+	}
+
 	// Match the 1.08 aspect ratio of the public page portraits at phone pixel density.
 	for (const name of portraits) {
 		const source = await readFile(`public/brand/stories/${name}.webp`);
