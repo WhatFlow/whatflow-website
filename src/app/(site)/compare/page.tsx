@@ -1,3 +1,4 @@
+import { cardSources } from "@/edge/cover";
 import { StoryPortrait } from "@/components/site/PageKit";
 import type { Metadata } from "next";
 import Link from "@/components/site/SiteLink";
@@ -68,7 +69,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Sear
           {(item.imageUrl || item.coverImage?.url) && <Link href={`/compare/${item.slug}`} tabIndex={-1} aria-hidden="true" className="cmp-card-img">
             {/* Owned CMS cover, shared by the article and its social preview. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.imageUrl || item.coverImage?.url} alt="" width={1200} height={630} loading="lazy" className="w-full h-auto aspect-[1200/630] object-cover" />
+            <img src={item.imageUrl || item.coverImage?.url} srcSet={cardSources(item.imageUrl || item.coverImage?.url)}
+              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="" width={1200} height={630} loading="lazy" className="w-full h-auto aspect-[1200/630] object-cover" />
           </Link>}
           <div className="cmp-card-body">
             <h2><Link href={`/compare/${item.slug}`}>{item.title}</Link></h2>

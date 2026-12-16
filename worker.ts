@@ -1,3 +1,4 @@
+import { isCardRequest, serveCard } from "./src/edge/cover";
 import {recordMarketingEvent} from './src/edge/marketing-analytics';
 import {serveMarketingPage} from './src/edge/marketing-cache';
 
@@ -6,6 +7,12 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/marketing-event') {
       return recordMarketingEvent(request, url, env.MARKETING_ANALYTICS);
+    }
+    if (env.IMAGES && isCardRequest(request)) {
+      return serveCard(request, env.IMAGES, context, async source => {
+        const {default: handler} = await import('./.open-next/worker.js');
+        return handler.fetch(source, env, context);
+      });
     }
     return serveMarketingPage({
       request,

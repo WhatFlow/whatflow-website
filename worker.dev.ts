@@ -1,3 +1,4 @@
+import { isCardRequest, serveCard } from "./src/edge/cover";
 /** Development preview: no CMS credentials, database bindings, or production analytics. */
 const publicOrigin = "https://whatflow.io";
 const previewHeaders = { "X-Robots-Tag": "noindex, nofollow" };
@@ -18,6 +19,10 @@ export default {
     }
     if (pathname === "/api/marketing-event") return new Response(null, { status: 204, headers: previewHeaders });
     if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: previewHeaders });
+    if (env.IMAGES && isCardRequest(request)) {
+      return withPreviewHeaders(await serveCard(request, env.IMAGES, context,
+        source => fetch(new URL(new URL(source.url).pathname, publicOrigin), { redirect: "manual" })));
+    }
     if (publicCollections.has(pathname) || /^\/api\/media\/file\/[^/]+$/.test(pathname)) {
       // Forward only the public URL and read method. Never forward cookies or authorization.
       const upstream = new URL(publicOrigin);

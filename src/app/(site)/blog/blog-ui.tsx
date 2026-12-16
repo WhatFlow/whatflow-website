@@ -1,3 +1,4 @@
+import { cardSources } from "@/edge/cover";
 import type { CSSProperties, ReactNode } from "react";
 import Link from "@/components/site/SiteLink";
 import Image from "next/image";
@@ -88,7 +89,7 @@ export function Cover({
     <div className="wfc-cover" data-fit={fit}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} width={1200} height={630} loading={priority ? undefined : "lazy"} fetchPriority={priority ? "high" : undefined} />
+        <img src={src} srcSet={cardSources(src)} sizes={sizes} alt={alt} width={1200} height={630} loading={priority ? undefined : "lazy"} fetchPriority={priority ? "high" : undefined} />
       ) : media ? (
         <Image src={media} alt={alt} fill sizes={sizes} priority={priority} />
       ) : (
