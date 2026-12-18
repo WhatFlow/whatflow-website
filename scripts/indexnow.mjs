@@ -13,7 +13,7 @@ if (!urls.length) {
   urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 }
 if (!urls.length) throw new Error('No URLs to submit');
-const res = await fetch('https://api.indexnow.org/indexnow', {
+const res = await fetch('https://www.bing.com/indexnow', {
   method: 'POST',
   headers: {'Content-Type': 'application/json; charset=utf-8'},
   body: JSON.stringify({host, key, keyLocation: `https://${host}/${key}.txt`, urlList: urls.slice(0, 10000)}),
