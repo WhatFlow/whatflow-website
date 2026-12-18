@@ -6,7 +6,7 @@ export const HOMEPAGE_FAQS = [
 	},
 	{
 		question: "How are WhatFlow's apps rated on the Shopify App Store?",
-		answer: "As of December 11, 2026, WhatFlow WhatsApp Business API is rated 5.0 out of 5 from 113 ratings, 112 of them five-star, with more than a third of reviews praising the support team. WhatFlow Chat Automation is rated 4.1 out of 5 from 382 ratings, 269 of them five-star. They are separate listings, so each rating applies only to its own app.",
+		answer: "As of December 19, 2026, WhatFlow WhatsApp Business API is rated 4.9 out of 5 from 128 ratings. WhatFlow Chat Automation is rated 4.1 out of 5 from 389 ratings. They are separate listings, so each rating applies only to its own app.",
 	},
 	{
 		question: "Do I need a Meta WhatsApp Business Account?",
